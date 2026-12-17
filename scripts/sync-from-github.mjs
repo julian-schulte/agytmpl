@@ -477,9 +477,13 @@ async function main() {
   const openapi = {
     openapi: '3.1.0',
     info: {
-      title: 'AGY TEMPLATES Catalog API (ryzone.de)',
+      title: 'AGY TEMPLATES Catalog API',
       version: '1.2.0',
-      description: `Static JSON catalog synchronized daily at 02:00 from https://github.com/${SOURCE_REPO} and converted for Antigravity & Gemini.`,
+      description: `Static JSON catalog synced from https://github.com/${SOURCE_REPO} and converted for Antigravity & Gemini.`,
+      license: {
+        name: 'MIT',
+        url: 'https://github.com/davila7/claude-code-templates/blob/main/LICENSE',
+      },
     },
     servers: [{ url: 'https://ryzone.de' }],
     paths: {

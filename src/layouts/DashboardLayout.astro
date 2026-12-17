@@ -1,4 +1,15 @@
 ---
+import '@fontsource/teko/500.css';
+import '@fontsource/teko/600.css';
+import '@fontsource/teko/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/geist-mono/400.css';
+import '@fontsource/geist-mono/500.css';
+import '@fontsource/geist-mono/600.css';
+import '@fontsource/geist-mono/700.css';
 import '../styles/global.css';
 import TypeIcon from '../components/TypeIcon.astro';
 import { BROWSE_TYPES, TYPE_META } from '../data/typeMeta';
@@ -9,7 +20,7 @@ import type { ComponentType } from '../data/antigravity';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: ComponentType | 'home' | 'companies' | 'trending' | 'leaderboard' | 'jobs' | 'certifications' | 'guide';
+  activeNav?: ComponentType | 'home' | 'licenses' | 'imprint' | 'privacy' | 'companies' | 'trending' | 'leaderboard' | 'jobs' | 'certifications' | 'guide';
 }
 
 const {
@@ -35,26 +46,31 @@ const clientCatalog = ALL_COMPONENTS.map((c) => ({
 }));
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
-function formatGermanTimestamp(iso: string): string {
+function formatEnglishTimestamp(iso: string): string {
   try {
     const dt = new Date(iso);
-    return new Intl.DateTimeFormat('de-DE', {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-      timeZone: 'Europe/Berlin',
-    }).format(dt) + ' Uhr';
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'UTC',
+      timeZoneName: 'short',
+    }).format(dt);
   } catch {
     return iso;
   }
 }
 
-const lastUpdatedLabel = formatGermanTimestamp(CATALOG_MANIFEST.syncedAt);
+const lastUpdatedLabel = formatEnglishTimestamp(CATALOG_MANIFEST.syncedAt);
 const lastCommitShort = (CATALOG_MANIFEST as { sourceCommitShort?: string }).sourceCommitShort || '';
 const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoStats?.stars ?? 0;
 ---
 
 <!doctype html>
-<html lang="de" class="dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -62,12 +78,6 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <script is:inline>
       (function () {
         var stored = localStorage.getItem('agy-ryzone-theme');
@@ -97,26 +107,26 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
       <!-- Left Sidebar -->
       <aside
         id="sidebar"
-        class="w-[220px] flex flex-col border-r border-[var(--color-border)] bg-[var(--color-surface-0)] fixed inset-y-0 left-0 z-40 -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out"
+        class="w-[232px] flex flex-col border-r border-[var(--color-border)] bg-[var(--color-surface-0)] fixed inset-y-0 left-0 z-40 -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out"
         data-collapsed="false"
         data-mobile-open="false"
       >
         <div class="flex flex-col h-full bg-[var(--color-surface-0)] relative">
-          <!-- Logo row (AGY TEMPLATES in RYZONE Style) -->
-          <div class="px-3 py-3.5 border-b border-[var(--color-border)] flex items-center justify-between gap-1.5 min-h-[65px] bg-[var(--color-surface-0)]">
+          <!-- Logo row -->
+          <div
+            id="sidebar-header-row"
+            class="px-3.5 py-3.5 border-b border-[var(--color-border)] flex items-center justify-between gap-2 min-h-[65px] bg-[var(--color-surface-0)]"
+          >
             <a
               href="/"
-              class="flex items-center gap-2 group min-w-0 overflow-hidden"
+              class="flex items-center gap-2.5 group min-w-0 overflow-visible"
             >
               <span class="w-8 h-8 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] flex items-center justify-center shrink-0 shadow-[0_0_16px_var(--ry-green-glow)]">
                 <img src="/brand/agy-ryzone-logo.svg" alt="" width="22" height="22" class="w-5.5 h-5.5 object-contain" />
               </span>
-              <span class="sidebar-text flex flex-col leading-none min-w-0">
-                <span class="font-display text-[17px] font-bold text-[var(--color-text-primary)] tracking-normal whitespace-nowrap leading-[0.95] group-hover:text-[var(--ry-green)] transition-colors">
+              <span class="sidebar-text flex items-center leading-none min-w-0">
+                <span class="font-display text-[17px] font-bold text-[var(--color-text-primary)] tracking-[0.01em] whitespace-nowrap leading-[0.95] group-hover:text-[var(--ry-green)] transition-colors">
                   AGY TEMPLATES
-                </span>
-                <span class="font-ui-mono text-[9px] uppercase tracking-[0.12em] text-[var(--ry-green)] mt-0.5">
-                  BY RYZONE
                 </span>
               </span>
             </a>
@@ -125,10 +135,10 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
               id="sidebar-toggle"
               type="button"
               class="hidden md:flex shrink-0 w-7 h-7 items-center justify-center rounded-lg hover:bg-[var(--color-surface-2)] transition-all duration-200 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer"
-              aria-label="Toggle sidebar"
+              aria-label="Collapse sidebar"
               title="Collapse sidebar"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200" aria-hidden="true">
                 <polyline points="11 17 6 12 11 7" />
                 <polyline points="18 17 13 12 18 7" />
               </svg>
@@ -150,34 +160,8 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
           <!-- Navigation -->
           <nav
             aria-label="Primary"
-            class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 space-y-1 scrollbar-thin"
+            class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 space-y-0.5 scrollbar-thin"
           >
-            <!-- WORKPLACE -->
-            <div class="px-2 pt-1 pb-2 overflow-hidden">
-              <span class="sidebar-section-label font-ui-mono text-[0.75rem] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none block">
-                Workplace
-              </span>
-            </div>
-
-            <button
-              type="button"
-              id="open-stack-sidebar-btn"
-              class="sidebar-nav-link w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors duration-150 cursor-pointer"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--color-text-secondary)]" aria-hidden="true">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-              </svg>
-              <span class="sidebar-text truncate">My Components</span>
-              <span
-                id="sidebar-stack-count"
-                class="sidebar-badge ml-auto hidden font-ui-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--color-accent-light)] text-[var(--color-accent)]"
-              >
-                0
-              </span>
-            </button>
-
-            <div class="my-3 border-t border-[var(--color-border)]"></div>
-
             <!-- BROWSE -->
             <div class="px-2 pt-1 pb-2 overflow-hidden">
               <span class="sidebar-section-label font-ui-mono text-[0.75rem] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none block">
@@ -192,7 +176,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
                 <a
                   href={meta.href}
                   data-active={isActive ? 'true' : 'false'}
-                  class="sidebar-nav-link flex items-center gap-3 px-3 py-2.5 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-all duration-150 group relative overflow-hidden"
+                  class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-all duration-150 group relative overflow-hidden"
                 >
                   {isActive && (
                     <span class="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[var(--ry-green)] shadow-[0_0_10px_var(--ry-green)]" aria-hidden="true"></span>
@@ -202,7 +186,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
                   </span>
                   <span class="sidebar-text font-ui-mono truncate">{meta.label}</span>
                   <span class="sidebar-badge ml-auto font-ui-mono text-[11.5px] font-semibold px-2 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-primary)] border border-[var(--color-border)]">
-                    {meta.displayCount}
+                    {meta.displayCount.toLocaleString('en-US')}
                   </span>
                 </a>
               );
@@ -222,15 +206,11 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
               <span class="sidebar-text truncate">ryzone.de</span>
             </a>
 
-            <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors">
+            <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors" title="GitHub (julian-schulte/antigravity-templates)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--color-text-secondary)]" aria-hidden="true">
-                <circle cx="12" cy="18" r="3" />
-                <circle cx="6" cy="6" r="3" />
-                <circle cx="18" cy="6" r="3" />
-                <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" />
-                <path d="M12 12v3" />
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
               </svg>
-              <span class="sidebar-text truncate">Forked Repo</span>
+              <span class="sidebar-text truncate">GitHub</span>
             </a>
 
             <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors">
@@ -242,11 +222,26 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
               <span class="sidebar-text truncate">aitmpl.com</span>
             </a>
 
-            <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors">
+            <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors" title="davila7/claude-code-templates">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--color-text-secondary)]" aria-hidden="true">
                 <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
               </svg>
-              <span class="sidebar-text truncate">davila7 Original</span>
+              <span class="sidebar-text truncate">davila7/claude-code-templates</span>
+            </a>
+
+            <a
+              href="/licenses"
+              data-active={activeNav === 'licenses' ? 'true' : 'false'}
+              class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors relative overflow-hidden"
+            >
+              {activeNav === 'licenses' && (
+                <span class="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[var(--ry-green)] shadow-[0_0_10px_var(--ry-green)]" aria-hidden="true"></span>
+              )}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class:list={['shrink-0', activeNav === 'licenses' ? 'text-[var(--color-accent)]' : 'text-[var(--color-text-secondary)]']} aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <span class="sidebar-text truncate">Licenses</span>
             </a>
 
             <button
@@ -261,22 +256,6 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
               <span class="sidebar-text truncate">Setup Guide</span>
             </button>
           </nav>
-
-          <!-- Bottom pinned bar -->
-          <div class="p-3 border-t border-[var(--color-border)] bg-[var(--color-surface-0)]">
-            <button
-              type="button"
-              id="open-stack-bottom-btn"
-              class="sidebar-nav-link w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors cursor-pointer"
-            >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span class="sidebar-text truncate">Export Stack</span>
-            </button>
-          </div>
         </div>
       </aside>
 
@@ -284,63 +263,49 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
       <main
         id="main-content"
         tabindex="-1"
-        class="flex-1 min-w-0 md:ml-[220px] overflow-y-auto overflow-x-hidden scrollbar-thin ryzone-canvas transition-all duration-300 ease-in-out"
+        class="flex-1 min-w-0 md:ml-[232px] overflow-y-auto overflow-x-hidden scrollbar-thin ryzone-canvas transition-all duration-300 ease-in-out"
       >
         <!-- Sticky Top Header (RYZONE Frosted Glass) -->
-        <header class="sticky top-0 z-20 border-b border-[var(--color-border)] transition-all duration-200" style="background: var(--glass-bg-nav); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);">
+        <header id="site-header" class="sticky top-0 z-20 border-b border-[var(--color-border)]" style="background: var(--glass-bg-nav); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);">
           <div class="flex items-center gap-2 sm:gap-3 justify-between px-4 sm:px-6 h-14">
-            <!-- Mobile menu button + RYZONE-styled Header Logo -->
-            <div class="flex items-center gap-2 shrink-0">
-              <button
-                id="mobile-menu-btn"
-                type="button"
-                class="md:hidden shrink-0 p-2 rounded border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] transition-all duration-150 flex items-center justify-center cursor-pointer"
-                aria-label="Toggle menu"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="4" y1="6" x2="20" y2="6" />
-                  <line x1="4" y1="12" x2="20" y2="12" />
-                  <line x1="4" y1="18" x2="20" y2="18" />
-                </svg>
-              </button>
-              <a
-                href="/"
-                class="flex items-center gap-2 pr-1 group"
-                aria-label="AGY TEMPLATES Home"
-              >
-                <span class="w-8 h-8 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] flex items-center justify-center shrink-0 shadow-[0_0_12px_var(--ry-green-glow)]">
-                  <img src="/brand/agy-ryzone-logo.svg" alt="AGY TEMPLATES RYZONE Logo" width="20" height="20" class="w-5 h-5 object-contain" />
-                </span>
-                <span class="hidden sm:inline md:hidden xl:inline font-display text-[19px] font-bold text-[var(--color-text-primary)] tracking-[0.02em] leading-none group-hover:text-[var(--ry-green)] transition-colors whitespace-nowrap">
-                  AGY TEMPLATES
-                </span>
-              </a>
-            </div>
+            <!-- Mobile menu button -->
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              class="md:hidden shrink-0 p-2 rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] transition-all duration-150 flex items-center justify-center cursor-pointer"
+              aria-label="Toggle menu"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+            </button>
 
             <!-- Terminal Search Trigger -->
             <button
               id="searchTrigger"
               type="button"
-              class="flex items-center gap-2 px-3 sm:px-4 py-2 border border-[var(--color-border)] rounded text-[13px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 flex-1 min-w-0 max-w-md whitespace-nowrap group font-ui-mono cursor-pointer text-left"
+              class="flex items-center gap-2 px-3 sm:px-4 py-2 border border-[var(--color-border)] rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 flex-1 min-w-0 max-w-md whitespace-nowrap group font-ui-mono cursor-pointer text-left"
               aria-label="Search components"
             >
               <span class="terminal-prompt text-[13px]">&gt;</span>
               <span class="truncate text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)]">
                 Search<span class="hidden sm:inline"> components</span>...
               </span>
-              <kbd class="hidden sm:inline-flex ml-auto items-center gap-1 px-2 py-0.5 text-[0.75rem] font-mono font-bold border border-[var(--color-border)] rounded bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] group-hover:border-[var(--color-accent)] transition-all">
+              <kbd data-search-shortcut class="hidden sm:inline-flex ml-auto items-center gap-1 px-2 py-0.5 text-[0.75rem] font-mono font-bold border border-[var(--color-border)] rounded-md bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] group-hover:border-[var(--color-accent)] transition-all">
                 <span class="text-[0.75rem]">⌘</span>K
               </kbd>
             </button>
 
-            <!-- Right Navbar Links: ryzone.de, Forked Repo, aitmpl.com, davila7/claude-code-templates -->
+            <!-- Right Navbar Links: ryzone.de, aitmpl.com, davila7/claude-code-templates, GitHub -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <nav aria-label="External links" class="hidden lg:flex items-center gap-1.5 font-ui-mono text-[12px]">
                 <a
                   href={SITE_CONFIG.hostUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-2.5 py-1.5 rounded border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-semibold hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors whitespace-nowrap"
+                  class="px-2.5 py-1.5 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-semibold hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors whitespace-nowrap"
                 >
                   ryzone.de
                 </a>
@@ -348,7 +313,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
                   href={SITE_CONFIG.upstreamSiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-2.5 py-1.5 rounded border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors whitespace-nowrap"
+                  class="px-2.5 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors whitespace-nowrap"
                   title="Original website (aitmpl.com)"
                 >
                   aitmpl.com
@@ -357,10 +322,10 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
                   href={SITE_CONFIG.upstreamRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="px-2.5 py-1.5 rounded border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors whitespace-nowrap"
+                  class="px-2.5 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors whitespace-nowrap"
                   title="Original repository davila7/claude-code-templates"
                 >
-                  davila7/original
+                  davila7/claude-code-templates
                 </a>
               </nav>
 
@@ -368,18 +333,14 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
                 href={SITE_CONFIG.sourceRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded border border-[var(--color-border)] text-[12.5px] font-ui-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 group"
-                aria-label="Forked repository julian-schulte/antigravity-templates"
-                title="Forked repository julian-schulte/antigravity-templates"
+                class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[12.5px] font-ui-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 group"
+                aria-label="GitHub repository julian-schulte/antigravity-templates"
+                title="GitHub repository julian-schulte/antigravity-templates"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="18" r="3" />
-                  <circle cx="6" cy="6" r="3" />
-                  <circle cx="18" cy="6" r="3" />
-                  <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" />
-                  <path d="M12 12v3" />
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                 </svg>
-                <span class="hidden sm:inline">Fork</span>
+                <span class="hidden sm:inline">GitHub</span>
                 <span class="flex items-center gap-1 pl-2 border-l border-[var(--color-border)] text-[var(--ry-green)]">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -403,16 +364,6 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
               </button>
-
-              <button
-                id="header-stack-btn"
-                type="button"
-                class="hidden items-center gap-1.5 px-3 py-2 rounded-lg ry-btn-primary text-[12px] font-ui-mono cursor-pointer"
-                aria-label="Open Antigravity Stack"
-              >
-                <span>Stack</span>
-                <span id="header-stack-count">0</span>
-              </button>
             </div>
           </div>
         </header>
@@ -420,19 +371,22 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         <!-- Page Slot -->
         <slot />
 
-        <!-- Footer (RYZONE Style + Last-Updated Sync Timestamp) -->
-        <footer class="border-t border-[var(--color-border)] mt-12 py-7 px-6 text-center text-sm text-[var(--color-text-secondary)] bg-[var(--color-surface-1)]/60">
+        <!-- Footer (Last-Updated Sync Timestamp & Licenses) -->
+        <footer class="border-t border-[var(--color-border)] mt-12 pt-7 pb-20 sm:pb-16 px-6 text-center text-sm text-[var(--color-text-secondary)] bg-[var(--color-surface-1)]/60">
           <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]">
             <a href={SITE_CONFIG.hostUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--ry-green)] font-semibold hover:underline transition-colors">ryzone.de</a>
-            <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ry-green)] transition-colors">Fork (julian-schulte)</a>
-            <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ry-green)] transition-colors">Original (aitmpl.com)</a>
+            <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ry-green)] transition-colors">GitHub</a>
+            <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ry-green)] transition-colors">aitmpl.com</a>
             <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ry-green)] transition-colors">davila7/claude-code-templates</a>
+            <a href="/licenses" class="hover:text-[var(--ry-green)] transition-colors">Licenses</a>
+            <a href="/imprint" class="hover:text-[var(--ry-green)] transition-colors">Imprint</a>
+            <a href="/privacy" class="hover:text-[var(--ry-green)] transition-colors">Privacy</a>
             <a href="/llms.txt" class="hover:text-[var(--ry-green)] transition-colors">llms.txt</a>
             <a href="/openapi.json" class="hover:text-[var(--ry-green)] transition-colors">API</a>
           </nav>
 
           <p class="mb-3 font-ui-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-text-tertiary)]">
-            AGY TEMPLATES · Powered by RYZONE · Based on aitmpl.com &amp; davila7/claude-code-templates
+            AGY TEMPLATES · <a href="/licenses" class="underline hover:text-[var(--ry-green)] transition-colors">MIT License</a> · Based on aitmpl.com &amp; davila7/claude-code-templates
           </p>
 
           <div class="flex items-center justify-center gap-6 flex-wrap mb-4">
@@ -454,32 +408,44 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
             </a>
           </div>
 
-          <!-- Last Updated Sync Timestamp Bar -->
+          <!-- Last Updated Timestamp Bar -->
           <div
             id="sync-timestamp-bar"
             class="inline-flex items-center justify-center gap-2.5 flex-wrap px-3.5 py-2 rounded-full border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[11.5px] text-[var(--color-text-secondary)]"
           >
-            <span class="w-2 h-2 rounded-full bg-[var(--ry-green)] shadow-[0_0_8px_var(--ry-green)] shrink-0" aria-hidden="true"></span>
+            <span class="w-2 h-2 rounded-full bg-[var(--ry-green)] ry-pulse-dot shrink-0" aria-hidden="true"></span>
             <span>
-              Zuletzt aktualisiert:
+              Last updated:
               <time id="last-updated-time" datetime={CATALOG_MANIFEST.syncedAt} class="text-[var(--color-text-primary)] font-semibold">
                 {lastUpdatedLabel}
               </time>
             </span>
             {lastCommitShort && (
               <span class="text-[var(--color-text-tertiary)]">
-                · Fork <code class="text-[var(--ry-green)]">#{lastCommitShort}</code>
+                · GitHub <code class="text-[var(--ry-green)]">#{lastCommitShort}</code>
               </span>
             )}
             <span class="text-[var(--color-text-tertiary)]">
-              · {CATALOG_MANIFEST.totalComponents.toLocaleString('de-DE')} Vorlagen · Auto-Sync 02:00 Uhr
+              · {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} components
             </span>
           </div>
 
-          <p class="mt-3 text-[12px]">
+          <p class="mt-3 text-[12px] flex items-center justify-center gap-3 flex-wrap">
             <button type="button" id="footer-guide-btn" class="underline hover:text-[var(--ry-green)] transition-colors cursor-pointer">
-              Antigravity customization &amp; cron sync guide
+              Antigravity customization &amp; install guide
             </button>
+            <span class="text-[var(--color-text-tertiary)]" aria-hidden="true">·</span>
+            <a href="/licenses" class="underline hover:text-[var(--ry-green)] transition-colors">
+              Open-source licenses &amp; attribution
+            </a>
+            <span class="text-[var(--color-text-tertiary)]" aria-hidden="true">·</span>
+            <a href="/imprint" class="underline hover:text-[var(--ry-green)] transition-colors">
+              Imprint
+            </a>
+            <span class="text-[var(--color-text-tertiary)]" aria-hidden="true">·</span>
+            <a href="/privacy" class="underline hover:text-[var(--ry-green)] transition-colors">
+              Privacy Policy
+            </a>
           </p>
         </footer>
       </main>
@@ -493,7 +459,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
       aria-modal="true"
       aria-label="Search Antigravity components"
     >
-      <div class="w-full max-w-2xl rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)] shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
+      <div class="ry-modal-panel w-full max-w-2xl rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-0)] shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
         <div class="flex items-center gap-2.5 px-4 py-3 border-b border-[var(--color-border)]">
           <span class="terminal-prompt font-ui-mono text-[14px]">&gt;</span>
           <input
@@ -543,7 +509,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
       aria-modal="true"
       aria-labelledby="cm-title"
     >
-      <div class="w-full max-w-3xl rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="ry-modal-panel w-full max-w-3xl rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-0)] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
         <!-- Header -->
         <div class="px-5 py-4 border-b border-[var(--color-border)] flex items-start justify-between gap-4 bg-[var(--color-surface-1)]">
           <div class="min-w-0">
@@ -639,6 +605,13 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
             >
               GitHub ↗
             </a>
+            <a
+              href="/licenses"
+              class="px-3 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[12px] font-ui-mono text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors"
+              title="View upstream MIT and component licenses"
+            >
+              License
+            </a>
           </div>
           <div class="flex items-center gap-2">
             <button
@@ -660,72 +633,104 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
       </div>
     </div>
 
-    <!-- My Components / Stack Drawer -->
+    <!-- Morphing Bottom-Right My Components Dock (Upward-Growing Panel + Morphing Green Button) -->
     <div
-      id="stack-drawer"
-      class="hidden fixed inset-0 z-50 modal-backdrop flex justify-end"
-      role="dialog"
-      aria-modal="true"
-      aria-label="My Antigravity Components Stack"
+      id="my-components-dock"
+      data-open="false"
+      class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col max-w-[calc(100vw-2rem)]"
     >
-      <div class="w-full max-w-md bg-[var(--color-surface-0)] border-l border-[var(--color-border)] h-full flex flex-col shadow-2xl">
-        <div class="px-5 py-4 border-b border-[var(--color-border)] flex items-center justify-between">
-          <div>
-            <h2 class="text-[15px] font-bold font-ui-mono text-[var(--color-text-primary)]">My Antigravity Stack</h2>
-            <p class="text-[12px] text-[var(--color-text-tertiary)]">One script installs all selected components</p>
+      <!-- Upward-Growing Right Sidebar Panel (content-sized, no top close arrow) -->
+      <div id="stack-drawer-wrap" aria-hidden="true">
+        <section
+          id="stack-drawer"
+          class="min-h-0 overflow-hidden max-h-[min(70vh,580px)] flex flex-col"
+          role="region"
+          aria-label="My Components Stack"
+        >
+          <div class="px-4 py-3.5 border-b border-[var(--color-border)] bg-[var(--color-surface-1)]/90 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] flex items-center justify-center shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <h2 class="font-display text-[20px] leading-none font-bold uppercase text-[var(--color-text-primary)] truncate">My Components</h2>
+                <span id="stack-panel-count" class="font-ui-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--ry-green-subtle)] border border-[var(--ry-green-border)] text-[var(--ry-green)] tabular-nums">0</span>
+              </div>
+              <p class="text-[11.5px] text-[var(--color-text-tertiary)] truncate mt-0.5">Combined Antigravity Install Stack</p>
+            </div>
           </div>
-          <button
-            type="button"
-            id="close-stack-drawer"
-            class="p-1.5 rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] cursor-pointer"
-            aria-label="Close stack drawer"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
 
-        <div class="px-5 py-3 border-b border-[var(--color-border)] bg-[var(--color-surface-1)] flex items-center justify-between gap-2 text-[11.5px] font-ui-mono">
-          <div class="inline-flex rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5">
-            <button type="button" data-stack-scope="workspace" class="stack-scope-btn px-2 py-1 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold cursor-pointer">.agents/</button>
-            <button type="button" data-stack-scope="global" class="stack-scope-btn px-2 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">~/.gemini/config/</button>
+          <div class="px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-surface-1)]/60 flex items-center justify-between gap-2 text-[11px] font-ui-mono">
+            <div class="inline-flex rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5">
+              <button type="button" data-stack-scope="workspace" class="stack-scope-btn px-2 py-1 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold cursor-pointer">.agents/</button>
+              <button type="button" data-stack-scope="global" class="stack-scope-btn px-2 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">~/.gemini/config/</button>
+            </div>
+            <div class="inline-flex rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5">
+              <button type="button" data-stack-shell="powershell" class="stack-shell-btn px-2 py-1 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold cursor-pointer">PowerShell</button>
+              <button type="button" data-stack-shell="bash" class="stack-shell-btn px-2 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">Bash</button>
+            </div>
           </div>
-          <div class="inline-flex rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5">
-            <button type="button" data-stack-shell="powershell" class="stack-shell-btn px-2 py-1 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold cursor-pointer">PowerShell</button>
-            <button type="button" data-stack-shell="bash" class="stack-shell-btn px-2 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">Bash</button>
-          </div>
-        </div>
 
-        <div id="stack-items-list" class="flex-1 overflow-y-auto p-4 space-y-2"></div>
+          <div id="stack-items-list" class="overflow-y-auto p-3.5 space-y-2 max-h-[36vh] scrollbar-thin"></div>
 
-        <div class="p-4 border-t border-[var(--color-border)] bg-[var(--color-surface-1)] space-y-2">
-          <button
-            type="button"
-            id="copy-stack-script-btn"
-            class="w-full py-2.5 px-4 rounded-lg ry-btn-primary font-ui-mono text-[12.5px] cursor-pointer"
-          >
-            Copy Combined Install Script
-          </button>
-          <div class="flex gap-2">
+          <div class="p-3.5 border-t border-[var(--color-border)] bg-[var(--color-surface-1)]/90 space-y-2">
             <button
               type="button"
-              id="download-stack-script-btn"
-              class="flex-1 py-2 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+              id="copy-stack-script-btn"
+              class="w-full py-2 px-3.5 rounded-lg ry-btn-primary font-ui-mono text-[12px] cursor-pointer"
             >
-              Download Script
+              Copy Combined Install Script
             </button>
-            <button
-              type="button"
-              id="clear-stack-btn"
-              class="py-2 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] text-[var(--color-text-tertiary)] hover:text-red-500 transition-colors cursor-pointer"
-            >
-              Clear
-            </button>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                id="download-stack-script-btn"
+                class="flex-1 py-1.5 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[11.5px] font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+              >
+                Download Script
+              </button>
+              <button
+                type="button"
+                id="clear-stack-btn"
+                class="py-1.5 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] hover:text-red-500 transition-colors cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
+
+      <!-- Morphing Bottom Green Toggle / Minimize Button -->
+      <button
+        type="button"
+        id="open-stack-fab"
+        aria-expanded="false"
+        aria-controls="stack-drawer"
+        aria-label="Toggle My Components"
+        class="ry-btn-primary flex items-center justify-between gap-2 px-4 py-2.5 font-ui-mono text-[12.5px] whitespace-nowrap cursor-pointer"
+      >
+        <span class="inline-flex items-center gap-2 min-w-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>My Components</span>
+          <span
+            id="fab-stack-count"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[var(--ry-ink-on-green)] text-[var(--ry-green)] text-[11px] font-bold tabular-nums shrink-0"
+          >
+            0
+          </span>
+        </span>
+        <span class="inline-flex items-center gap-1 shrink-0">
+          <span id="fab-minimize-label" class="text-[11px] font-semibold uppercase tracking-wider">Minimize</span>
+          <svg id="fab-stack-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+        </span>
+      </button>
     </div>
 
     <!-- Antigravity Setup Guide Modal -->
@@ -736,10 +741,10 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
       aria-modal="true"
       aria-label="Antigravity Customization Guide"
     >
-      <div class="w-full max-w-2xl rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="ry-modal-panel w-full max-w-2xl rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-0)] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         <div class="px-5 py-4 border-b border-[var(--color-border)] flex items-center justify-between bg-[var(--color-surface-1)]">
           <div>
-            <h2 class="text-[16px] font-bold font-ui-mono text-[var(--color-text-primary)]">Antigravity Discovery &amp; Install Guide</h2>
+            <h2 class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">Antigravity Discovery &amp; Install Guide</h2>
             <p class="text-[12px] text-[var(--color-text-tertiary)]">Every component here is formatted for native Antigravity discovery</p>
           </div>
           <button type="button" id="close-guide-modal" class="p-1.5 rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] cursor-pointer" aria-label="Close guide">
@@ -771,7 +776,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
             <strong class="text-[var(--color-text-primary)]">Hooks &amp; MCPs:</strong> Lifecycle hooks use Antigravity's camelCase protojson schema (<code>PreToolUse</code>, <code>PostToolUse</code>, <code>SessionStart</code>, <code>Stop</code>). MCP configs support local Stdio and remote Streamable HTTP endpoints.
           </p>
           <p>
-            <strong class="text-[var(--color-text-primary)]">Live GitHub Data Source &amp; ryzone.de API:</strong> All {CATALOG_MANIFEST.totalComponents} components are synchronized from <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="underline text-[var(--color-accent)]">{SITE_CONFIG.sourceRepo}</a> and exposed as static JSON shards under <code>/catalog/manifest.json</code> and <code>/openapi.json</code> for seamless integration into <strong>ryzone.de</strong>.
+            <strong class="text-[var(--color-text-primary)]">Live GitHub Data Source &amp; Licensing:</strong> All {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} components are synced from <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="underline text-[var(--color-accent)]">{SITE_CONFIG.sourceRepo}</a> (forked from MIT-licensed <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline text-[var(--color-accent)]">{SITE_CONFIG.upstreamRepo}</a>) and exposed as static JSON shards under <code>/catalog/manifest.json</code> and <code>/openapi.json</code>. See <a href="/licenses" class="underline text-[var(--color-accent)]">Licenses &amp; Attribution</a> for full open-source notices.
           </p>
         </div>
       </div>
@@ -780,7 +785,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
     <!-- Toast -->
     <div
       id="toast"
-      class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-text-primary)] text-[var(--color-surface-0)] font-ui-mono text-[12.5px] font-medium shadow-xl"
+      class="hidden ry-toast-in fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg border border-[var(--ry-green-border)] bg-[var(--color-surface-1)] text-[var(--color-text-primary)] font-ui-mono text-[12.5px] font-medium shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),0_0_20px_var(--ry-green-glow)] whitespace-nowrap max-w-[calc(100vw-2rem)] truncate"
       role="status"
       aria-live="polite"
     ></div>
@@ -1162,35 +1167,33 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         if (overlay) overlay.addEventListener('click', function () { setMobileSidebar(false); });
 
         if (sidebarToggle && sidebar) {
+          var applySidebarToggleA11y = function (isCollapsed) {
+            sidebarToggle.setAttribute('aria-label', isCollapsed ? 'Expand sidebar' : 'Collapse sidebar');
+            sidebarToggle.title = isCollapsed ? 'Expand sidebar' : 'Collapse sidebar';
+          };
           var savedCol = localStorage.getItem(SIDEBAR_KEY) === 'true';
           if (savedCol && window.innerWidth >= 768) {
             sidebar.dataset.collapsed = 'true';
             document.body.classList.add('sidebar-is-collapsed');
+            applySidebarToggleA11y(true);
           }
           sidebarToggle.addEventListener('click', function () {
             var collapsed = sidebar.dataset.collapsed === 'true';
             var next = !collapsed;
             sidebar.dataset.collapsed = next ? 'true' : 'false';
             document.body.classList.toggle('sidebar-is-collapsed', next);
+            applySidebarToggleA11y(next);
             try { localStorage.setItem(SIDEBAR_KEY, String(next)); } catch (e) {}
           });
         }
 
-        // Stack badges & drawer
+        // Stack badges & floating upward-growing dock
         function updateStackBadges() {
           var count = state.stack.length;
-          var sbCount = document.getElementById('sidebar-stack-count');
-          var hdBtn = document.getElementById('header-stack-btn');
-          var hdCount = document.getElementById('header-stack-count');
-          if (sbCount) {
-            sbCount.textContent = String(count);
-            sbCount.classList.toggle('hidden', count === 0);
-          }
-          if (hdBtn && hdCount) {
-            hdCount.textContent = String(count);
-            hdBtn.classList.toggle('hidden', count === 0);
-            hdBtn.classList.toggle('flex', count > 0);
-          }
+          var fabCount = document.getElementById('fab-stack-count');
+          var panelCount = document.getElementById('stack-panel-count');
+          if (fabCount) fabCount.textContent = String(count);
+          if (panelCount) panelCount.textContent = String(count);
           document.querySelectorAll('[data-stack-add]').forEach(function (btn) {
             var id = btn.getAttribute('data-stack-add');
             var inStack = state.stack.indexOf(id) !== -1;
@@ -1204,38 +1207,58 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
               toggleBtn.textContent = has ? '✓ In Stack (Remove)' : '+ Add to Stack';
             }
           }
+          var dockEl = document.getElementById('my-components-dock');
+          if (dockEl && dockEl.dataset.open === 'true') {
+            renderStackDrawer();
+          }
         }
 
         function renderStackDrawer() {
           var list = document.getElementById('stack-items-list');
           if (!list) return;
           if (!state.stack.length) {
-            list.innerHTML = '<div class="text-center py-10 px-4"><p class="font-ui-mono text-[13px] font-semibold text-[var(--color-text-primary)] mb-1">Your Antigravity stack is empty</p><p class="text-[12px] text-[var(--color-text-tertiary)]">Click any component or "+ Add Page to Stack" to build a one-command Antigravity installer.</p></div>';
+            list.innerHTML = '<div class="text-center py-5 px-3"><p class="font-ui-mono text-[12.5px] font-semibold text-[var(--color-text-primary)] mb-1">No components selected yet</p><p class="text-[11.5px] text-[var(--color-text-tertiary)]">Click any component or "+ Add Page to Stack" to generate a single Antigravity install script.</p></div>';
             return;
           }
           list.innerHTML = state.stack.map(function (id) {
             var c = CATALOG_MAP[id];
             if (!c) return '';
             var target = state.stackScope === 'workspace' ? c.workspacePath : c.globalPath;
-            return '<div class="flex items-start justify-between gap-2 p-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)]">' +
+            return '<div class="flex items-start justify-between gap-2 p-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)]">' +
               '<button type="button" data-open-comp="' + c.id + '" class="text-left min-w-0 flex-1 cursor-pointer">' +
-              '<div class="font-ui-mono text-[12.5px] font-bold text-[var(--color-text-primary)] truncate hover:text-[var(--color-accent)]">' + c.name + '</div>' +
-              '<div class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)] truncate">' + target + '</div>' +
+              '<div class="font-ui-mono text-[12px] font-bold text-[var(--color-text-primary)] truncate hover:text-[var(--color-accent)]">' + c.name + '</div>' +
+              '<div class="font-ui-mono text-[10.5px] text-[var(--color-text-tertiary)] truncate">' + target + '</div>' +
               '</button>' +
-              '<button type="button" data-remove-stack="' + c.id + '" class="px-2 py-1 rounded text-[11px] font-ui-mono text-[var(--color-text-tertiary)] hover:text-red-500 cursor-pointer" aria-label="Remove ' + c.name + '">✕</button>' +
+              '<button type="button" data-remove-stack="' + c.id + '" class="px-1.5 py-0.5 rounded text-[11px] font-ui-mono text-[var(--color-text-tertiary)] hover:text-red-500 cursor-pointer" aria-label="Remove ' + c.name + '">✕</button>' +
               '</div>';
           }).join('');
         }
 
+        function setStackOpen(open) {
+          var dock = document.getElementById('my-components-dock');
+          var wrap = document.getElementById('stack-drawer-wrap');
+          var fab = document.getElementById('open-stack-fab');
+          if (open) renderStackDrawer();
+          if (dock) dock.dataset.open = open ? 'true' : 'false';
+          if (wrap) wrap.setAttribute('aria-hidden', open ? 'false' : 'true');
+          if (fab) {
+            fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+            fab.setAttribute('aria-label', open ? 'Minimize My Components' : 'Open My Components');
+          }
+        }
+
         function openStackDrawer() {
-          renderStackDrawer();
-          var d = document.getElementById('stack-drawer');
-          if (d) d.classList.remove('hidden');
+          setStackOpen(true);
         }
 
         function closeStackDrawer() {
-          var d = document.getElementById('stack-drawer');
-          if (d) d.classList.add('hidden');
+          setStackOpen(false);
+        }
+
+        function toggleStackDrawer() {
+          var dock = document.getElementById('my-components-dock');
+          var isOpen = dock && dock.dataset.open === 'true';
+          setStackOpen(!isOpen);
         }
 
         // Component Inspector Modal
@@ -1292,7 +1315,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
           var ghLink = document.getElementById('cm-github-link');
           if (ghLink) ghLink.href = comp.githubUrl || 'https://github.com/julian-schulte/antigravity-templates';
           var statusEl = document.getElementById('cm-sync-status');
-          if (statusEl) statusEl.textContent = RAW_CACHE[comp.id] ? 'Live from GitHub fork' : 'Loading from GitHub fork...';
+          if (statusEl) statusEl.textContent = RAW_CACHE[comp.id] ? 'Live from GitHub' : 'Loading from GitHub...';
           renderComponentModal();
           document.getElementById('component-modal').classList.remove('hidden');
           fetchLiveComponentFile(comp, function (fromGithub) {
@@ -1381,14 +1404,8 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         var closeCompBtn = document.getElementById('close-component-modal');
         if (closeCompBtn) closeCompBtn.addEventListener('click', closeComponentModal);
 
-        var openStack1 = document.getElementById('open-stack-sidebar-btn');
-        var openStack2 = document.getElementById('open-stack-bottom-btn');
-        var openStack3 = document.getElementById('header-stack-btn');
-        [openStack1, openStack2, openStack3].forEach(function (b) {
-          if (b) b.addEventListener('click', openStackDrawer);
-        });
-        var closeStackBtn = document.getElementById('close-stack-drawer');
-        if (closeStackBtn) closeStackBtn.addEventListener('click', closeStackDrawer);
+        var openStackFab = document.getElementById('open-stack-fab');
+        if (openStackFab) openStackFab.addEventListener('click', toggleStackDrawer);
 
         var openGuide1 = document.getElementById('open-guide-sidebar-btn');
         var openGuide2 = document.getElementById('header-guide-btn');
@@ -1584,9 +1601,19 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
           // Close modals on backdrop click
           if (target.id === 'search-modal') closeSearchModal();
           if (target.id === 'component-modal') closeComponentModal();
-          if (target.id === 'stack-drawer') closeStackDrawer();
           if (target.id === 'guide-modal') closeGuideModal();
         });
+
+        // Adapt search shortcut badge to OS (CTRL + K on Windows/non-Mac, ⌘K on macOS)
+        (function () {
+          var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+          var isMac = /mac|iphone|ipad|ipod/i.test(platform);
+          if (!isMac) {
+            document.querySelectorAll('[data-search-shortcut]').forEach(function (el) {
+              el.textContent = 'CTRL + K';
+            });
+          }
+        })();
 
         // Keyboard shortcuts: Cmd/Ctrl+K and Escape
         document.addEventListener('keydown', function (e) {
@@ -1630,6 +1657,67 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         };
 
         updateStackBadges();
+
+        // Global ryzone.de Page-Load & Scroll-Reveal Engine (heroRise + IntersectionObserver .reveal + sticky header depth)
+        (function () {
+          var mainScroller = document.getElementById('main-content');
+          var siteHeader = document.getElementById('site-header');
+          if (mainScroller && siteHeader) {
+            var syncHeaderScroll = function () {
+              siteHeader.classList.toggle('is-scrolled', mainScroller.scrollTop > 8);
+            };
+            mainScroller.addEventListener('scroll', syncHeaderScroll, { passive: true });
+            syncHeaderScroll();
+          }
+
+          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var revealTargets = Array.prototype.slice.call(
+            document.querySelectorAll('#main-content section, #main-content footer, #catalog-cards-grid > [data-comp-card]')
+          );
+
+          if (!revealTargets.length) return;
+          if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+            revealTargets.forEach(function (el) { el.setAttribute('data-visible', 'true'); });
+            return;
+          }
+
+          var rootRect = mainScroller ? mainScroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.setAttribute('data-visible', 'true');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            {
+              root: mainScroller || null,
+              threshold: 0.06,
+              rootMargin: '0px 0px -32px 0px',
+            }
+          );
+
+          var visibleIdx = 0;
+          revealTargets.forEach(function (el) {
+            el.classList.add('reveal');
+            var r = el.getBoundingClientRect();
+            var inInitialView = r.top < rootRect.bottom - 20;
+            if (inInitialView) {
+              el.style.setProperty('--reveal-delay', Math.min(visibleIdx * 55, 220) + 'ms');
+              el.setAttribute('data-reveal-ready', 'true');
+              visibleIdx++;
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  el.setAttribute('data-visible', 'true');
+                });
+              });
+            } else {
+              el.setAttribute('data-reveal-ready', 'true');
+              observer.observe(el);
+            }
+          });
+        })();
       })();
     </script>
   </body>

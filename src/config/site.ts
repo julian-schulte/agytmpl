@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brandName: 'AGY TEMPLATES',
   brandShort: 'AGY',
-  fullTitle: 'AGY TEMPLATES — by RYZONE',
+  fullTitle: 'AGY TEMPLATES — Antigravity & Gemini Component Registry',
   hostDomain: 'ryzone.de',
   hostUrl: 'https://ryzone.de',
   sourceRepo: 'julian-schulte/antigravity-templates',
@@ -11,7 +11,20 @@ export const SITE_CONFIG = {
   upstreamSiteUrl: 'https://www.aitmpl.com/',
   upstreamRepo: 'davila7/claude-code-templates',
   upstreamRepoUrl: 'https://github.com/davila7/claude-code-templates',
+  upstreamLicenseUrl: 'https://github.com/davila7/claude-code-templates/blob/main/LICENSE',
   rawBaseUrl: 'https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main',
+  legal: {
+    name: 'Julian Schulte',
+    street: 'Von-Galen-Str. 13a',
+    postalCity: '46348 Raesfeld',
+    countryDe: 'Deutschland',
+    countryEn: 'Germany',
+    email: 'hi@ryzone.de',
+    hostProvider: 'IONOS SE',
+    hostAddressDe: 'Elgendorfer Str. 57, 56410 Montabaur, Deutschland',
+    hostAddressEn: 'Elgendorfer Str. 57, 56410 Montabaur, Germany',
+    hostPrivacyUrl: 'https://www.ionos.de/terms-gtc/terms-privacy',
+  },
 } as const;
 
 export function withBase(path: string): string {

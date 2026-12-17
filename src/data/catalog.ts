@@ -56,7 +56,7 @@ export const COLLECTIONS: StarterCollection[] = [
   {
     slug: 'frontend-that-looks-designed',
     title: 'Frontend that looks designed',
-    description: 'Design judgment, UI code standards, a frontend builder and a UX reviewer — synced from your fork for .agents/skills/.',
+    description: 'Design judgment, UI code standards, a frontend builder and a UX reviewer — synced from GitHub for .agents/skills/.',
     componentIds: [
       findId('skills', 'frontend-design'),
       findId('skills', 'senior-frontend'),
@@ -68,7 +68,7 @@ export const COLLECTIONS: StarterCollection[] = [
   {
     slug: 'security-baseline',
     title: 'Security baseline',
-    description: 'Find vulnerabilities, lock down sensitive files, and add Antigravity PreToolUse hooks from your GitHub fork.',
+    description: 'Find vulnerabilities, lock down sensitive files, and add Antigravity PreToolUse hooks from GitHub.',
     componentIds: [
       findId('skills', 'senior-security'),
       findId('settings', 'deny-sensitive-files'),

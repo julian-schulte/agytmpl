@@ -72,6 +72,10 @@ html.dark {
   --radius-md: 14px;
   --radius-lg: 20px;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-fast: 0.18s;
+  --dur-mid: 0.36s;
+  --dur-reveal: 0.68s;
   --filter-control-height: 42px;
 }
 
@@ -159,14 +163,26 @@ body {
   font-weight: 700;
 }
 
-/* RYZONE Glass Surface */
+/* RYZONE Glass Surface with Cinematic Rim-Lighting */
 .ry-glass {
+  position: relative;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-color: var(--glass-border);
   box-shadow: var(--glass-shadow);
-  transition: transform 240ms var(--ease-expo), border-color 180ms ease, background-color 180ms ease, box-shadow 240ms var(--ease-expo);
+  transition: transform 240ms var(--ease-expo), border-color 180ms ease, background-color 180ms ease, box-shadow 260ms var(--ease-expo);
+}
+
+.ry-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0 14% auto 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  pointer-events: none;
+  opacity: 0.75;
+  transition: opacity 220ms ease, background 220ms ease;
 }
 
 .ry-glass:hover {
@@ -175,16 +191,315 @@ body {
   box-shadow: var(--glass-shadow-hover);
 }
 
+.ry-glass:hover::before {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, rgba(0, 254, 0, 0.65), transparent);
+}
+
+.ry-card-interactive {
+  will-change: transform;
+}
+
+.ry-card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+.ry-card-interactive:active {
+  transform: translateY(0) scale(0.995);
+}
+
 .ry-btn-primary {
   background-color: var(--ry-green);
   color: var(--ry-ink-on-green);
   font-weight: 700;
-  transition: background-color 180ms ease, box-shadow 220ms var(--ease-expo), transform 180ms var(--ease-expo);
+  transition: background-color 180ms ease, box-shadow 240ms var(--ease-expo), transform 180ms var(--ease-expo);
 }
 
 .ry-btn-primary:hover {
   background-color: var(--ry-green-dim);
-  box-shadow: 0 0 24px var(--ry-green-glow);
+  box-shadow: 0 0 26px var(--ry-green-glow);
+  transform: translateY(-1px);
+}
+
+.ry-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Unified Keyboard Focus Ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ry-green);
+  outline-offset: 2px;
+}
+
+/* Precision Motion Keyframes */
+@keyframes ry-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ry-dock-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ry-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ry-status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 6px var(--ry-green);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 14px var(--ry-green);
+    opacity: 0.72;
+  }
+}
+
+.ry-modal-panel {
+  animation: ry-modal-in 220ms var(--ease-expo) both;
+}
+
+.ry-dock-panel {
+  animation: ry-dock-rise 240ms var(--ease-expo) both;
+}
+
+.ry-tab-panel:not([hidden]) {
+  animation: ry-fade-up 180ms var(--ease-expo) both;
+}
+
+.ry-toast-in {
+  animation: ry-fade-up 200ms var(--ease-expo) both;
+}
+
+.ry-pulse-dot {
+  animation: ry-status-pulse 2.8s ease-in-out infinite;
+}
+
+/* RYZONE Global Page-Load & Scroll-Reveal Properties (matched from ryzone.de) */
+@keyframes heroRise {
+  0% {
+    opacity: 0.01;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ry-hero-stagger > * {
+  animation: heroRise 0.64s var(--ease-expo) backwards;
+}
+.ry-hero-stagger > :nth-child(2) {
+  animation-delay: 75ms;
+}
+.ry-hero-stagger > :nth-child(3) {
+  animation-delay: 145ms;
+}
+.ry-hero-stagger > :nth-child(4) {
+  animation-delay: 215ms;
+}
+.ry-hero-stagger > :nth-child(5) {
+  animation-delay: 285ms;
+}
+
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-expo),
+    transform var(--dur-reveal) var(--ease-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-reveal-ready="true"]:not([data-visible="true"]) {
+  opacity: 0.08;
+  transform: translateY(24px);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky Header Scrolled Depth (matched from ryzone.de) */
+#site-header {
+  transition:
+    background-color var(--dur-mid) var(--ease-expo),
+    border-color var(--dur-mid) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo);
+}
+
+#site-header.is-scrolled {
+  border-bottom-color: var(--glass-border-strong);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* Two-Step Morphing Bottom-Right My Components Dock (Fluid ease-in-out + Blur Reveal)
+   Open:   Step 1 = button widens smoothly -> Step 2 = sidebar unfurls upward blurred, then sharpens
+   Close:  Step 1 = content blurs & retracts downward -> Step 2 = button shrinks back to pill */
+#my-components-dock {
+  width: 224px;
+  border-radius: 22px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.8), 0 0 24px var(--ry-green-glow);
+  overflow: hidden;
+  will-change: width;
+  /* Closing Step 2: smoothly shrink back after sidebar collapses */
+  transition:
+    width 340ms ease-in-out 300ms,
+    border-radius 280ms ease-in-out 260ms,
+    border-color 240ms ease-in-out 200ms,
+    background-color 240ms ease-in-out 200ms,
+    box-shadow 300ms ease-in-out 240ms;
+}
+
+#my-components-dock[data-open="true"] {
+  width: min(calc(100vw - 2rem), 390px);
+  border-radius: 16px;
+  border-color: var(--ry-green-border);
+  background: var(--glass-bg-popover);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.85), 0 0 28px var(--ry-green-glow);
+  /* Opening Step 1: smoothly widen button to full sidebar width first */
+  transition:
+    width 340ms ease-in-out 0ms,
+    border-radius 260ms ease-in-out 0ms,
+    border-color 260ms ease-in-out 260ms,
+    background-color 260ms ease-in-out 260ms,
+    box-shadow 320ms ease-in-out 240ms;
+}
+
+#stack-drawer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  justify-items: end;
+  pointer-events: none;
+  /* Closing Step 1: retract sidebar smoothly downward */
+  transition: grid-template-rows 300ms ease-in-out 40ms;
+}
+
+#my-components-dock[data-open="true"] #stack-drawer-wrap {
+  grid-template-rows: 1fr;
+  pointer-events: auto;
+  /* Opening Step 2: grow sidebar upward after button reaches full width */
+  transition: grid-template-rows 380ms ease-in-out 300ms;
+}
+
+#stack-drawer {
+  width: min(calc(100vw - 2rem), 390px);
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(6px);
+  will-change: opacity, filter, transform;
+  /* Closing: blur content first so nothing jumps while collapsing */
+  transition:
+    filter 180ms ease-in-out 0ms,
+    opacity 200ms ease-in-out 40ms,
+    transform 240ms ease-in-out 40ms;
+}
+
+#my-components-dock[data-open="true"] #stack-drawer {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+  /* Opening: appear softly blurred while expanding, then sharpen smoothly as it settles */
+  transition:
+    opacity 300ms ease-in-out 320ms,
+    transform 360ms ease-in-out 320ms,
+    filter 420ms ease-in-out 440ms;
+}
+
+#open-stack-fab {
+  width: 100%;
+  border-radius: 22px;
+  /* Closing: restore pill radius as drawer finishes collapsing */
+  transition:
+    border-radius 260ms ease-in-out 260ms,
+    background-color 200ms ease-in-out 0ms,
+    box-shadow 240ms ease-in-out 240ms;
+}
+
+#open-stack-fab:hover {
+  transform: none;
+}
+
+#my-components-dock[data-open="true"] #open-stack-fab {
+  border-radius: 0 0 15px 15px;
+  box-shadow: none;
+  /* Opening: flatten top corners seamlessly as Step 2 sidebar emerges */
+  transition:
+    border-radius 240ms ease-in-out 280ms,
+    background-color 200ms ease-in-out 0ms,
+    box-shadow 240ms ease-in-out 260ms;
+}
+
+#fab-stack-chevron {
+  transition: transform 320ms ease-in-out 300ms;
+}
+
+#my-components-dock[data-open="true"] #fab-stack-chevron {
+  transform: rotate(180deg);
+  transition: transform 320ms ease-in-out 60ms;
+}
+
+#fab-minimize-label {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 280ms ease-in-out 280ms, opacity 200ms ease-in-out 240ms;
+}
+
+#my-components-dock[data-open="true"] #fab-minimize-label {
+  max-width: 80px;
+  opacity: 1;
+  transition: max-width 300ms ease-in-out 100ms, opacity 240ms ease-in-out 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-reveal-ready="true"]:not([data-visible="true"]) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  #stack-drawer {
+    filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ry-card-interactive:hover,
+  .ry-btn-primary:hover {
+    transform: none !important;
+  }
 }
 
 /* ASCII Hero Art in RYZONE Neon Green */
@@ -388,6 +703,18 @@ body {
 /* Sidebar collapsed mode on desktop */
 #sidebar[data-collapsed="true"] {
   width: 68px;
+}
+
+#sidebar[data-collapsed="true"] #sidebar-header-row {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px;
+}
+
+#sidebar[data-collapsed="true"] #sidebar-toggle svg {
+  transform: rotate(180deg);
 }
 
 #sidebar[data-collapsed="true"] .sidebar-text,

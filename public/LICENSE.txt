@@ -1,0 +1,46 @@
+MIT License
+
+Copyright (c) 2025 Daniel (San) Ávila (Original aitmpl.com / davila7/claude-code-templates)
+Copyright (c) 2026 AGY TEMPLATES Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+THIRD-PARTY & UPSTREAM COMPONENT NOTICES
+================================================================================
+
+This project adapts and mirrors catalog metadata and component templates derived
+from https://www.aitmpl.com/ and https://github.com/davila7/claude-code-templates.
+Individual upstream components retain their original licenses and attributions:
+
+- davila7/claude-code-templates (MIT) — Copyright (c) 2025 Daniel (San) Ávila
+- K-Dense-AI/claude-scientific-skills (MIT) — K-Dense Inc.
+- obra/superpowers (MIT) — Copyright (c) 2025 Jesse Vincent
+- alirezarezvani/claude-skills (MIT) — Alireza Rezvani
+- wshobson/agents (MIT)
+- hesreallyhim/awesome-claude-code (CC0 1.0 Universal)
+- mehdi-lamrani/awesome-claude-skills (Apache License 2.0)
+- cocoindex-claude (Apache License 2.0)
+- microsoft/playwright-cli derived skill (Apache License 2.0) —
+  Copyright (c) Microsoft Corporation
+- NerdyChefsAI Skills (MIT)
+- move-code-quality-skill (MIT)
+- anthropics/skills & anthropics/claude-code (Apache 2.0 / Vendor Terms —
+  see individual component LICENSE.txt in the upstream repository)
+- Community mods (MIT — see individual component LICENSE files)

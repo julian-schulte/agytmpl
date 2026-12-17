@@ -1,0 +1,311 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+
+const { legal } = SITE_CONFIG;
+---
+
+<DashboardLayout
+  title="Imprint / Impressum — AGY TEMPLATES"
+  description="Legal notice and provider identification (Impressum gemäß § 5 DDG & § 18 Abs. 2 MStV) for AGY TEMPLATES in English and German."
+  activeNav="imprint"
+>
+  <!-- Hero Band -->
+  <div
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-0 sm:min-h-[173px] flex items-center"
+    style="background: linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-5xl mx-auto flex items-center gap-4 sm:gap-5 ry-hero-stagger">
+      <div
+        class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
+        style="background-color: var(--ry-green-subtle); border-color: var(--ry-green-border); color: var(--ry-green);"
+      >
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="sm:w-[38px] sm:h-[38px]" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+          <polyline points="10 9 9 9 8 9" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display text-[34px] sm:text-[46px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.95]">
+          Imprint / Impressum
+        </h1>
+        <p class="text-[13px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1">
+          Mandatory legal notice pursuant to § 5 DDG (German Digital Services Act) &amp; § 18 (2) MStV — available in English and German.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-6">
+    <!-- Language Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div
+        class="inline-flex items-center gap-1.5 p-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-1)]"
+        role="tablist"
+        aria-label="Language selection"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="legal-tab-en"
+          aria-controls="legal-panel-en"
+          aria-selected="true"
+          tabindex="0"
+          data-legal-tab="en"
+          class="legal-lang-tab px-4 py-1.5 rounded-full font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer bg-[var(--ry-green)] text-[var(--ry-ink-on-green)] shadow-[0_0_16px_var(--ry-green-glow)]"
+        >
+          English
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="legal-tab-de"
+          aria-controls="legal-panel-de"
+          aria-selected="false"
+          tabindex="-1"
+          data-legal-tab="de"
+          class="legal-lang-tab px-4 py-1.5 rounded-full font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+        >
+          Deutsch
+        </button>
+      </div>
+      <span class="font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+        § 5 DDG · § 18 Abs. 2 MStV · § 36 VSBG
+      </span>
+    </div>
+
+    <!-- ENGLISH PANEL -->
+    <div id="legal-panel-en" role="tabpanel" aria-labelledby="legal-tab-en" lang="en" class="space-y-6 ry-tab-panel">
+      <section aria-labelledby="en-imprint-operator" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="en-imprint-operator" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Information Pursuant to § 5 DDG
+          </h2>
+          <span class="px-2.5 py-1 rounded-full badge-downloads font-ui-mono text-[11px] font-semibold">
+            § 5 DDG
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 space-y-1">
+            <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold mb-1.5">
+              Service Provider
+            </div>
+            <p class="text-[var(--color-text-primary)] font-semibold">{legal.name}</p>
+            <p>{legal.street}</p>
+            <p>{legal.postalCity}</p>
+            <p>{legal.countryEn}</p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 space-y-1.5">
+            <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold mb-1.5">
+              Contact
+            </div>
+            <p>
+              <strong class="text-[var(--color-text-primary)]">Email:</strong>{' '}
+              <a href={`mailto:${legal.email}`} class="font-ui-mono text-[12.5px] underline text-[var(--ry-green)] hover:opacity-80">
+                {legal.email}
+              </a>
+            </p>
+            <p>
+              <strong class="text-[var(--color-text-primary)]">Website:</strong>{' '}
+              <a href={SITE_CONFIG.hostUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">
+                {SITE_CONFIG.hostDomain}
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 text-[13px] text-[var(--color-text-secondary)] space-y-1">
+          <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold">
+            Person Responsible for Content (§ 18 (2) MStV)
+          </div>
+          <p>{legal.name}, {legal.street}, {legal.postalCity}, {legal.countryEn}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="en-imprint-liability" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <h2 id="en-imprint-liability" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Liability for Content
+          </h2>
+          <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            As a service provider, we are responsible for our own content on these pages in accordance with general statutory laws. However, we are not obligated to monitor transmitted or stored third-party information or to investigate circumstances indicating illegal activity. Obligations to remove or block the use of information under general law remain unaffected; liability in this respect is only possible from the time of knowledge of a specific infringement.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <h2 class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Liability for External Links
+          </h2>
+          <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            This website contains links to external third-party websites (including GitHub repositories and upstream open-source projects) over whose content we have no influence. Therefore, we cannot assume any liability for such external content. The respective provider or operator of the linked pages is always responsible for their content. Upon notification of legal violations, we will remove affected links immediately.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="en-imprint-copyright" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <h2 id="en-imprint-copyright" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Copyright, Open-Source Licenses &amp; Dispute Resolution
+        </h2>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          The content and structure created by the site operator on these pages are subject to German copyright law. This catalog adapts open-source component templates originally published under the MIT License by{' '}
+          <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.upstreamRepo}</a>{' '}
+          (<a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">aitmpl.com</a>). Full license texts and third-party attributions are provided on the{' '}
+          <a href="/licenses" class="underline text-[var(--ry-green)] hover:opacity-80">Licenses &amp; Attribution</a> page.
+        </p>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+          <strong class="text-[var(--color-text-primary)]">Consumer Dispute Resolution (§ 36 VSBG):</strong> We are neither willing nor obligated to participate in dispute resolution proceedings before a consumer arbitration board.
+        </p>
+        <p class="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">
+          For information on how personal data is processed on this website, please see our{' '}
+          <a href="/privacy" class="underline text-[var(--color-text-secondary)] hover:text-[var(--ry-green)]">Privacy Policy</a>.
+          In the event of any discrepancy between the English translation and the German text, the German version shall prevail under German law.
+        </p>
+      </section>
+    </div>
+
+    <!-- GERMAN PANEL -->
+    <div id="legal-panel-de" role="tabpanel" aria-labelledby="legal-tab-de" lang="de" hidden class="space-y-6 ry-tab-panel">
+      <section aria-labelledby="de-imprint-operator" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="de-imprint-operator" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Angaben gemäß § 5 DDG
+          </h2>
+          <span class="px-2.5 py-1 rounded-full badge-downloads font-ui-mono text-[11px] font-semibold">
+            § 5 DDG
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 space-y-1">
+            <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold mb-1.5">
+              Diensteanbieter
+            </div>
+            <p class="text-[var(--color-text-primary)] font-semibold">{legal.name}</p>
+            <p>{legal.street}</p>
+            <p>{legal.postalCity}</p>
+            <p>{legal.countryDe}</p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 space-y-1.5">
+            <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold mb-1.5">
+              Kontakt
+            </div>
+            <p>
+              <strong class="text-[var(--color-text-primary)]">E-Mail:</strong>{' '}
+              <a href={`mailto:${legal.email}`} class="font-ui-mono text-[12.5px] underline text-[var(--ry-green)] hover:opacity-80">
+                {legal.email}
+              </a>
+            </p>
+            <p>
+              <strong class="text-[var(--color-text-primary)]">Website:</strong>{' '}
+              <a href={SITE_CONFIG.hostUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">
+                {SITE_CONFIG.hostDomain}
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 text-[13px] text-[var(--color-text-secondary)] space-y-1">
+          <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold">
+            Redaktionell verantwortlich gemäß § 18 Abs. 2 MStV
+          </div>
+          <p>{legal.name}, {legal.street}, {legal.postalCity}, {legal.countryDe}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="de-imprint-liability" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <h2 id="de-imprint-liability" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Haftung für Inhalte
+          </h2>
+          <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt; eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <h2 class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Haftung für Links
+          </h2>
+          <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            Unser Angebot enthält Links zu externen Websites Dritter (insbesondere zu GitHub-Repositories und Open-Source-Projekten), auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="de-imprint-copyright" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <h2 id="de-imprint-copyright" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Urheberrecht, Open-Source-Lizenzen &amp; Streitbeilegung
+        </h2>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Dieser Katalog basiert auf Open-Source-Vorlagen von{' '}
+          <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.upstreamRepo}</a>{' '}
+          (MIT-Lizenz) sowie{' '}
+          <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">aitmpl.com</a>.
+          Vollständige Lizenztexte und Drittanbieter-Hinweise sind auf der Seite{' '}
+          <a href="/licenses" class="underline text-[var(--ry-green)] hover:opacity-80">Licenses &amp; Attribution</a> dokumentiert.
+        </p>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+          <strong class="text-[var(--color-text-primary)]">Verbraucherstreitbeilegung (§ 36 VSBG):</strong> Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+        <p class="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">
+          Informationen zur Verarbeitung personenbezogener Daten finden Sie in unserer{' '}
+          <a href="/privacy#de" class="underline text-[var(--color-text-secondary)] hover:text-[var(--ry-green)]">Datenschutzerklärung</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Accessible Bilingual Tab Switcher -->
+  <script is:inline>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-legal-tab]'));
+      var ACTIVE_CLS = 'legal-lang-tab px-4 py-1.5 rounded-full font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer bg-[var(--ry-green)] text-[var(--ry-ink-on-green)] shadow-[0_0_16px_var(--ry-green-glow)]';
+      var IDLE_CLS = 'legal-lang-tab px-4 py-1.5 rounded-full font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]';
+
+      function activate(lang, moveFocus) {
+        tabs.forEach(function (tab) {
+          var on = tab.getAttribute('data-legal-tab') === lang;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.setAttribute('tabindex', on ? '0' : '-1');
+          tab.className = on ? ACTIVE_CLS : IDLE_CLS;
+          var panelId = tab.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.hidden = !on;
+          if (on && moveFocus) tab.focus();
+        });
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          var lang = tab.getAttribute('data-legal-tab') || 'en';
+          activate(lang, false);
+          try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var next = tabs[(idx + 1) % tabs.length];
+            activate(next.getAttribute('data-legal-tab') || 'en', true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(tabs[0].getAttribute('data-legal-tab') || 'en', true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs[tabs.length - 1].getAttribute('data-legal-tab') || 'en', true);
+          }
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('lang') || window.location.hash.replace('#', '');
+      if (initial === 'de' || initial === 'en') activate(initial, false);
+    })();
+  </script>
+</DashboardLayout>

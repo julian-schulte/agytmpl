@@ -18,10 +18,19 @@ const mobilePillTypes: ComponentType[] = CORE_MOBILE_TYPES.includes(type)
   ? CORE_MOBILE_TYPES
   : [...CORE_MOBILE_TYPES.slice(0, 4), type];
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const formatAcronyms = (text: string) =>
+  text
+    .replace(/\bUi Ux\b/g, 'UI/UX')
+    .replace(/\bAi\b/g, 'AI')
+    .replace(/\bDevtools\b/g, 'DevTools')
+    .replace(/\bUi\b/g, 'UI')
+    .replace(/\bUx\b/g, 'UX')
+    .replace(/\bApi\b/g, 'API')
+    .replace(/\bMcp\b/g, 'MCP');
 ---
 
 <DashboardLayout
-  title={`${meta.pageTitle} — AGY TEMPLATES by RYZONE`}
+  title={`${meta.pageTitle} — AGY TEMPLATES`}
   description={meta.subtitle}
   activeNav={type}
 >
@@ -30,7 +39,7 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
     class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-0 sm:min-h-[173px] flex items-center"
     style={`background: ${meta.heroGradient};`}
   >
-    <div class="w-full max-w-7xl mx-auto flex items-center gap-4 sm:gap-5">
+    <div class="w-full max-w-7xl mx-auto flex items-center gap-4 sm:gap-5 ry-hero-stagger">
       <div
         class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
         style={`background-color: ${meta.tintBg}; border-color: var(--ry-green-border); color: var(--ry-green);`}
@@ -215,7 +224,7 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
     <div class="flex items-center justify-between gap-3 mb-5 sm:mb-6">
       <div class="flex items-center gap-3">
         <span id="catalog-count-label" class="text-[13px] text-[var(--color-text-secondary)]">
-          {meta.displayCount} components
+          {meta.displayCount.toLocaleString('en-US')} components
         </span>
         <button
           id="add-page-to-stack-btn"
@@ -226,7 +235,7 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
         </button>
       </div>
       <div class="hidden sm:flex items-center gap-1.5 text-[12px] text-[var(--color-text-tertiary)]">
-        <kbd class="px-1.5 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-2)] font-ui-mono text-[11px]">⌘K</kbd>
+        <kbd data-search-shortcut class="px-1.5 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-2)] font-ui-mono text-[11px]">⌘K</kbd>
         <span>to search</span>
       </div>
     </div>
@@ -243,11 +252,11 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
           data-comp-category={item.category}
           data-comp-desc={item.description.toLowerCase()}
           data-comp-downloads={item.downloads}
-          class="group rounded-2xl border ry-glass p-4 lg:p-5 flex items-start gap-3 lg:gap-4 relative cursor-pointer overflow-hidden"
+          class="group rounded-2xl border ry-glass ry-card-interactive p-4 lg:p-5 flex items-start gap-3 lg:gap-4 relative cursor-pointer overflow-hidden"
         >
           <!-- Left Type Icon Square -->
           <div
-            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border mt-0.5"
+            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border mt-0.5 transition-shadow group-hover:shadow-[0_0_16px_var(--ry-green-glow)]"
             style="background-color: var(--ry-green-subtle); border-color: var(--ry-green-border); color: var(--ry-green);"
           >
             <TypeIcon type={type} size={20} />
@@ -262,7 +271,7 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
                   data-open-comp={item.id}
                   class="hover:underline focus-visible:outline-none"
                 >
-                  {item.name}
+                  {formatAcronyms(item.name)}
                 </a>
               </h3>
 
@@ -396,19 +405,42 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
           .replace(/"/g, '&quot;');
       }
 
+      function formatTitleJs(str) {
+        return String(str || '')
+          .replace(/\bUi Ux\b/g, 'UI/UX')
+          .replace(/\bAi\b/g, 'AI')
+          .replace(/\bDevtools\b/g, 'DevTools')
+          .replace(/\bUi\b/g, 'UI')
+          .replace(/\bUx\b/g, 'UX')
+          .replace(/\bApi\b/g, 'API')
+          .replace(/\bMcp\b/g, 'MCP');
+      }
+
       function buildCardHtml(item) {
-        return '<div data-comp-card="true" data-open-comp="' + escapeHtml(item.id) + '" data-comp-id="' + escapeHtml(item.id) + '" class="group rounded-2xl border ry-glass p-4 lg:p-5 flex items-start gap-3 lg:gap-4 relative cursor-pointer overflow-hidden">' +
-          '<div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border mt-0.5" style="background-color:var(--ry-green-subtle);border-color:var(--ry-green-border);color:var(--ry-green);">' + sampleIconSvg + '</div>' +
+        var displayName = formatTitleJs(item.name);
+        return '<div data-comp-card="true" data-open-comp="' + escapeHtml(item.id) + '" data-comp-id="' + escapeHtml(item.id) + '" class="group rounded-2xl border ry-glass ry-card-interactive p-4 lg:p-5 flex items-start gap-3 lg:gap-4 relative cursor-pointer overflow-hidden">' +
+          '<div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border mt-0.5 transition-shadow group-hover:shadow-[0_0_16px_var(--ry-green-glow)]" style="background-color:var(--ry-green-subtle);border-color:var(--ry-green-border);color:var(--ry-green);">' + sampleIconSvg + '</div>' +
           '<div class="min-w-0 flex-1">' +
             '<div class="flex items-start justify-between gap-2">' +
               '<h3 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug">' +
-                '<a href="#' + escapeHtml(item.slug) + '" data-open-comp="' + escapeHtml(item.id) + '" class="hover:underline focus-visible:outline-none">' + escapeHtml(item.name) + '</a>' +
+                '<a href="#' + escapeHtml(item.slug) + '" data-open-comp="' + escapeHtml(item.id) + '" class="hover:underline focus-visible:outline-none">' + escapeHtml(displayName) + '</a>' +
               '</h3>' +
+              '<div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">' +
+                '<a href="#copy-' + escapeHtml(item.slug) + '" role="button" data-quick-copy="' + escapeHtml(item.id) + '" class="p-1.5 rounded-md border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer" title="Copy Antigravity install command" aria-label="Copy install command for ' + escapeHtml(displayName) + '">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>' +
+                '</a>' +
+                '<a href="#stack-' + escapeHtml(item.slug) + '" role="button" data-stack-add="' + escapeHtml(item.id) + '" class="p-1.5 rounded-md border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] data-[in-stack=true]:text-[var(--color-accent)] cursor-pointer" title="Add to Antigravity Stack" aria-label="Add ' + escapeHtml(displayName) + ' to stack">' +
+                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>' +
+                '</a>' +
+              '</div>' +
             '</div>' +
             '<p class="text-[12px] text-[var(--color-text-secondary)] line-clamp-2 leading-[1.6] mt-1">' + escapeHtml(item.description) + '</p>' +
             '<div class="flex flex-wrap items-center gap-2 mt-3">' +
               '<span class="px-2 py-[3px] rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[11.5px] font-medium text-[var(--color-text-secondary)]">' + escapeHtml(item.category) + '</span>' +
-              '<span class="inline-flex items-center gap-1 px-2 py-[2px] rounded-full badge-downloads font-ui-mono text-[10.5px] lg:text-[11px] font-semibold whitespace-nowrap max-w-full truncate">Antigravity ' + escapeHtml(item.antigravityKind) + '</span>' +
+              '<span class="inline-flex items-center gap-1 px-2 py-[2px] rounded-full badge-downloads font-ui-mono text-[10.5px] lg:text-[11px] font-semibold whitespace-nowrap max-w-full">' +
+                '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--ry-green)" stroke-width="2.2" class="shrink-0" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>' +
+                '<span class="truncate">Antigravity ' + escapeHtml(item.antigravityKind) + '</span>' +
+              '</span>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -437,7 +469,7 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
         if (!fullList) return;
         var q = ((searchInput && searchInput.value) || (mobileSearch && mobileSearch.value) || '').trim().toLowerCase();
         var cat = catSelect ? catSelect.value : 'all';
-        var sortBy = sortSelect ? sortSelect.value : 'popular';
+        var sortBy = sortSelect ? sortSelect.value : 'featured';
 
         var matches = fullList.filter(function (item) {
           var matchCat = cat === 'all' || item.category === cat;
@@ -462,7 +494,7 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
         grid.innerHTML = slice.map(buildCardHtml).join('');
 
         if (countLabel) {
-          countLabel.textContent = matches.length + ' components';
+          countLabel.textContent = matches.length.toLocaleString('en-US') + ' components';
         }
         if (emptyState) {
           emptyState.classList.toggle('hidden', matches.length > 0);
@@ -531,7 +563,7 @@ const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
           if (searchInput) searchInput.value = '';
           if (mobileSearch) mobileSearch.value = '';
           if (catSelect) catSelect.value = 'all';
-          if (sortSelect) sortSelect.value = 'popular';
+          if (sortSelect) sortSelect.value = 'featured';
           currentPage = 1;
           ensureFullShard(renderFromFullList);
         });

@@ -32,7 +32,7 @@ export interface CatalogComponent {
 }
 
 export function formatDownloads(n: number): string {
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 export function buildSkillMarkdown(opts: {

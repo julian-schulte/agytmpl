@@ -1,0 +1,463 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+
+const { legal } = SITE_CONFIG;
+
+const LOCAL_STORAGE_ITEMS_EN = [
+  {
+    key: 'agy-ryzone-theme',
+    purpose: 'Stores your selected dark or light theme preference locally in your browser.',
+    retention: 'Until cleared in browser settings',
+  },
+  {
+    key: 'agy-templates-sidebar-collapsed',
+    purpose: 'Remembers whether the navigation sidebar is collapsed or expanded.',
+    retention: 'Until cleared in browser settings',
+  },
+  {
+    key: 'agy-templates-stack-v1',
+    purpose: 'Saves the list of Antigravity components you added to your personal install stack.',
+    retention: 'Until cleared via the Stack drawer or browser settings',
+  },
+  {
+    key: 'agy-fork-stars-v1',
+    purpose: 'Caches the public GitHub star count for 1 hour to minimize external API requests.',
+    retention: 'Refreshed after 1 hour / until browser storage is cleared',
+  },
+];
+
+const LOCAL_STORAGE_ITEMS_DE = [
+  {
+    key: 'agy-ryzone-theme',
+    purpose: 'Speichert Ihre gewählte Darstellung (Dark- oder Light-Mode) lokal im Browser.',
+    retention: 'Bis zur Löschung in den Browsereinstellungen',
+  },
+  {
+    key: 'agy-templates-sidebar-collapsed',
+    purpose: 'Merkt sich, ob die Navigationsleiste ein- oder ausgeklappt ist.',
+    retention: 'Bis zur Löschung in den Browsereinstellungen',
+  },
+  {
+    key: 'agy-templates-stack-v1',
+    purpose: 'Speichert lokal die von Ihnen ausgewählten Antigravity-Komponenten für das Installationsskript.',
+    retention: 'Bis zum Leeren im Stack-Menü oder im Browser',
+  },
+  {
+    key: 'agy-fork-stars-v1',
+    purpose: 'Zwischenspeichert die öffentliche GitHub-Sterne-Anzahl für 1 Stunde, um externe API-Abrufe zu minimieren.',
+    retention: 'Aktualisierung nach 1 Stunde / bis zur Löschung',
+  },
+];
+---
+
+<DashboardLayout
+  title="Privacy Policy / Datenschutzerklärung — AGY TEMPLATES"
+  description="Bilingual GDPR / DSGVO Privacy Policy for AGY TEMPLATES hosted on IONOS SE with local fonts, no tracking cookies, and full data subject rights."
+  activeNav="privacy"
+>
+  <!-- Hero Band -->
+  <div
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-0 sm:min-h-[173px] flex items-center"
+    style="background: linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-5xl mx-auto flex items-center gap-4 sm:gap-5 ry-hero-stagger">
+      <div
+        class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
+        style="background-color: var(--ry-green-subtle); border-color: var(--ry-green-border); color: var(--ry-green);"
+      >
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="sm:w-[38px] sm:h-[38px]" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display text-[34px] sm:text-[46px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.95]">
+          Privacy Policy / Datenschutz
+        </h1>
+        <p class="text-[13px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1">
+          GDPR &amp; DSGVO privacy notice — self-hosted fonts, IONOS hosting, no tracking cookies, no analytics. Available in English and German.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-6">
+    <!-- Language Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div
+        class="inline-flex items-center gap-1.5 p-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-1)]"
+        role="tablist"
+        aria-label="Language selection"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="legal-tab-en"
+          aria-controls="legal-panel-en"
+          aria-selected="true"
+          tabindex="0"
+          data-legal-tab="en"
+          class="legal-lang-tab px-4 py-1.5 rounded-full font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer bg-[var(--ry-green)] text-[var(--ry-ink-on-green)] shadow-[0_0_16px_var(--ry-green-glow)]"
+        >
+          English
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="legal-tab-de"
+          aria-controls="legal-panel-de"
+          aria-selected="false"
+          tabindex="-1"
+          data-legal-tab="de"
+          class="legal-lang-tab px-4 py-1.5 rounded-full font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+        >
+          Deutsch
+        </button>
+      </div>
+      <span class="font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+        GDPR / DSGVO · TDDDG · Hosting: IONOS SE
+      </span>
+    </div>
+
+    <!-- ENGLISH PANEL -->
+    <div id="legal-panel-en" role="tabpanel" aria-labelledby="legal-tab-en" lang="en" class="space-y-6 ry-tab-panel">
+      <section aria-labelledby="en-privacy-controller" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="en-privacy-controller" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            1. Data Controller (Art. 4(7) GDPR)
+          </h2>
+          <span class="px-2.5 py-1 rounded-full badge-downloads font-ui-mono text-[11px] font-semibold">
+            GDPR / DSGVO
+          </span>
+        </div>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          The natural person responsible for data processing on this website is:
+        </p>
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 text-[13px] text-[var(--color-text-secondary)] space-y-1">
+          <p class="text-[var(--color-text-primary)] font-semibold">{legal.name}</p>
+          <p>{legal.street}, {legal.postalCity}, {legal.countryEn}</p>
+          <p>
+            Email:{' '}
+            <a href={`mailto:${legal.email}`} class="font-ui-mono text-[12.5px] underline text-[var(--ry-green)] hover:opacity-80">
+              {legal.email}
+            </a>
+          </p>
+          <p class="text-[12px] text-[var(--color-text-tertiary)] pt-1">
+            See our <a href="/imprint" class="underline hover:text-[var(--ry-green)]">Imprint</a> for full provider identification.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="en-privacy-hosting" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <h2 id="en-privacy-hosting" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          2. Hosting &amp; Server Log Files (IONOS SE)
+        </h2>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          This website is hosted as a static site by <strong class="text-[var(--color-text-primary)]">{legal.hostProvider}</strong>, {legal.hostAddressEn}. When you access pages on this website, IONOS automatically collects and stores technical server log files required to deliver the site reliably and protect against cyberattacks and technical faults (including IP address — typically anonymized/truncated in standard IONOS web logs — date and time of request, requested URL/file, HTTP status code, referrer URL, browser type/version, and operating system).
+        </p>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+          <strong class="text-[var(--color-text-primary)]">Legal basis &amp; Data Processing Agreement:</strong> Processing is based on our legitimate interest in the secure, reliable, and technically error-free provision of this website pursuant to <strong>Art. 6(1)(f) GDPR</strong>. Hosting is carried out under a Data Processing Agreement (DPA) with IONOS SE pursuant to <strong>Art. 28 GDPR</strong>. Server log files are automatically deleted according to IONOS retention rules and are not combined with other data sources.
+        </p>
+        <p class="text-[12px] text-[var(--color-text-tertiary)]">
+          IONOS Privacy Policy:{' '}
+          <a href={legal.hostPrivacyUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">
+            {legal.hostPrivacyUrl}
+          </a>
+        </p>
+      </section>
+
+      <section aria-labelledby="en-privacy-fonts" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-2.5">
+        <h2 id="en-privacy-fonts" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          3. Locally Hosted Web Fonts (No Google Fonts)
+        </h2>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          All fonts used on this website (<code>Teko</code>, <code>Inter</code>, and <code>Geist Mono</code>) are bundled and served <strong>locally</strong> from our own IONOS web server. No requests are sent to Google servers, and no personal data is transmitted to Google for font delivery.
+        </p>
+      </section>
+
+      <section aria-labelledby="en-privacy-storage" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 id="en-privacy-storage" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            4. No Tracking Cookies — Local Browser Storage Only
+          </h2>
+          <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)] mt-1">
+            This website uses <strong>no</strong> advertising cookies, tracking pixels, user accounts, or third-party web analytics. To remember your interface preferences and selected component stack, it stores small entries strictly in your browser's <code>localStorage</code> pursuant to <strong>§ 25(2) No. 2 TDDDG</strong> (strictly necessary for the functionality explicitly requested by the user). This data remains solely on your device and is never sent to our server.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
+          <table class="w-full text-left border-collapse text-[12.5px]">
+            <thead>
+              <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-1)] font-ui-mono text-[11px] uppercase tracking-wider text-[var(--color-text-tertiary)]">
+                <th class="py-2.5 px-3.5">Storage Key</th>
+                <th class="py-2.5 px-3.5">Purpose</th>
+                <th class="py-2.5 px-3.5 whitespace-nowrap">Retention</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--color-border)]">
+              {LOCAL_STORAGE_ITEMS_EN.map((item) => (
+                <tr class="hover:bg-[var(--color-surface-1)]/60 transition-colors">
+                  <td class="py-2.5 px-3.5 font-ui-mono text-[12px] text-[var(--ry-green)] whitespace-nowrap">
+                    {item.key}
+                  </td>
+                  <td class="py-2.5 px-3.5 text-[var(--color-text-secondary)]">
+                    {item.purpose}
+                  </td>
+                  <td class="py-2.5 px-3.5 text-[var(--color-text-tertiary)] whitespace-nowrap">
+                    {item.retention}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="en-privacy-github" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <h2 id="en-privacy-github" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            5. External Requests to GitHub
+          </h2>
+          <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            To display live repository star counts (cached locally for 1 hour) and fetch up-to-date open-source template files when you actively open a component inspector, your browser sends direct read-only HTTPS requests to <code>api.github.com</code> and <code>raw.githubusercontent.com</code> (operated by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA; EEA: GitHub B.V., Amsterdam, Netherlands).
+          </p>
+          <p class="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">
+            <strong class="text-[var(--color-text-secondary)]">Legal basis &amp; international transfer:</strong> Art. 6(1)(f) GDPR (legitimate interest in delivering up-to-date open-source templates on demand). GitHub, Inc. is certified under the <strong>EU-US Data Privacy Framework (DPF)</strong> (Art. 45 GDPR) and additionally applies EU Standard Contractual Clauses (Art. 46 GDPR).{' '}
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">GitHub Privacy Statement</a>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <h2 class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            6. Email Contact &amp; TLS Encryption
+          </h2>
+          <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            If you contact us by email at <a href={`mailto:${legal.email}`} class="underline hover:text-[var(--ry-green)]">{legal.email}</a>, we process your email address and message contents solely to handle your inquiry pursuant to <strong>Art. 6(1)(b)</strong> (pre-contractual/contractual) or <strong>Art. 6(1)(f) GDPR</strong> (legitimate interest in responding to inquiries). Messages are deleted once no longer required and no statutory retention duties apply.
+          </p>
+          <p class="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">
+            <strong class="text-[var(--color-text-secondary)]">SSL/TLS Encryption:</strong> This website uses HTTPS (SSL/TLS) encryption to protect data transmitted between your browser and the server.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="en-privacy-rights" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <h2 id="en-privacy-rights" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          7. Your Rights Under the GDPR
+        </h2>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          You have the following rights regarding personal data concerning you:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px] text-[var(--color-text-secondary)] list-disc pl-5">
+          <li>Right of access (Art. 15 GDPR)</li>
+          <li>Right to rectification (Art. 16 GDPR)</li>
+          <li>Right to erasure (Art. 17 GDPR)</li>
+          <li>Right to restriction of processing (Art. 18 GDPR)</li>
+          <li>Right to data portability (Art. 20 GDPR)</li>
+          <li>Right to withdraw consent at any time (Art. 7(3) GDPR)</li>
+        </ul>
+        <div class="rounded-xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] p-4 text-[12.5px] leading-relaxed text-[var(--color-text-primary)]">
+          <strong>Right to Object (Art. 21 GDPR):</strong> Where personal data is processed on the basis of legitimate interests pursuant to Art. 6(1)(f) GDPR, you have the right to object at any time on grounds relating to your particular situation. To exercise your rights, simply email{' '}
+          <a href={`mailto:${legal.email}`} class="underline text-[var(--ry-green)]">{legal.email}</a>.
+        </div>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-tertiary)]">
+          <strong class="text-[var(--color-text-secondary)]">Right to Lodge a Complaint (Art. 77 GDPR):</strong> You have the right to lodge a complaint with a data protection supervisory authority, in particular in the Member State of your habitual residence, workplace, or the place of the alleged infringement. The competent authority at our place of establishment (North Rhine-Westphalia) is the <em>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)</em>, Kavalleriestraße 2–4, 40213 Düsseldorf, Germany.
+        </p>
+      </section>
+    </div>
+
+    <!-- GERMAN PANEL -->
+    <div id="legal-panel-de" role="tabpanel" aria-labelledby="legal-tab-de" lang="de" hidden class="space-y-6 ry-tab-panel">
+      <section aria-labelledby="de-privacy-controller" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="de-privacy-controller" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            1. Verantwortlicher (Art. 4 Nr. 7 DSGVO)
+          </h2>
+          <span class="px-2.5 py-1 rounded-full badge-downloads font-ui-mono text-[11px] font-semibold">
+            DSGVO / TDDDG
+          </span>
+        </div>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          Verantwortliche Stelle für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:
+        </p>
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 text-[13px] text-[var(--color-text-secondary)] space-y-1">
+          <p class="text-[var(--color-text-primary)] font-semibold">{legal.name}</p>
+          <p>{legal.street}, {legal.postalCity}, {legal.countryDe}</p>
+          <p>
+            E-Mail:{' '}
+            <a href={`mailto:${legal.email}`} class="font-ui-mono text-[12.5px] underline text-[var(--ry-green)] hover:opacity-80">
+              {legal.email}
+            </a>
+          </p>
+          <p class="text-[12px] text-[var(--color-text-tertiary)] pt-1">
+            Weitere Anbieterangaben finden Sie im <a href="/imprint#de" class="underline hover:text-[var(--ry-green)]">Impressum</a>.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="de-privacy-hosting" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <h2 id="de-privacy-hosting" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          2. Hosting &amp; Server-Logfiles (IONOS SE)
+        </h2>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          Diese Website wird als statische Website bei der <strong class="text-[var(--color-text-primary)]">{legal.hostProvider}</strong>, {legal.hostAddressDe}, gehostet. Beim Aufruf unserer Seiten erfasst und speichert IONOS automatisch technische Server-Logfiles, die für die sichere Auslieferung und Abwehr von Störungen oder Angriffen erforderlich sind (u. a. IP-Adresse — im IONOS-Standard regelmäßig anonymisiert/gekürzt — Datum und Uhrzeit des Abrufs, aufgerufene URL/Datei, HTTP-Statuscode, Referrer-URL, Browsertyp/-version und Betriebssystem).
+        </p>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+          <strong class="text-[var(--color-text-primary)]">Rechtsgrundlage &amp; Auftragsverarbeitung:</strong> Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an einer sicheren, stabilen und technisch fehlerfreien Bereitstellung der Website gemäß <strong>Art. 6 Abs. 1 lit. f DSGVO</strong>. Die Einbindung erfolgt im Rahmen eines Vertrags über Auftragsverarbeitung (AVV) gemäß <strong>Art. 28 DSGVO</strong> mit der IONOS SE. Eine Zusammenführung dieser Daten mit anderen Datenquellen erfolgt nicht; die Löschung erfolgt automatisch nach den Aufbewahrungsfristen von IONOS.
+        </p>
+        <p class="text-[12px] text-[var(--color-text-tertiary)]">
+          Datenschutzerklärung von IONOS:{' '}
+          <a href={legal.hostPrivacyUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">
+            {legal.hostPrivacyUrl}
+          </a>
+        </p>
+      </section>
+
+      <section aria-labelledby="de-privacy-fonts" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-2.5">
+        <h2 id="de-privacy-fonts" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          3. Lokale Schriftarten (kein Google Fonts)
+        </h2>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          Alle auf dieser Website verwendeten Schriftarten (<code>Teko</code>, <code>Inter</code> und <code>Geist Mono</code>) sind <strong>lokal</strong> eingebunden und werden direkt von unserem eigenen IONOS-Webserver ausgeliefert. Es wird keine Verbindung zu Servern von Google aufgebaut und es werden keine personenbezogenen Daten an Google übermittelt.
+        </p>
+      </section>
+
+      <section aria-labelledby="de-privacy-storage" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 id="de-privacy-storage" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            4. Keine Tracking-Cookies — nur lokaler Browser-Speicher
+          </h2>
+          <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)] mt-1">
+            Diese Website verwendet <strong>keine</strong> Werbe-Cookies, keine Tracking-Pixel, keine Benutzerkonten und keine externen Analyse-Tools. Um Ihre Darstellungseinstellungen und Ihren ausgewählten Komponenten-Stack bereitzustellen, speichert die Website kleine Einträge ausschließlich lokal im <code>localStorage</code> Ihres Browsers gemäß <strong>§ 25 Abs. 2 Nr. 2 TDDDG</strong> (unbedingt erforderlich für die von Ihnen ausdrücklich gewünschte Funktion). Diese Daten verbleiben auf Ihrem Endgerät und werden nicht an unseren Server übermittelt.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
+          <table class="w-full text-left border-collapse text-[12.5px]">
+            <thead>
+              <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-1)] font-ui-mono text-[11px] uppercase tracking-wider text-[var(--color-text-tertiary)]">
+                <th class="py-2.5 px-3.5">Speicher-Schlüssel</th>
+                <th class="py-2.5 px-3.5">Zweck</th>
+                <th class="py-2.5 px-3.5 whitespace-nowrap">Speicherdauer</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--color-border)]">
+              {LOCAL_STORAGE_ITEMS_DE.map((item) => (
+                <tr class="hover:bg-[var(--color-surface-1)]/60 transition-colors">
+                  <td class="py-2.5 px-3.5 font-ui-mono text-[12px] text-[var(--ry-green)] whitespace-nowrap">
+                    {item.key}
+                  </td>
+                  <td class="py-2.5 px-3.5 text-[var(--color-text-secondary)]">
+                    {item.purpose}
+                  </td>
+                  <td class="py-2.5 px-3.5 text-[var(--color-text-tertiary)] whitespace-nowrap">
+                    {item.retention}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="de-privacy-github" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <h2 id="de-privacy-github" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            5. Externe Abrufe über GitHub
+          </h2>
+          <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            Zur Anzeige der aktuellen Repository-Sterne (lokal für 1 Stunde zwischengespeichert) sowie beim aktiven Öffnen einer Komponenten-Vorschau sendet Ihr Browser direkte Leseanfragen an <code>api.github.com</code> und <code>raw.githubusercontent.com</code> (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA; im EWR: GitHub B.V., Amsterdam, Niederlande).
+          </p>
+          <p class="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">
+            <strong class="text-[var(--color-text-secondary)]">Rechtsgrundlage &amp; Drittlandtransfer:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an aktuellen Open-Source-Vorlagen bzw. Abruf auf Nutzeraktion). GitHub, Inc. ist nach dem <strong>EU-US Data Privacy Framework (DPF)</strong> zertifiziert (Art. 45 DSGVO); ergänzend gelten EU-Standardvertragsklauseln (Art. 46 DSGVO).{' '}
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">GitHub Privacy Statement</a>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <h2 class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            6. E-Mail-Kontakt &amp; TLS-Verschlüsselung
+          </h2>
+          <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+            Wenn Sie uns per E-Mail an <a href={`mailto:${legal.email}`} class="underline hover:text-[var(--ry-green)]">{legal.email}</a> kontaktieren, werden Ihre Angaben einschließlich der E-Mail-Adresse ausschließlich zur Bearbeitung Ihrer Anfrage gemäß <strong>Art. 6 Abs. 1 lit. b</strong> (vorvertraglich/vertraglich) bzw. <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> gespeichert und gelöscht, sobald der Zweck entfällt und keine gesetzlichen Aufbewahrungspflichten bestehen.
+          </p>
+          <p class="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">
+            <strong class="text-[var(--color-text-secondary)]">SSL-/TLS-Verschlüsselung:</strong> Diese Website nutzt aus Sicherheitsgründen eine HTTPS-Verschlüsselung (SSL/TLS) zum Schutz der Datenübertragung.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="de-privacy-rights" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <h2 id="de-privacy-rights" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          7. Ihre Rechte als betroffene Person
+        </h2>
+        <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+          Ihnen stehen nach der DSGVO folgende Rechte gegenüber dem Verantwortlichen zu:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px] text-[var(--color-text-secondary)] list-disc pl-5">
+          <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+          <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+          <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+          <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+          <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+          <li>Recht auf Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO)</li>
+        </ul>
+        <div class="rounded-xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] p-4 text-[12.5px] leading-relaxed text-[var(--color-text-primary)]">
+          <strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit personenbezogene Daten auf Grundlage berechtigter Interessen gemäß Art. 6 Abs. 1 lit. f DSGVO verarbeitet werden, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen die Verarbeitung einzulegen. Wenden Sie sich hierzu einfach per E-Mail an{' '}
+          <a href={`mailto:${legal.email}`} class="underline text-[var(--ry-green)]">{legal.email}</a>.
+        </div>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-tertiary)]">
+          <strong class="text-[var(--color-text-secondary)]">Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO):</strong> Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Die für unseren Sitz (Nordrhein-Westfalen) zuständige Aufsichtsbehörde ist die <em>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)</em>, Kavalleriestraße 2–4, 40213 Düsseldorf.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Accessible Bilingual Tab Switcher -->
+  <script is:inline>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-legal-tab]'));
+      var ACTIVE_CLS = 'legal-lang-tab px-4 py-1.5 rounded-full font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer bg-[var(--ry-green)] text-[var(--ry-ink-on-green)] shadow-[0_0_16px_var(--ry-green-glow)]';
+      var IDLE_CLS = 'legal-lang-tab px-4 py-1.5 rounded-full font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]';
+
+      function activate(lang, moveFocus) {
+        tabs.forEach(function (tab) {
+          var on = tab.getAttribute('data-legal-tab') === lang;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.setAttribute('tabindex', on ? '0' : '-1');
+          tab.className = on ? ACTIVE_CLS : IDLE_CLS;
+          var panelId = tab.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.hidden = !on;
+          if (on && moveFocus) tab.focus();
+        });
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          var lang = tab.getAttribute('data-legal-tab') || 'en';
+          activate(lang, false);
+          try { history.replaceState(null, '', '#' + lang); } catch (e) {}
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var next = tabs[(idx + 1) % tabs.length];
+            activate(next.getAttribute('data-legal-tab') || 'en', true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activate(tabs[0].getAttribute('data-legal-tab') || 'en', true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activate(tabs[tabs.length - 1].getAttribute('data-legal-tab') || 'en', true);
+          }
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initial = params.get('lang') || window.location.hash.replace('#', '');
+      if (initial === 'de' || initial === 'en') activate(initial, false);
+    })();
+  </script>
+</DashboardLayout>

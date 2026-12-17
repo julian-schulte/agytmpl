@@ -1,0 +1,264 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+
+interface UpstreamAttribution {
+  source: string;
+  url?: string;
+  license: string;
+  contributes: string;
+}
+
+const UPSTREAM_ATTRIBUTIONS: UpstreamAttribution[] = [
+  {
+    source: 'davila7/claude-code-templates (aitmpl.com)',
+    url: 'https://github.com/davila7/claude-code-templates',
+    license: 'MIT',
+    contributes: 'Original catalog, website structure, CLI, and core component collection (Copyright (c) 2025 Daniel (San) Ávila)',
+  },
+  {
+    source: 'K-Dense-AI/claude-scientific-skills (K-Dense Inc.)',
+    url: 'https://github.com/K-Dense-AI/claude-scientific-skills',
+    license: 'MIT',
+    contributes: '139 scientific skills for biology, chemistry, medicine, and computational research',
+  },
+  {
+    source: 'obra/superpowers (Jesse Vincent / Obra)',
+    url: 'https://github.com/obra/superpowers',
+    license: 'MIT',
+    contributes: '14 workflow and engineering discipline skills',
+  },
+  {
+    source: 'alirezarezvani/claude-skills (Alireza Rezvani)',
+    url: 'https://github.com/alirezarezvani/claude-skills',
+    license: 'MIT',
+    contributes: '36 professional role skills',
+  },
+  {
+    source: 'wshobson/agents',
+    url: 'https://github.com/wshobson/agents',
+    license: 'MIT',
+    contributes: '48 specialized development agents',
+  },
+  {
+    source: 'hesreallyhim/awesome-claude-code',
+    url: 'https://github.com/hesreallyhim/awesome-claude-code',
+    license: 'CC0 1.0',
+    contributes: '21 workflow commands',
+  },
+  {
+    source: 'mehdi-lamrani/awesome-claude-skills',
+    url: 'https://github.com/mehdi-lamrani/awesome-claude-skills',
+    license: 'Apache 2.0',
+    contributes: 'Community skills collection',
+  },
+  {
+    source: 'microsoft/playwright-cli (Playwright Skill)',
+    url: 'https://github.com/microsoft/playwright-cli',
+    license: 'Apache 2.0',
+    contributes: 'Derived Playwright automation skill (Copyright (c) Microsoft Corporation; includes NOTICE.txt)',
+  },
+  {
+    source: 'cocoindex-claude',
+    license: 'Apache 2.0',
+    contributes: 'Code indexing skills',
+  },
+  {
+    source: 'NerdyChefsAI Skills',
+    license: 'MIT',
+    contributes: 'Specialized enterprise skills',
+  },
+  {
+    source: 'move-code-quality-skill',
+    license: 'MIT',
+    contributes: 'Code quality analysis skill',
+  },
+  {
+    source: 'anthropics/skills & anthropics/claude-code',
+    url: 'https://github.com/anthropics/skills',
+    license: 'Apache 2.0 / Vendor Terms',
+    contributes: 'Official reference skills and examples (individual skills carry Apache 2.0 or Anthropic Terms of Service — see component LICENSE.txt)',
+  },
+  {
+    source: 'Community Mods (2048, cc-arcade, etc.)',
+    url: 'https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/mods',
+    license: 'MIT',
+    contributes: 'Interactive terminal mods with individual author copyright notices preserved in upstream LICENSE files',
+  },
+];
+
+const MIT_LICENSE_TEXT = `MIT License
+
+Copyright (c) 2025 Daniel (San) Ávila
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+---
+
+<DashboardLayout
+  title="Licenses & Attribution — AGY TEMPLATES"
+  description="Open-source licenses, copyright notices, and upstream attribution for AGY TEMPLATES, aitmpl.com, and davila7/claude-code-templates."
+  activeNav="licenses"
+>
+  <!-- Hero Band -->
+  <div
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-0 sm:min-h-[173px] flex items-center"
+    style="background: linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-5xl mx-auto flex items-center gap-4 sm:gap-5 ry-hero-stagger">
+      <div
+        class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
+        style="background-color: var(--ry-green-subtle); border-color: var(--ry-green-border); color: var(--ry-green);"
+      >
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="sm:w-[38px] sm:h-[38px]" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display text-[34px] sm:text-[46px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.95]">
+          Licenses &amp; Attribution
+        </h1>
+        <p class="text-[13px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1">
+          Open-source licenses, copyright notices, and upstream credits from <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">aitmpl.com</a> and <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.upstreamRepo}</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-8">
+    <!-- Section 1: Core MIT License -->
+    <section aria-labelledby="core-license-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="core-license-heading" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Core Catalog License (MIT)
+          </h2>
+          <p class="text-[13px] text-[var(--color-text-secondary)] mt-1">
+            The original website <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">aitmpl.com</a> and repository <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.upstreamRepo}</a> (as well as the fork <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.sourceRepo}</a>) are distributed under the <strong>MIT License</strong>.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 font-ui-mono text-[11.5px]">
+          <span class="px-2.5 py-1 rounded-full badge-downloads font-semibold">SPDX: MIT</span>
+          <a
+            href="/LICENSE.txt"
+            class="px-2.5 py-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] hover:border-[var(--ry-green-border)] transition-colors"
+          >
+            Raw LICENSE.txt
+          </a>
+          <a
+            href={SITE_CONFIG.upstreamLicenseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-2.5 py-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] hover:border-[var(--ry-green-border)] transition-colors"
+          >
+            Upstream ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] overflow-hidden">
+        <pre class="p-4 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto whitespace-pre-wrap">{MIT_LICENSE_TEXT}</pre>
+      </div>
+    </section>
+
+    <!-- Section 2: Upstream Component & Third-Party Licenses -->
+    <section aria-labelledby="third-party-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 id="third-party-heading" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Upstream Component Attributions &amp; Third-Party Licenses
+        </h2>
+        <p class="text-[13px] text-[var(--color-text-secondary)] mt-1">
+          This catalog aggregates community-contributed skills, agents, commands, hooks, MCP servers, settings, mods, and plugins. Each upstream source retains its original license and attribution.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
+        <table class="w-full text-left border-collapse text-[12.5px]">
+          <thead>
+            <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-1)] font-ui-mono text-[11px] uppercase tracking-wider text-[var(--color-text-tertiary)]">
+              <th class="py-2.5 px-3.5">Source</th>
+              <th class="py-2.5 px-3.5 whitespace-nowrap">License</th>
+              <th class="py-2.5 px-3.5">Contribution &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--color-border)]">
+            {UPSTREAM_ATTRIBUTIONS.map((item) => (
+              <tr class="hover:bg-[var(--color-surface-1)]/60 transition-colors">
+                <td class="py-2.5 px-3.5 font-ui-mono text-[12px] font-medium text-[var(--color-text-primary)]">
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline decoration-[var(--color-border-strong)] hover:text-[var(--ry-green)] hover:decoration-[var(--ry-green)] transition-colors"
+                    >
+                      {item.source}
+                    </a>
+                  ) : (
+                    <span>{item.source}</span>
+                  )}
+                </td>
+                <td class="py-2.5 px-3.5 whitespace-nowrap">
+                  <span class="inline-flex px-2 py-0.5 rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[11px] font-semibold text-[var(--ry-green)]">
+                    {item.license}
+                  </span>
+                </td>
+                <td class="py-2.5 px-3.5 text-[var(--color-text-secondary)] leading-relaxed">
+                  {item.contributes}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Apache 2.0, CC0 1.0 & Component-Specific Notices -->
+    <section aria-labelledby="notices-heading" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+        <h2 id="notices-heading" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Apache 2.0 &amp; CC0 1.0 Notices
+        </h2>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+          Several included skills (such as <code>frontend-design</code>, <code>playwright</code>, <code>openai-docs</code>, and community collections) are distributed under the{' '}
+          <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">Apache License, Version 2.0</a>.
+          Commands sourced from <code>hesreallyhim/awesome-claude-code</code> are dedicated under{' '}
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">CC0 1.0 Universal</a>.
+        </p>
+        <p class="text-[12px] font-ui-mono text-[var(--color-text-tertiary)] pt-1">
+          Required NOTICE preservation: Playwright skill includes material derived from <code>microsoft/playwright-cli</code> — Copyright (c) Microsoft Corporation.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+        <h2 class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Component-Specific &amp; Vendor Terms
+        </h2>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+          A small subset of upstream skills (such as official document processing skills carrying a separate <code>LICENSE.txt</code> in the repository) are governed by their original vendor terms rather than the MIT License.
+        </p>
+        <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
+          Before commercial redistribution of any individual component, check its linked source directory on{' '}
+          <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">GitHub</a> for component-level <code>LICENSE</code> or <code>NOTICE</code> files.
+        </p>
+      </div>
+    </section>
+  </div>
+</DashboardLayout>
