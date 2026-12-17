@@ -1,7 +1,31 @@
+# Dependencies & build output
 node_modules/
 dist/
 .astro/
+
+# Secrets, keys & environment files
 .env
 .env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+credentials.json
+
+# IDE & OS files
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
+*.log
+
+# Local builder / capture artifacts (never commit)
+capture/
+checks/
+inbox/
+reference/
+*.cany/
+craft.json
+feed.json
+usage.json
