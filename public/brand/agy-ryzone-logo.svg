@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- RYZONE-style segmented isometric hexagon frame in signature neon green #00fe00 -->
+  <path d="M32 4L55 17.2V23.4L32 10.2L9 23.4V17.2L32 4Z" fill="#00fe00"/>
+  <path d="M56 19.6V44.4L34.5 56.8V50.6L50.5 41.4V22.8L56 19.6Z" fill="#00fe00"/>
+  <path d="M8 19.6L13.5 22.8V41.4L29.5 50.6V56.8L8 44.4V19.6Z" fill="#00fe00"/>
+  <!-- Antigravity floating A-chevron + RYZONE core junction -->
+  <path d="M32 16.5L44.5 39.5H38.6L32 26.8L25.4 39.5H19.5L32 16.5Z" fill="#00fe00"/>
+  <path d="M27.2 35.8H36.8L39.2 40.5H24.8L27.2 35.8Z" fill="#ffffff"/>
+</svg>

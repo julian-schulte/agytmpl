@@ -1,0 +1,65 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AGY TEMPLATES Catalog API (ryzone.de)",
+    "version": "1.2.0",
+    "description": "Static JSON catalog synchronized daily at 02:00 from https://github.com/julian-schulte/antigravity-templates and converted for Antigravity & Gemini."
+  },
+  "servers": [
+    {
+      "url": "https://ryzone.de"
+    }
+  ],
+  "paths": {
+    "/catalog/manifest.json": {
+      "get": {
+        "summary": "Get sync timestamp, commit hash and counts by type",
+        "responses": {
+          "200": {
+            "description": "Catalog manifest"
+          }
+        }
+      }
+    },
+    "/catalog/search-index.json": {
+      "get": {
+        "summary": "Get lightweight search index for all Antigravity components",
+        "responses": {
+          "200": {
+            "description": "Search index"
+          }
+        }
+      }
+    },
+    "/catalog/{type}.json": {
+      "get": {
+        "summary": "Get all Antigravity components of a given type",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "skills",
+                "agents",
+                "commands",
+                "settings",
+                "hooks",
+                "mcps",
+                "mods",
+                "plugins"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Component list"
+          }
+        }
+      }
+    }
+  }
+}

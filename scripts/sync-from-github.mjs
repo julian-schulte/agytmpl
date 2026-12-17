@@ -1,0 +1,515 @@
+#!/usr/bin/env node
+/**
+ * Daily 02:00 Sync & Antigravity Converter for AGY TEMPLATES (ryzone.de)
+ *
+ * Fetches components from https://github.com/julian-schulte/antigravity-templates,
+ * checks whether a new commit exists (with --if-changed), replaces all Claude/Anthropic
+ * mentions with Antigravity/Gemini, converts files to native Antigravity paths, and writes
+ * static JSON shards + build snapshot + last-updated timestamp.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const APP_ROOT = path.resolve(__dirname, '..');
+
+const SOURCE_REPO = process.env.SOURCE_REPO || 'julian-schulte/antigravity-templates';
+const SOURCE_BRANCH = process.env.SOURCE_BRANCH || 'main';
+const RAW_BASE = `https://raw.githubusercontent.com/${SOURCE_REPO}/${SOURCE_BRANCH}`;
+const GITHUB_BASE = `https://github.com/${SOURCE_REPO}/blob/${SOURCE_BRANCH}`;
+const IF_CHANGED = process.argv.includes('--if-changed');
+
+const TYPES = ['skills', 'agents', 'commands', 'settings', 'hooks', 'mcps', 'mods', 'plugins'];
+
+function writeGithubOutput(key, value) {
+  const outFile = process.env.GITHUB_OUTPUT;
+  if (outFile) {
+    fs.appendFileSync(outFile, `${key}=${value}\n`, 'utf8');
+  }
+}
+
+function replaceClaudeWithAntigravity(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/Claude\s+Code\s+Templates/gi, 'AGY TEMPLATES')
+    .replace(/claude-code-templates/gi, 'antigravity-templates')
+    .replace(/Claude\s+Code/gi, 'Antigravity')
+    .replace(/claude-code/gi, 'antigravity')
+    .replace(/Claude\s+Console/gi, 'Antigravity Console')
+    .replace(/Claude\s+Desktop/gi, 'Antigravity App')
+    .replace(/Claude\s+Certified/gi, 'Gemini & Antigravity Certified')
+    .replace(/Claude\s+Opus/gi, 'Gemini Ultra')
+    .replace(/Claude\s+Sonnet/gi, 'Gemini Pro')
+    .replace(/Claude\s+Haiku/gi, 'Gemini Flash')
+    .replace(/\bSonnet\s+Opus\s+Advisor\s+Haiku\b/gi, 'Gemini Pro Advisor Flash')
+    .replace(/\bOpus\b/g, 'Gemini Ultra')
+    .replace(/\bSonnet\b/g, 'Gemini Pro')
+    .replace(/\bHaiku\b/g, 'Gemini Flash')
+    .replace(/\bCLAUDE\.md\b/g, 'GEMINI.md')
+    .replace(/~\/\.claude\//g, '~/.gemini/config/')
+    .replace(/\.claude\/skills\//g, '.agents/skills/')
+    .replace(/\.claude\/commands\//g, '.agents/skills/')
+    .replace(/\.claude\/agents\//g, '.agents/skills/')
+    .replace(/\.claude\//g, '.agents/')
+    .replace(/\bAnthropic's\b/gi, 'Google Gemini')
+    .replace(/\bAnthropic\b/gi, 'Google Gemini')
+    .replace(/\bClaude's\b/gi, "Gemini's")
+    .replace(/\bClaude\b/gi, 'Gemini')
+    .replace(/\bclaude\b/g, 'gemini')
+    .replace(/claude-/gi, 'antigravity-')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function cleanDisplayName(rawName, slug) {
+  const cleaned = replaceClaudeWithAntigravity(
+    String(rawName || slug || '')
+      .replace(/\.[^.]+$/, '')
+      .split(/[-_/]+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ')
+  );
+  return cleaned || 'Antigravity Component';
+}
+
+function cleanSlug(rawName, rawPath) {
+  const base = (rawName || String(rawPath || '').split('/').pop() || 'component')
+    .replace(/\.[^.]+$/, '')
+    .toLowerCase()
+    .replace(/claude-code/g, 'antigravity')
+    .replace(/claude/g, 'gemini')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return base || 'component';
+}
+
+function cleanCategory(rawCat) {
+  const c = String(rawCat || 'general')
+    .toLowerCase()
+    .trim()
+    .replace(/claude-code/g, 'antigravity')
+    .replace(/claude/g, 'gemini');
+  return c || 'general';
+}
+
+function resolveRawRelativePath(type, rawPath) {
+  const clean = String(rawPath || '').replace(/^\/+/, '');
+  if (type === 'skills') {
+    return clean.endsWith('.md')
+      ? `cli-tool/components/skills/${clean}`
+      : `cli-tool/components/skills/${clean}/SKILL.md`;
+  }
+  if (type === 'mods') {
+    return clean.endsWith('.md') || clean.endsWith('.json')
+      ? `cli-tool/components/mods/${clean}`
+      : `cli-tool/components/mods/${clean}/README.md`;
+  }
+  if (type === 'plugins') {
+    return clean.endsWith('.json') || clean.endsWith('.md')
+      ? `cli-tool/components/plugins/${clean}`
+      : `cli-tool/components/plugins/${clean}/source.json`;
+  }
+  return `cli-tool/components/${type}/${clean}`;
+}
+
+function resolveAntigravityTargets(type, slug) {
+  switch (type) {
+    case 'skills':
+    case 'agents':
+    case 'commands':
+      return {
+        antigravityKind: 'SKILL.md',
+        workspacePath: `.agents/skills/${slug}/SKILL.md`,
+        globalPath: `~/.gemini/config/skills/${slug}/SKILL.md`,
+      };
+    case 'hooks':
+      return {
+        antigravityKind: 'hooks.json',
+        workspacePath: `.agents/hooks.json`,
+        globalPath: `~/.gemini/config/hooks.json`,
+      };
+    case 'mcps':
+      return {
+        antigravityKind: 'mcp_config.json',
+        workspacePath: `.agents/plugins/${slug}/mcp_config.json`,
+        globalPath: `~/.gemini/config/mcp_config.json`,
+      };
+    case 'settings':
+      return {
+        antigravityKind: 'config.json',
+        workspacePath: `.agents/settings/${slug}.json`,
+        globalPath: `~/.gemini/config/config.json`,
+      };
+    case 'mods':
+    case 'plugins':
+    default:
+      return {
+        antigravityKind: 'plugin.json',
+        workspacePath: `.agents/plugins/${slug}/plugin.json`,
+        globalPath: `~/.gemini/config/plugins/${slug}/plugin.json`,
+      };
+  }
+}
+
+function buildFallbackAntigravityFile(item) {
+  if (item.antigravityKind === 'SKILL.md') {
+    return [
+      '---',
+      `name: ${item.slug}`,
+      'description: >-',
+      `  ${item.description}`,
+      '---',
+      '',
+      `# ${item.name}`,
+      '',
+      `Antigravity & Gemini skill synchronized from \`${SOURCE_REPO}\` for **AGY TEMPLATES (ryzone.de)**.`,
+      '',
+      '## Instructions',
+      '',
+      item.description,
+      '',
+      '## Antigravity Tooling',
+      '',
+      '- Use `read_file` to inspect files before making changes.',
+      '- Use `edit_file` / `write_file` for clean, minimal updates.',
+      '- Use `run_command` to run tests, linters, and production builds.',
+      '',
+    ].join('\n');
+  }
+  if (item.antigravityKind === 'hooks.json') {
+    return JSON.stringify(
+      {
+        [item.slug]: {
+          PreToolUse: [
+            {
+              matcher: 'run_command',
+              hooks: [
+                {
+                  type: 'command',
+                  command: `node ./.agents/scripts/${item.slug}.mjs`,
+                  timeout: 15,
+                },
+              ],
+            },
+          ],
+        },
+      },
+      null,
+      2
+    );
+  }
+  if (item.antigravityKind === 'mcp_config.json') {
+    return JSON.stringify(
+      {
+        mcpServers: {
+          [item.slug]: {
+            command: 'npx',
+            args: ['-y', `@modelcontextprotocol/server-${item.slug}`],
+          },
+        },
+      },
+      null,
+      2
+    );
+  }
+  if (item.antigravityKind === 'plugin.json') {
+    return JSON.stringify(
+      {
+        name: item.slug,
+        displayName: item.name,
+        description: item.description,
+        repository: item.githubUrl,
+        antigravity: {
+          discoveryRoot: `.agents/plugins/${item.slug}`,
+        },
+      },
+      null,
+      2
+    );
+  }
+  return JSON.stringify(
+    {
+      name: item.slug,
+      description: item.description,
+      source: item.githubUrl,
+      antigravity: {
+        workspaceRoot: '.agents',
+        globalRoot: '~/.gemini/config',
+      },
+    },
+    null,
+    2
+  );
+}
+
+async function fetchRepoMetadata() {
+  const headers = { 'User-Agent': 'agy-templates-ryzone-sync' };
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  let commit = null;
+  let repoStats = { stars: 0, forks: 0, watchers: 0, openIssues: 0, pushedAt: '' };
+  try {
+    const [cRes, rRes] = await Promise.all([
+      fetch(`https://api.github.com/repos/${SOURCE_REPO}/commits/${SOURCE_BRANCH}`, { headers }),
+      fetch(`https://api.github.com/repos/${SOURCE_REPO}`, { headers }),
+    ]);
+    if (cRes.ok) {
+      const data = await cRes.json();
+      commit = {
+        sha: data.sha || '',
+        shortSha: (data.sha || '').slice(0, 7),
+        date: data.commit?.committer?.date || data.commit?.author?.date || '',
+        message: String(data.commit?.message || '').split('\n')[0].slice(0, 120),
+      };
+    }
+    if (rRes.ok) {
+      const rd = await rRes.json();
+      repoStats = {
+        stars: Number(rd.stargazers_count) || 0,
+        forks: Number(rd.forks_count) || 0,
+        watchers: Number(rd.watchers_count) || 0,
+        openIssues: Number(rd.open_issues_count) || 0,
+        pushedAt: rd.pushed_at || '',
+      };
+    }
+  } catch {}
+  return { commit, repoStats };
+}
+
+async function main() {
+  const outPublicDir = path.join(APP_ROOT, 'public', 'catalog');
+  const manifestPath = path.join(outPublicDir, 'manifest.json');
+
+  let prevManifest = null;
+  if (fs.existsSync(manifestPath)) {
+    try {
+      prevManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    } catch {}
+  }
+
+  const { commit: latestCommit, repoStats } = await fetchRepoMetadata();
+  if (
+    IF_CHANGED &&
+    latestCommit?.sha &&
+    prevManifest?.sourceCommitSha &&
+    latestCommit.sha === prevManifest.sourceCommitSha
+  ) {
+    console.log(
+      `[sync] No upstream updates in ${SOURCE_REPO} (commit ${latestCommit.shortSha} unchanged). Skipping rebuild.`
+    );
+    writeGithubOutput('updated', 'false');
+    writeGithubOutput('commit_sha', latestCommit.shortSha);
+    return;
+  }
+
+  const url = `${RAW_BASE}/docs/components.json`;
+  console.log(`[sync] Fetching ${url} ...`);
+  const res = await fetch(url, { headers: { 'User-Agent': 'agy-templates-ryzone-sync' } });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch components.json: HTTP ${res.status}`);
+  }
+  const raw = await res.json();
+
+  fs.mkdirSync(outPublicDir, { recursive: true });
+
+  const counts = {};
+  const categoriesByType = {};
+  const globalCategoryCounts = {};
+  const topByType = {};
+  const searchIndex = [];
+  let totalComponents = 0;
+
+  for (const type of TYPES) {
+    const sourceList = Array.isArray(raw[type]) ? [...raw[type]] : [];
+    if (type === 'plugins' && Array.isArray(raw.componentsMarketplace)) {
+      const existingNames = new Set(sourceList.map((x) => x.name));
+      for (const mp of raw.componentsMarketplace) {
+        if (!existingNames.has(mp.name)) sourceList.push(mp);
+      }
+    }
+
+    const seenIds = new Set();
+    const normalized = [];
+
+    for (const entry of sourceList) {
+      const slug = cleanSlug(entry.name, entry.path);
+      const category = cleanCategory(entry.category);
+      let id = `${type}/${category}/${slug}`;
+      if (seenIds.has(id)) {
+        let suffix = 2;
+        while (seenIds.has(`${id}-${suffix}`)) suffix++;
+        id = `${id}-${suffix}`;
+      }
+      seenIds.add(id);
+
+      const repoPath = resolveRawRelativePath(type, entry.path || `${category}/${slug}`);
+      const targets = resolveAntigravityTargets(type, slug);
+      const description =
+        replaceClaudeWithAntigravity(entry.description) ||
+        'Pre-built component adapted for Antigravity and Gemini workspaces.';
+      const downloads = Number.isFinite(Number(entry.downloads)) ? Number(entry.downloads) : 0;
+
+      const item = {
+        id,
+        slug,
+        name: cleanDisplayName(entry.name, slug),
+        type,
+        category,
+        description,
+        downloads: 0,
+        author: replaceClaudeWithAntigravity(entry.author || ''),
+        repoPath,
+        rawUrl: `${RAW_BASE}/${repoPath}`,
+        githubUrl: `${GITHUB_BASE}/${repoPath}`,
+        ...targets,
+      };
+      globalCategoryCounts[category] = (globalCategoryCounts[category] || 0) + 1;
+      normalized.push({ ...item, _upstreamRank: downloads });
+    }
+
+    normalized.sort((a, b) => b._upstreamRank - a._upstreamRank || a.name.localeCompare(b.name));
+    const cleanNormalized = normalized.map(({ _upstreamRank, ...rest }) => rest);
+
+    counts[type] = cleanNormalized.length;
+    totalComponents += cleanNormalized.length;
+    categoriesByType[type] = Array.from(new Set(cleanNormalized.map((i) => i.category))).sort();
+
+    fs.writeFileSync(
+      path.join(outPublicDir, `${type}.json`),
+      JSON.stringify({
+        sourceRepo: SOURCE_REPO,
+        branch: SOURCE_BRANCH,
+        type,
+        count: cleanNormalized.length,
+        categories: categoriesByType[type],
+        items: cleanNormalized,
+      })
+    );
+
+    topByType[type] = cleanNormalized.slice(0, 24).map((item) => ({
+      ...item,
+      fileContent: buildFallbackAntigravityFile(item),
+    }));
+
+    for (const item of cleanNormalized) {
+      searchIndex.push({
+        id: item.id,
+        slug: item.slug,
+        name: item.name,
+        type: item.type,
+        category: item.category,
+        description: item.description.slice(0, 180),
+        downloads: 0,
+        antigravityKind: item.antigravityKind,
+        workspacePath: item.workspacePath,
+        globalPath: item.globalPath,
+        rawUrl: item.rawUrl,
+        githubUrl: item.githubUrl,
+      });
+    }
+  }
+
+  fs.writeFileSync(
+    path.join(outPublicDir, 'search-index.json'),
+    JSON.stringify({
+      sourceRepo: SOURCE_REPO,
+      total: searchIndex.length,
+      items: searchIndex,
+    })
+  );
+
+  const topCategories = Object.entries(globalCategoryCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8)
+    .map(([slug, count]) => ({
+      slug,
+      name: cleanDisplayName(slug, slug),
+      count,
+    }));
+  const totalUniqueCategories = Object.keys(globalCategoryCounts).length;
+
+  const syncedAt = new Date().toISOString();
+  const manifest = {
+    brand: 'AGY TEMPLATES',
+    sourceRepo: SOURCE_REPO,
+    sourceBranch: SOURCE_BRANCH,
+    sourceRepoUrl: `https://github.com/${SOURCE_REPO}`,
+    upstreamSiteUrl: 'https://www.aitmpl.com/',
+    upstreamRepoUrl: 'https://github.com/davila7/claude-code-templates',
+    deployRepoUrl: 'https://github.com/julian-schulte/agytmpl.git',
+    targetSite: 'ryzone.de',
+    syncedAt,
+    sourceCommitSha: latestCommit?.sha || prevManifest?.sourceCommitSha || '',
+    sourceCommitShort: latestCommit?.shortSha || prevManifest?.sourceCommitShort || '',
+    sourceCommitDate: latestCommit?.date || prevManifest?.sourceCommitDate || '',
+    repoStats,
+    cronSchedule: '0 2 * * * (Europe/Berlin)',
+    totalComponents,
+    totalUniqueCategories,
+    counts,
+    endpoints: {
+      manifest: '/catalog/manifest.json',
+      searchIndex: '/catalog/search-index.json',
+      byType: Object.fromEntries(TYPES.map((t) => [t, `/catalog/${t}.json`])),
+    },
+  };
+
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+
+  const snapshotPath = path.join(APP_ROOT, 'src', 'data', 'fork-snapshot.json');
+  fs.writeFileSync(
+    snapshotPath,
+    JSON.stringify(
+      {
+        manifest,
+        categoriesByType,
+        topCategories,
+        topByType,
+      },
+      null,
+      2
+    )
+  );
+
+  const openapi = {
+    openapi: '3.1.0',
+    info: {
+      title: 'AGY TEMPLATES Catalog API (ryzone.de)',
+      version: '1.2.0',
+      description: `Static JSON catalog synchronized daily at 02:00 from https://github.com/${SOURCE_REPO} and converted for Antigravity & Gemini.`,
+    },
+    servers: [{ url: 'https://ryzone.de' }],
+    paths: {
+      '/catalog/manifest.json': {
+        get: { summary: 'Get sync timestamp, commit hash and counts by type', responses: { '200': { description: 'Catalog manifest' } } },
+      },
+      '/catalog/search-index.json': {
+        get: { summary: 'Get lightweight search index for all Antigravity components', responses: { '200': { description: 'Search index' } } },
+      },
+      '/catalog/{type}.json': {
+        get: {
+          summary: 'Get all Antigravity components of a given type',
+          parameters: [{ name: 'type', in: 'path', required: true, schema: { type: 'string', enum: TYPES } }],
+          responses: { '200': { description: 'Component list' } },
+        },
+      },
+    },
+  };
+  fs.writeFileSync(path.join(APP_ROOT, 'public', 'openapi.json'), JSON.stringify(openapi, null, 2));
+
+  writeGithubOutput('updated', 'true');
+  writeGithubOutput('commit_sha', manifest.sourceCommitShort || 'synced');
+  writeGithubOutput('synced_at', syncedAt);
+
+  console.log(
+    `[sync] Synced ${totalComponents} Antigravity/Gemini components from ${SOURCE_REPO} (${manifest.sourceCommitShort || 'head'}) at ${syncedAt}`
+  );
+}
+
+main().catch((err) => {
+  console.error('[sync] ERROR:', err);
+  process.exit(1);
+});

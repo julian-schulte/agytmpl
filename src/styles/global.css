@@ -1,0 +1,483 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Teko", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "Fira Code", monospace;
+}
+
+/* ==========================================================================
+   RYZONE Design System Tokens (sourced from https://ryzone.de)
+   Default theme: RYZONE Carbon Dark + Neon Green (#00fe00) Glassmorphism
+   ========================================================================== */
+:root,
+html.dark {
+  --font-display: "Teko", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "Fira Code", monospace;
+
+  /* RYZONE Brand Tokens */
+  --ry-green: #00fe00;
+  --ry-green-dim: #00cc00;
+  --ry-green-glow: rgba(0, 254, 0, 0.22);
+  --ry-green-subtle: rgba(0, 254, 0, 0.08);
+  --ry-green-border: rgba(0, 254, 0, 0.45);
+  --ry-bg-deep: #101110;
+  --ry-grey: #1a1a1a;
+  --ry-bg-elevated: #222322;
+  --ry-onyx: #333333;
+  --ry-graphite: #555555;
+  --ry-ink-on-green: #101210;
+
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(26, 26, 26, 0.62);
+  --glass-bg-hover: rgba(31, 35, 31, 0.78);
+  --glass-bg-nav: rgba(16, 17, 16, 0.82);
+  --glass-bg-popover: rgba(20, 22, 20, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(18px) saturate(135%);
+  --glass-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --glass-shadow-hover: 0 24px 52px -16px rgba(0, 0, 0, 0.8),
+    0 10px 30px -10px rgba(0, 254, 0, 0.18),
+    inset 0 1px 0 rgba(0, 254, 0, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.52);
+
+  /* Mapped Semantic Surface & Text Tokens */
+  --color-surface-0: #101110;
+  --color-surface-1: #161816;
+  --color-surface-2: #1c1f1c;
+  --color-surface-3: #242824;
+  --color-surface-4: #333333;
+  --color-card-bg: rgba(26, 26, 26, 0.66);
+  --color-card-hover: rgba(31, 35, 31, 0.82);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-border-hover: rgba(0, 254, 0, 0.48);
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #c4cac4;
+  --color-text-tertiary: #8f988f;
+
+  --color-accent: #00fe00;
+  --color-accent-hover: #00cc00;
+  --color-accent-light: rgba(0, 254, 0, 0.1);
+  --color-accent-ink: #101210;
+
+  --color-success: #00fe00;
+  --color-success-bg: rgba(0, 254, 0, 0.1);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --filter-control-height: 42px;
+}
+
+/* Optional Light Theme Variant (RYZONE High-Contrast Light) */
+html.light {
+  --ry-green: #00a800;
+  --ry-green-dim: #008a00;
+  --ry-green-glow: rgba(0, 168, 0, 0.16);
+  --ry-green-subtle: rgba(0, 168, 0, 0.08);
+  --ry-green-border: rgba(0, 168, 0, 0.4);
+  --ry-ink-on-green: #ffffff;
+
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-bg-hover: rgba(244, 249, 244, 0.96);
+  --glass-bg-nav: rgba(248, 250, 248, 0.88);
+  --glass-bg-popover: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(16, 17, 16, 0.1);
+  --glass-border-strong: rgba(16, 17, 16, 0.18);
+  --glass-shadow: 0 12px 32px -12px rgba(16, 17, 16, 0.1);
+  --glass-shadow-hover: 0 18px 36px -12px rgba(0, 168, 0, 0.18);
+
+  --color-surface-0: #f6f8f6;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #edf2ed;
+  --color-surface-3: #e1e9e1;
+  --color-surface-4: #d0dcd0;
+  --color-card-bg: #ffffff;
+  --color-card-hover: #f3f8f3;
+  --color-border: #dce3dc;
+  --color-border-strong: #c2cdc2;
+  --color-border-hover: #00a800;
+  --color-text-primary: #101110;
+  --color-text-secondary: #3f473f;
+  --color-text-tertiary: #667066;
+
+  --color-accent: #00a800;
+  --color-accent-hover: #008a00;
+  --color-accent-light: rgba(0, 168, 0, 0.1);
+  --color-accent-ink: #ffffff;
+
+  --color-success: #00a800;
+  --color-success-bg: rgba(0, 168, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  background-color: var(--color-surface-0);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* RYZONE Ambient Glow Background on main canvas */
+.ryzone-canvas {
+  background-color: var(--color-surface-0);
+  background-image:
+    radial-gradient(ellipse 70% 420px at 50% -120px, var(--ry-green-subtle), transparent 72%),
+    radial-gradient(ellipse 40% 300px at 85% 20%, rgba(0, 254, 0, 0.03), transparent 70%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.font-ui-mono {
+  font-family: var(--font-mono);
+}
+
+.terminal-prompt {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* RYZONE Glass Surface */
+.ry-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: transform 240ms var(--ease-expo), border-color 180ms ease, background-color 180ms ease, box-shadow 240ms var(--ease-expo);
+}
+
+.ry-glass:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--ry-green-border);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.ry-btn-primary {
+  background-color: var(--ry-green);
+  color: var(--ry-ink-on-green);
+  font-weight: 700;
+  transition: background-color 180ms ease, box-shadow 220ms var(--ease-expo), transform 180ms var(--ease-expo);
+}
+
+.ry-btn-primary:hover {
+  background-color: var(--ry-green-dim);
+  box-shadow: 0 0 24px var(--ry-green-glow);
+}
+
+/* ASCII Hero Art in RYZONE Neon Green */
+.ascii-art {
+  font-family: var(--font-mono);
+  font-size: 5.4px;
+  line-height: 1.08;
+  color: var(--ry-green);
+  text-shadow: 0 0 18px var(--ry-green-glow);
+  margin: 0;
+  user-select: none;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+@media (min-width: 1024px) {
+  .ascii-art {
+    font-size: 7.8px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ascii-art {
+    font-size: 9.2px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .ascii-art {
+    font-size: 10.5px;
+  }
+}
+
+/* Home Stats Bar (.hs-root) in RYZONE Glass */
+.hs-root {
+  display: inline-flex;
+  align-items: stretch;
+  margin-top: 14px;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.hs-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hs-item + .hs-item::before {
+  content: "";
+  width: 1px;
+  height: 28px;
+  background: var(--glass-border-strong);
+  flex-shrink: 0;
+}
+
+.hs-cell-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 150ms ease;
+}
+
+@media (min-width: 640px) {
+  .hs-cell-wrap {
+    padding: 10px 24px;
+  }
+}
+
+.hs-cell-wrap:hover {
+  background: var(--ry-green-subtle);
+}
+
+.hs-value {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ry-green);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .hs-value {
+    font-size: 19px;
+  }
+}
+
+.hs-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* Home Responsive Grid */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-grid[hidden] {
+  display: none;
+}
+
+.home-shelves > section {
+  min-width: 0;
+}
+
+@media (max-width: 1599px) {
+  .home-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1599px) {
+  .home-grid > .home-card:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .home-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding: 0 16px 4px;
+    scroll-padding-inline: 16px;
+  }
+  .home-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .home-grid > .home-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+}
+
+.home-card-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.9em;
+}
+
+.home-tabs {
+  scrollbar-width: none;
+}
+
+.home-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.home-tab {
+  border-color: transparent;
+  color: var(--color-text-tertiary);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.home-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.home-tab[aria-selected="true"] {
+  background: var(--ry-green-subtle);
+  border-color: var(--ry-green-border);
+  color: var(--ry-green);
+}
+
+.home-tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* Sidebar collapsed mode on desktop */
+#sidebar[data-collapsed="true"] {
+  width: 68px;
+}
+
+#sidebar[data-collapsed="true"] .sidebar-text,
+#sidebar[data-collapsed="true"] .sidebar-badge,
+#sidebar[data-collapsed="true"] .sidebar-section-label {
+  display: none;
+}
+
+#sidebar[data-collapsed="true"] .sidebar-nav-link {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+body.sidebar-is-collapsed #main-content {
+  margin-left: 68px;
+}
+
+@media (max-width: 767px) {
+  body.sidebar-is-collapsed #main-content {
+    margin-left: 0;
+  }
+}
+
+/* Active sidebar item in RYZONE Neon Green */
+.sidebar-nav-link[data-active="true"] {
+  background-color: var(--ry-green-subtle);
+  border: 1px solid var(--ry-green-border);
+  font-weight: 600;
+}
+
+/* Thin custom scrollbars */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-4) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--color-surface-4);
+  border-radius: 999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* RYZONE Semantic Badges */
+.badge-salary {
+  background: rgba(0, 254, 0, 0.12);
+  color: var(--ry-green);
+  border: 1px solid rgba(0, 254, 0, 0.28);
+}
+
+.badge-ats {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--glass-border-strong);
+}
+
+.badge-orange {
+  background: rgba(0, 254, 0, 0.14);
+  color: var(--ry-green);
+  border: 1px solid rgba(0, 254, 0, 0.32);
+}
+
+.badge-price {
+  background: rgba(0, 254, 0, 0.1);
+  color: var(--ry-green);
+  border: 1px solid rgba(0, 254, 0, 0.28);
+}
+
+.badge-downloads {
+  background: rgba(0, 254, 0, 0.1);
+  color: var(--ry-green);
+  border: 1px solid rgba(0, 254, 0, 0.34);
+}
+
+/* Modal & drawer transitions */
+.modal-backdrop {
+  background: rgba(6, 8, 6, 0.72);
+  backdrop-filter: blur(8px);
+}

@@ -1,0 +1,48 @@
+{
+  "brand": "AGY TEMPLATES",
+  "sourceRepo": "julian-schulte/antigravity-templates",
+  "sourceBranch": "main",
+  "sourceRepoUrl": "https://github.com/julian-schulte/antigravity-templates",
+  "upstreamSiteUrl": "https://www.aitmpl.com/",
+  "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
+  "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
+  "targetSite": "ryzone.de",
+  "syncedAt": "2026-12-17T14:46:14.287Z",
+  "sourceCommitSha": "f03154597224a79e3f1cc19b83858800702f60d2",
+  "sourceCommitShort": "f031545",
+  "sourceCommitDate": "2026-12-17T04:31:12Z",
+  "repoStats": {
+    "stars": 1,
+    "forks": 0,
+    "watchers": 1,
+    "openIssues": 0,
+    "pushedAt": "2026-12-17T06:45:50Z"
+  },
+  "cronSchedule": "0 2 * * * (Europe/Berlin)",
+  "totalComponents": 2167,
+  "totalUniqueCategories": 107,
+  "counts": {
+    "skills": 1033,
+    "agents": 424,
+    "commands": 288,
+    "settings": 90,
+    "hooks": 66,
+    "mcps": 197,
+    "mods": 54,
+    "plugins": 15
+  },
+  "endpoints": {
+    "manifest": "/catalog/manifest.json",
+    "searchIndex": "/catalog/search-index.json",
+    "byType": {
+      "skills": "/catalog/skills.json",
+      "agents": "/catalog/agents.json",
+      "commands": "/catalog/commands.json",
+      "settings": "/catalog/settings.json",
+      "hooks": "/catalog/hooks.json",
+      "mcps": "/catalog/mcps.json",
+      "mods": "/catalog/mods.json",
+      "plugins": "/catalog/plugins.json"
+    }
+  }
+}

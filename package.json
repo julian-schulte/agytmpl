@@ -1,0 +1,22 @@
+{
+  "name": "agy-templates-ryzone",
+  "type": "module",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-from-github.mjs",
+    "sync:check": "node scripts/sync-from-github.mjs --if-changed",
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:ryzone": "node scripts/sync-from-github.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.7.10",
+    "@tailwindcss/vite": "^4.1.4",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

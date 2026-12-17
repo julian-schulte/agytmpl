@@ -1,0 +1,23 @@
+# AGY TEMPLATES — by RYZONE (ryzone.de)
+
+Catalog of 2,167+ Antigravity & Gemini-ready skills, agents, workflow commands, settings, hooks, MCP servers, mods, and plugins synchronized daily at 02:00 from https://github.com/julian-schulte/antigravity-templates.
+
+## Attribution & Links
+- Target Website: https://ryzone.de
+- Forked Data Repo: https://github.com/julian-schulte/antigravity-templates
+- Website Repo: https://github.com/julian-schulte/agytmpl
+- Original Site: https://www.aitmpl.com/
+- Original Upstream Repo: https://github.com/davila7/claude-code-templates
+
+## Static Catalog API
+- /catalog/manifest.json
+- /catalog/search-index.json
+- /catalog/skills.json
+- /catalog/agents.json
+- /catalog/commands.json
+- /catalog/settings.json
+- /catalog/hooks.json
+- /catalog/mcps.json
+- /catalog/mods.json
+- /catalog/plugins.json
+- /openapi.json

@@ -1,0 +1,66 @@
+name: Daily 02:00 Sync & Build — AGY TEMPLATES (ryzone.de)
+
+on:
+  schedule:
+    # Läuft täglich um 02:00 Uhr MEZ (01:00 UTC; in Sommerzeit MESZ 03:00 Uhr)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  check-sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AGY TEMPLATES repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check fork for updates & convert for Antigravity
+        id: sync
+        env:
+          SOURCE_REPO: julian-schulte/antigravity-templates
+          SOURCE_BRANCH: main
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            node scripts/sync-from-github.mjs --if-changed
+          else
+            node scripts/sync-from-github.mjs
+          fi
+
+      - name: Build static site for ryzone.de
+        if: steps.sync.outputs.updated == 'true' || github.event_name != 'schedule'
+        env:
+          PUBLIC_SITE_URL: https://ryzone.de
+          PUBLIC_BASE_PATH: /
+        run: npm run build
+
+      - name: Commit updated catalog snapshot & timestamp
+        if: steps.sync.outputs.updated == 'true' && github.event_name == 'schedule'
+        run: |
+          git config user.name "agy-templates-bot"
+          git config user.email "bot@ryzone.de"
+          git add public/catalog public/openapi.json src/data/fork-snapshot.json
+          git diff --cached --quiet || git commit -m "chore(sync): update Antigravity catalog (${{ steps.sync.outputs.commit_sha }})"
+          git push
+
+      - name: Upload dist artifact for ryzone.de
+        if: steps.sync.outputs.updated == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-artifact@v4
+        with:
+          name: agy-templates-ryzone-dist
+          path: dist/

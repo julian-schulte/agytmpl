@@ -1,0 +1,440 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import TypeIcon from '../components/TypeIcon.astro';
+import { HOME_TAB_ORDER, TYPE_META } from '../data/typeMeta';
+import { SITE_CONFIG } from '../config/site';
+import {
+  CATALOG_MANIFEST,
+  COMPONENTS_BY_TYPE,
+  TOP_CATEGORIES,
+  COLLECTIONS,
+  FEATURED_SPOTLIGHT_IDS,
+  RECENT_FORK_IDS,
+  getComponentById,
+} from '../data/catalog';
+
+const asciiLogo = ` █████╗  ██████╗ ██╗   ██╗   ████████╗███████╗███╗   ███╗██████╗ ██╗      █████╗ ████████╗███████╗███████╗
+██╔══██╗██╔════╝ ╚██╗ ██╔╝   ╚══██╔══╝██╔════╝████╗ ████║██╔══██╗██║     ██╔══██╗╚══██╔══╝██╔════╝██╔════╝
+███████║██║  ███╗ ╚████╔╝       ██║   █████╗  ██╔████╔██║██████╔╝██║     ███████║   ██║   █████╗  ███████╗
+██╔══██║██║   ██║  ╚██╔╝        ██║   ██╔══╝  ██║╚██╔╝██║██╔═══╝ ██║     ██╔══██║   ██║   ██╔══╝  ╚════██║
+██║  ██║╚██████╔╝   ██║         ██║   ███████╗██║ ╚═╝ ██║██║     ███████╗██║  ██║   ██║   ███████╗███████║
+╚═╝  ╚═╝ ╚═════╝    ╚═╝         ╚═╝   ╚══════╝╚═╝     ╚═╝╚═╝     ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚══════╝`;
+
+const spotlightItems = FEATURED_SPOTLIGHT_IDS.map((id) => getComponentById(id)).filter((c): c is NonNullable<typeof c> => !!c);
+const recentItems = RECENT_FORK_IDS.map((id) => getComponentById(id)).filter((c): c is NonNullable<typeof c> => !!c);
+const resolvedCollections = COLLECTIONS.map((col) => ({
+  ...col,
+  items: col.componentIds
+    .map((id) => getComponentById(id))
+    .filter((c): c is NonNullable<typeof c> => !!c),
+}));
+
+const repoStats = (CATALOG_MANIFEST as { repoStats?: { stars?: number; forks?: number } }).repoStats || { stars: 0, forks: 0 };
+const totalUniqueCategories = (CATALOG_MANIFEST as { totalUniqueCategories?: number }).totalUniqueCategories || TOP_CATEGORIES.length;
+const ecoIcons = ['eco-ag', 'eco-ui', 'eco-db', 'eco-ed', 'eco-ai', 'eco-gt', 'eco-sc', 'eco-dc'];
+---
+
+<DashboardLayout
+  title="AGY TEMPLATES — Antigravity & Gemini Component Registry | RYZONE"
+  description="Browse and install 2,167+ Antigravity & Gemini components synced from julian-schulte/antigravity-templates (forked from davila7/claude-code-templates / aitmpl.com) in RYZONE style."
+  activeNav="home"
+>
+  <div class="max-w-7xl mx-auto">
+    <!-- Hero Banner -->
+    <div class="px-4 sm:px-6 pt-5 sm:pt-7 pb-1">
+      <!-- ASCII Art + RYZONE-style AGY Logo -->
+      <div class="hidden md:flex items-center justify-center gap-3 lg:gap-4 overflow-hidden">
+        <pre class="ascii-art shrink-0" aria-hidden="true">{asciiLogo}</pre>
+        <img
+          src="/brand/agy-ryzone-logo.svg"
+          alt="AGY TEMPLATES by RYZONE"
+          width="64"
+          height="64"
+          class="w-[68px] h-[68px] xl:w-[76px] xl:h-[76px] shrink-0 object-contain drop-shadow-[0_0_20px_rgba(0,254,0,0.3)]"
+        />
+      </div>
+
+      <div class="mt-3 sm:mt-4 flex flex-col items-center gap-2 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ry-green)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--ry-green)]"></span>
+          <span>RYZONE · Antigravity &amp; Gemini Registry</span>
+        </div>
+        <h1 class="font-display text-[32px] sm:text-[42px] leading-[0.98] font-bold uppercase text-[var(--color-text-primary)] text-balance mt-1">
+          <span class="sr-only">AGY TEMPLATES: </span>The best components for Antigravity &amp; Gemini, ready to install
+        </h1>
+        <p class="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[64ch]">
+          Skills, agents, MCP servers, hooks, settings, mods and plugins — synced daily at 02:00 from your fork and adapted natively for Antigravity &amp; Gemini.
+        </p>
+
+        <!-- Real Live Stats from julian-schulte/antigravity-templates -->
+        <div class="hs-root" aria-label="Fork repository statistics">
+          <div class="hs-item">
+            <a class="hs-cell-wrap" href="/skills" title="Total components synced from julian-schulte/antigravity-templates">
+              <span class="hs-value">{CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')}</span>
+              <span class="hs-label">Components</span>
+            </a>
+          </div>
+          <div class="hs-item">
+            <a class="hs-cell-wrap" href="#categories" title="Unique categories across all component types in the fork">
+              <span class="hs-value">{totalUniqueCategories}</span>
+              <span class="hs-label">Categories</span>
+            </a>
+          </div>
+          <div class="hs-item">
+            <a
+              class="hs-cell-wrap"
+              href={SITE_CONFIG.sourceRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Live GitHub stars on julian-schulte/antigravity-templates"
+            >
+              <span id="hero-fork-stars" class="hs-value">{repoStats.stars ?? 0}</span>
+              <span class="hs-label">Fork Stars</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Shelves -->
+    <div class="home-shelves px-4 sm:px-6 pt-8 space-y-10">
+      <!-- Section 1: Top Categories (real counts from forked repo) -->
+      <section id="categories" aria-labelledby="home-categories">
+        <div class="flex items-baseline justify-between gap-3 mb-3">
+          <div>
+            <h2 id="home-categories" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Top Categories
+            </h2>
+            <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
+              Actual component distribution across julian-schulte/antigravity-templates
+            </p>
+          </div>
+          <a
+            href="/skills"
+            class="font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] whitespace-nowrap"
+          >
+            Browse all →
+          </a>
+        </div>
+
+        <div class="home-grid">
+          {TOP_CATEGORIES.map((cat, idx) => (
+            <a
+              href={`/skills?category=${encodeURIComponent(cat.slug)}`}
+              class="home-card group flex items-center gap-3 min-w-0 rounded-xl border ry-glass px-3.5 py-3"
+            >
+              <span class="w-10 h-10 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] flex items-center justify-center shrink-0">
+                <img
+                  src={`/icons/${ecoIcons[idx % ecoIcons.length]}.svg`}
+                  alt=""
+                  width="24"
+                  height="24"
+                  class="w-6 h-6 object-contain"
+                />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate">
+                  {cat.name}
+                </span>
+                <span class="block font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] truncate mt-0.5">
+                  {cat.count} components in fork
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Section 2: Browse by Type (interactive Tabs!) -->
+      <section id="browse-by-type" aria-labelledby="home-top">
+        <div class="flex items-baseline justify-between gap-3 mb-3">
+          <div>
+            <h2 id="home-top" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Featured from Fork
+            </h2>
+            <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
+              Ready-to-install components from julian-schulte/antigravity-templates, converted for Antigravity &amp; Gemini
+            </p>
+          </div>
+          <a
+            href="/skills"
+            class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline whitespace-nowrap"
+          >
+            All {CATALOG_MANIFEST.totalComponents} →
+          </a>
+        </div>
+
+        <!-- Interactive ARIA Tablist -->
+        <div class="home-tabs flex gap-1 overflow-x-auto pb-1 mb-3" role="tablist" aria-label="Component type">
+          {HOME_TAB_ORDER.map((tabType, index) => {
+            const tMeta = TYPE_META[tabType];
+            const selected = index === 0;
+            return (
+              <button
+                type="button"
+                role="tab"
+                id={`home-tab-${tabType}`}
+                aria-controls={`home-panel-${tabType}`}
+                aria-selected={selected ? 'true' : 'false'}
+                tabindex={selected ? 0 : -1}
+                data-home-tab={tabType}
+                class="home-tab shrink-0 rounded-md border px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap"
+              >
+                {tMeta.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <!-- Tab Panels -->
+        {HOME_TAB_ORDER.map((tabType, index) => {
+          const topEight = COMPONENTS_BY_TYPE[tabType].slice(0, 8);
+          return (
+            <div
+              id={`home-panel-${tabType}`}
+              role="tabpanel"
+              aria-labelledby={`home-tab-${tabType}`}
+              hidden={index !== 0}
+              class="home-grid"
+            >
+              {topEight.map((item, rankIdx) => (
+                <a
+                  href={`/${tabType}#${item.slug}`}
+                  data-open-comp={item.id}
+                  class="home-card group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass px-3.5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]"
+                >
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)] w-4 shrink-0 tabular-nums">
+                      {rankIdx + 1}
+                    </span>
+                    <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">
+                      {item.slug}
+                    </span>
+                    <span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)] group-hover:text-[var(--ry-green)]">
+                      <TypeIcon type={tabType} size={15} />
+                    </span>
+                  </span>
+                  <span class="home-card-desc text-[12px] leading-[1.45] text-[var(--color-text-secondary)]">
+                    {item.description}
+                  </span>
+                  <span class="mt-auto flex items-center gap-2 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] truncate">
+                    <span>{item.category}</span>
+                    <span>·</span>
+                    <span class="text-[var(--ry-green)]">{item.antigravityKind}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          );
+        })}
+      </section>
+
+      <!-- Section 3: Spotlight -->
+      <section id="spotlight" aria-labelledby="home-spotlight">
+        <div class="flex items-baseline justify-between gap-3 mb-3">
+          <div>
+            <h2 id="home-spotlight" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Cross-Type Spotlight
+            </h2>
+            <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
+              Top Skill, Specialist Agent, and Workflow Command ready for Antigravity
+            </p>
+          </div>
+          <a
+            href="/agents"
+            class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline whitespace-nowrap"
+          >
+            Explore Agents →
+          </a>
+        </div>
+
+        <div class="home-grid">
+          {spotlightItems.map((item) => (
+            <a
+              href={`/${item.type}#${item.slug}`}
+              data-open-comp={item.id}
+              class="home-card group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass px-3.5 py-3"
+            >
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">
+                  {item.slug}
+                </span>
+                <span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)]">
+                  <TypeIcon type={item.type} size={15} />
+                </span>
+              </span>
+              <span class="home-card-desc text-[12px] leading-[1.45] text-[var(--color-text-secondary)]">
+                {item.description}
+              </span>
+              <span class="mt-auto flex items-center gap-2 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+                <span>{item.type}</span>
+                <span>·</span>
+                <span class="text-[var(--ry-green)]">{item.antigravityKind}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Section 4: Across Every Format -->
+      <section id="across-formats" aria-labelledby="home-new">
+        <div class="flex items-baseline justify-between gap-3 mb-3">
+          <div>
+            <h2 id="home-new" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Across Every Format
+            </h2>
+            <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
+              Skills, Agents, Commands, MCPs, Hooks, Settings, Mods &amp; Plugins in one registry
+            </p>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          {recentItems.map((item) => (
+            <a
+              href={`/${item.type}#${item.slug}`}
+              data-open-comp={item.id}
+              class="home-card group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass px-3.5 py-3"
+            >
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">
+                  {item.slug}
+                </span>
+                <span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)]">
+                  <TypeIcon type={item.type} size={15} />
+                </span>
+              </span>
+              <span class="home-card-desc text-[12px] leading-[1.45] text-[var(--color-text-secondary)]">
+                {item.description}
+              </span>
+              <span class="mt-auto flex items-center gap-2 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] truncate">
+                <span>{item.category}</span>
+                <span>·</span>
+                <span class="text-[var(--ry-green)]">{item.antigravityKind}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Section 5: Collections -->
+      <section id="collections" aria-labelledby="home-collections">
+        <div class="flex items-baseline justify-between gap-3 mb-3">
+          <div>
+            <h2 id="home-collections" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Collections
+            </h2>
+            <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
+              <span class="font-ui-mono uppercase tracking-wider text-[0.75rem]">Picked for Antigravity</span> · one script installs the whole set
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          {resolvedCollections.map((col) => (
+            <div class="flex flex-col gap-2.5 min-w-0 rounded-xl border ry-glass p-4">
+              <div class="text-[14px] font-semibold text-[var(--color-text-primary)]">
+                {col.title}
+              </div>
+              <p class="text-[12.5px] leading-[1.45] text-[var(--color-text-secondary)]">
+                {col.description}
+              </p>
+              <ul class="flex flex-wrap gap-1.5 list-none p-0 m-0">
+                {col.items.map((ci) => (
+                  <li>
+                    <button
+                      type="button"
+                      data-open-comp={ci.id}
+                      class="inline-flex items-center gap-1 rounded bg-[var(--color-surface-3)] px-1.5 py-0.5 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] cursor-pointer"
+                    >
+                      <TypeIcon type={ci.type} size={12} />
+                      <span>{ci.slug}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                data-collection-copy={col.componentIds.join(',')}
+                aria-label={`Copy the Antigravity install script for ${col.title}`}
+                class="home-copy group mt-auto flex items-center gap-2 min-w-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-0)] px-2.5 py-2 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:border-[var(--ry-green-border)] text-left cursor-pointer"
+              >
+                <span class="text-[var(--ry-green)]">$</span>
+                <span class="truncate min-w-0">{col.commandPreview}</span>
+                <span class="home-copy-label ml-auto shrink-0 text-[0.75rem] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--ry-green)]">
+                  Copy
+                </span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- About & Attribution Section -->
+    <section id="what-is" class="px-4 sm:px-6 pt-12 pb-2 max-w-3xl text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+      <h2 class="font-display text-[24px] uppercase font-bold text-[var(--color-text-primary)] mb-2">
+        About AGY TEMPLATES &amp; Credits
+      </h2>
+      <p class="mb-2">
+        <strong>AGY TEMPLATES</strong> (designed in <a href={SITE_CONFIG.hostUrl} target="_blank" rel="noopener noreferrer" class="underline text-[var(--ry-green)]">RYZONE</a> style for <strong>ryzone.de</strong>) is an open catalog of {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} components synchronized daily at 02:00 from the forked repository <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.sourceRepo}</a> and automatically adapted for <strong>Antigravity &amp; Gemini</strong> (<code class="font-ui-mono text-[12px]">SKILL.md</code>, <code class="font-ui-mono text-[12px]">hooks.json</code>, <code class="font-ui-mono text-[12px]">mcp_config.json</code>, <code class="font-ui-mono text-[12px]">plugin.json</code>).
+      </p>
+      <p>
+        Credit to the original project: this catalog is forked from <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.upstreamRepo}</a> and inspired by the original website <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">aitmpl.com</a>. Machine-readable endpoints are available at <a href="/llms.txt" class="underline hover:text-[var(--ry-green)]">/llms.txt</a> and <a href="/openapi.json" class="underline hover:text-[var(--ry-green)]">/openapi.json</a>.
+      </p>
+    </section>
+  </div>
+
+  <!-- Home Interactive Tabs & Live Fork Stars Script -->
+  <script is:inline>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-home-tab]'));
+      function activateTab(targetTab, moveFocus) {
+        tabs.forEach(function (tab) {
+          var isSelected = tab === targetTab;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+          var panelId = tab.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.hidden = !isSelected;
+        });
+        if (moveFocus) targetTab.focus();
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () { activateTab(tab, false); });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length], true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+          else if (e.key === 'Home') { e.preventDefault(); activateTab(tabs[0], true); }
+          else if (e.key === 'End') { e.preventDefault(); activateTab(tabs[tabs.length - 1], true); }
+        });
+      });
+
+      // Refresh live fork star count (cached 1h) from julian-schulte/antigravity-templates
+      try {
+        var cacheKey = 'agy-fork-stars-v1';
+        var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        var updateStars = function (n) {
+          if (typeof n !== 'number' || !isFinite(n)) return;
+          var h1 = document.getElementById('hero-fork-stars');
+          var h2 = document.getElementById('header-fork-stars');
+          if (h1) h1.textContent = String(n);
+          if (h2) h2.textContent = String(n);
+        };
+        if (cached && typeof cached.stars === 'number') updateStars(cached.stars);
+        if (!cached || Date.now() - cached.ts > 3600000) {
+          fetch('https://api.github.com/repos/julian-schulte/antigravity-templates')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              if (d && typeof d.stargazers_count === 'number') {
+                updateStars(d.stargazers_count);
+                localStorage.setItem(cacheKey, JSON.stringify({ stars: d.stargazers_count, ts: Date.now() }));
+              }
+            })
+            .catch(function () {});
+        }
+      } catch (e) {}
+    })();
+  </script>
+</DashboardLayout>

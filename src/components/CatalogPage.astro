@@ -1,0 +1,568 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import TypeIcon from './TypeIcon.astro';
+import { TYPE_META } from '../data/typeMeta';
+import { COMPONENTS_BY_TYPE, CATEGORIES_BY_TYPE } from '../data/catalog';
+import type { ComponentType } from '../data/antigravity';
+
+interface Props {
+  type: ComponentType;
+}
+
+const { type } = Astro.props;
+const meta = TYPE_META[type];
+const items = COMPONENTS_BY_TYPE[type];
+const categories = CATEGORIES_BY_TYPE[type] || Array.from(new Set(items.map((i) => i.category))).sort();
+const CORE_MOBILE_TYPES: ComponentType[] = ['skills', 'agents', 'commands', 'settings', 'hooks'];
+const mobilePillTypes: ComponentType[] = CORE_MOBILE_TYPES.includes(type)
+  ? CORE_MOBILE_TYPES
+  : [...CORE_MOBILE_TYPES.slice(0, 4), type];
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+---
+
+<DashboardLayout
+  title={`${meta.pageTitle} — AGY TEMPLATES by RYZONE`}
+  description={meta.subtitle}
+  activeNav={type}
+>
+  <!-- Category Hero Band (RYZONE Dark Glass) -->
+  <div
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-0 sm:min-h-[173px] flex items-center"
+    style={`background: ${meta.heroGradient};`}
+  >
+    <div class="w-full max-w-7xl mx-auto flex items-center gap-4 sm:gap-5">
+      <div
+        class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
+        style={`background-color: ${meta.tintBg}; border-color: var(--ry-green-border); color: var(--ry-green);`}
+      >
+        <TypeIcon type={type} size={32} class="sm:w-[38px] sm:h-[38px]" />
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display text-[34px] sm:text-[46px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.95]">
+          {meta.pageTitle}
+        </h1>
+        <p class="text-[13px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1">
+          {meta.subtitle}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Horizontal Category Pills -->
+  <nav
+    aria-label="Component categories"
+    class="md:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4 pt-3 pb-0"
+  >
+    {mobilePillTypes.map((bt) => {
+      const bm = TYPE_META[bt];
+      const active = bt === type;
+      return (
+        <a
+          href={bm.href}
+          class:list={[
+            'shrink-0 px-3.5 py-1.5 rounded-full font-ui-mono text-[12px] font-bold border transition-colors whitespace-nowrap',
+            active
+              ? 'bg-[var(--ry-green)] border-[var(--ry-green)] text-[var(--ry-ink-on-green)] shadow-[0_0_16px_var(--ry-green-glow)]'
+              : 'bg-[var(--color-surface-2)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
+          ]}
+        >
+          {bm.label}
+        </a>
+      );
+    })}
+  </nav>
+
+  <!-- Main Catalog Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
+    <!-- Filter Controls Bar -->
+    <div class="flex flex-wrap items-center gap-2.5 mb-5 sm:mb-6">
+      <!-- Search input (hidden on tiny mobile, shown sm+, matching 390px capture) -->
+      <div class="hidden sm:block relative flex-1 min-w-[120px] max-w-md">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-tertiary)] pointer-events-none"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="catalog-search-input"
+          type="text"
+          placeholder="Search components..."
+          aria-label="Search components in this section"
+          class="w-full h-[42px] pl-9 pr-3 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
+        />
+      </div>
+
+      <!-- Category Select -->
+      <select
+        id="catalog-category-select"
+        aria-label="Filter by category"
+        class="flex-1 sm:flex-none min-w-0 sm:min-w-[140px] lg:min-w-[190px] h-[42px] px-3 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] font-medium text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
+      >
+        <option value="all">All categories</option>
+        {categories.map((cat) => (
+          <option value={cat}>{cat}</option>
+        ))}
+      </select>
+
+      <!-- Filters Toggle Button -->
+      <button
+        id="catalog-filters-toggle"
+        type="button"
+        class="shrink-0 flex h-[42px] items-center gap-2 px-3 text-[13px] font-ui-mono font-semibold rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+        aria-expanded="false"
+        aria-controls="catalog-extra-filters"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="4" y1="21" x2="4" y2="14" />
+          <line x1="4" y1="10" x2="4" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12" y2="3" />
+          <line x1="20" y1="21" x2="20" y2="16" />
+          <line x1="20" y1="12" x2="20" y2="3" />
+          <line x1="1" y1="14" x2="7" y2="14" />
+          <line x1="9" y1="8" x2="15" y2="8" />
+          <line x1="17" y1="16" x2="23" y2="16" />
+        </svg>
+        <span class="hidden sm:inline">Filters</span>
+      </button>
+
+      <!-- Grid / List toggle -->
+      <div class="hidden sm:inline-flex items-center h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-1">
+        <button
+          type="button"
+          id="view-grid-btn"
+          class="p-1.5 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer"
+          aria-label="Grid view"
+          title="Grid view"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="view-list-btn"
+          class="p-1.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+          aria-label="List view"
+          title="List view"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sort By -->
+      <div class="hidden sm:flex items-center gap-2 ml-auto">
+        <span class="text-[12.5px] text-[var(--color-text-tertiary)] whitespace-nowrap">Sort by</span>
+        <select
+          id="catalog-sort-select"
+          aria-label="Sort components"
+          class="h-[42px] px-3 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] font-medium text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
+        >
+          <option value="featured">Featured</option>
+          <option value="name">Alphabetical</option>
+          <option value="category">By Category</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Collapsible Extra Filters Panel -->
+    <div
+      id="catalog-extra-filters"
+      class="hidden mb-4 p-3.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] flex flex-wrap items-center justify-between gap-3 text-[12px] font-ui-mono"
+    >
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-[var(--color-text-tertiary)]">Antigravity format:</span>
+        <span class="px-2 py-1 rounded bg-[var(--color-surface-0)] border border-[var(--color-border)] text-[var(--color-text-primary)]">
+          {meta.antigravityTarget}
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <input
+          id="mobile-catalog-search"
+          type="text"
+          placeholder="Filter by keyword..."
+          class="sm:hidden h-8 px-2.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[12px] text-[var(--color-text-primary)]"
+        />
+        <button
+          type="button"
+          id="catalog-reset-filters"
+          class="px-2.5 py-1 rounded border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+        >
+          Reset filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-toolbar: count + Add Page to Stack + shortcut -->
+    <div class="flex items-center justify-between gap-3 mb-5 sm:mb-6">
+      <div class="flex items-center gap-3">
+        <span id="catalog-count-label" class="text-[13px] text-[var(--color-text-secondary)]">
+          {meta.displayCount} components
+        </span>
+        <button
+          id="add-page-to-stack-btn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[12px] font-medium text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-3)] transition-colors cursor-pointer"
+        >
+          + Add Page to Stack
+        </button>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 text-[12px] text-[var(--color-text-tertiary)]">
+        <kbd class="px-1.5 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-2)] font-ui-mono text-[11px]">⌘K</kbd>
+        <span>to search</span>
+      </div>
+    </div>
+
+    <!-- Component Cards Grid -->
+    <div id="catalog-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {items.map((item) => (
+        <div
+          data-comp-card="true"
+          data-open-comp={item.id}
+          data-comp-id={item.id}
+          data-comp-name={item.name.toLowerCase()}
+          data-comp-slug={item.slug.toLowerCase()}
+          data-comp-category={item.category}
+          data-comp-desc={item.description.toLowerCase()}
+          data-comp-downloads={item.downloads}
+          class="group rounded-2xl border ry-glass p-5 flex items-start gap-4 relative cursor-pointer"
+        >
+          <!-- Left Type Icon Square -->
+          <div
+            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border mt-0.5"
+            style="background-color: var(--ry-green-subtle); border-color: var(--ry-green-border); color: var(--ry-green);"
+          >
+            <TypeIcon type={type} size={20} />
+          </div>
+
+          <!-- Content -->
+          <div class="min-w-0 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors leading-snug">
+                <a
+                  href={`#${item.slug}`}
+                  data-open-comp={item.id}
+                  class="hover:underline focus-visible:outline-none"
+                >
+                  {item.name}
+                </a>
+              </h3>
+
+              <!-- Top-right quick actions (reveal cleanly on hover, matching original resting card) -->
+              <div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                <a
+                  href={`#copy-${item.slug}`}
+                  role="button"
+                  data-quick-copy={item.id}
+                  class="p-1.5 rounded-md border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+                  title="Copy Antigravity install command"
+                  aria-label={`Copy install command for ${item.name}`}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </a>
+                <a
+                  href={`#stack-${item.slug}`}
+                  role="button"
+                  data-stack-add={item.id}
+                  class="p-1.5 rounded-md border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] data-[in-stack=true]:text-[var(--color-accent)] cursor-pointer"
+                  title="Add to Antigravity Stack"
+                  aria-label={`Add ${item.name} to stack`}
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <p class="text-[12px] text-[var(--color-text-secondary)] line-clamp-2 leading-[1.6] mt-1">
+              {item.description}
+            </p>
+
+            <!-- Badges Row: Category + Antigravity Ready -->
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+              <span class="px-2 py-[3px] rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[11.5px] font-medium text-[var(--color-text-secondary)]">
+                {item.category}
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-[3px] rounded-full badge-downloads font-ui-mono text-[11.5px] font-semibold">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--ry-green)" stroke-width="2.2" class="shrink-0" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+                <span>Antigravity {item.antigravityKind}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div
+      id="catalog-empty-state"
+      class="hidden text-center py-14 px-4 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-1)] mt-4"
+    >
+      <p class="font-ui-mono text-[14px] font-semibold text-[var(--color-text-primary)]">
+        No components match your filter
+      </p>
+      <p class="text-[12.5px] text-[var(--color-text-tertiary)] mt-1">
+        Try clearing your keyword or selecting "All categories".
+      </p>
+    </div>
+
+    {meta.displayCount > items.length && (
+      <div id="catalog-pagination-wrap" class="mt-8 flex items-center justify-center gap-2 font-ui-mono text-[12.5px]">
+        <button
+          id="catalog-prev-btn"
+          type="button"
+          disabled
+          class="px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+        >
+          ← Previous
+        </button>
+        <span id="catalog-page-indicator" class="px-3 py-2 text-[var(--color-text-secondary)] tabular-nums">
+          Page 1 of {Math.ceil(meta.displayCount / 24)}
+        </span>
+        <button
+          id="catalog-next-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+        >
+          Next →
+        </button>
+      </div>
+    )}
+  </div>
+
+  <script is:inline define:vars={{
+    pageType: type,
+    totalDisplayCount: meta.displayCount,
+    accentColor: meta.accentColor,
+    tintBg: meta.tintBg,
+    basePrefix,
+  }}>
+    (function () {
+      var grid = document.getElementById('catalog-cards-grid');
+      if (!grid) return;
+      var searchInput = document.getElementById('catalog-search-input');
+      var mobileSearch = document.getElementById('mobile-catalog-search');
+      var catSelect = document.getElementById('catalog-category-select');
+      var sortSelect = document.getElementById('catalog-sort-select');
+      var countLabel = document.getElementById('catalog-count-label');
+      var emptyState = document.getElementById('catalog-empty-state');
+      var filtersBtn = document.getElementById('catalog-filters-toggle');
+      var extraFilters = document.getElementById('catalog-extra-filters');
+      var resetBtn = document.getElementById('catalog-reset-filters');
+      var addPageBtn = document.getElementById('add-page-to-stack-btn');
+      var viewGridBtn = document.getElementById('view-grid-btn');
+      var viewListBtn = document.getElementById('view-list-btn');
+      var paginationWrap = document.getElementById('catalog-pagination-wrap');
+      var prevBtn = document.getElementById('catalog-prev-btn');
+      var nextBtn = document.getElementById('catalog-next-btn');
+      var pageIndicator = document.getElementById('catalog-page-indicator');
+
+      var PAGE_SIZE = 24;
+      var currentPage = 1;
+      var fullList = null;
+      var loadingShard = false;
+      var sampleIconSvg = (grid.querySelector('[data-comp-card] svg') || {}).outerHTML || '';
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function buildCardHtml(item) {
+        return '<div data-comp-card="true" data-open-comp="' + escapeHtml(item.id) + '" data-comp-id="' + escapeHtml(item.id) + '" class="group rounded-2xl border ry-glass p-5 flex items-start gap-4 relative cursor-pointer">' +
+          '<div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border mt-0.5" style="background-color:var(--ry-green-subtle);border-color:var(--ry-green-border);color:var(--ry-green);">' + sampleIconSvg + '</div>' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<h3 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug">' +
+                '<a href="#' + escapeHtml(item.slug) + '" data-open-comp="' + escapeHtml(item.id) + '" class="hover:underline focus-visible:outline-none">' + escapeHtml(item.name) + '</a>' +
+              '</h3>' +
+            '</div>' +
+            '<p class="text-[12px] text-[var(--color-text-secondary)] line-clamp-2 leading-[1.6] mt-1">' + escapeHtml(item.description) + '</p>' +
+            '<div class="flex flex-wrap items-center gap-2 mt-3">' +
+              '<span class="px-2 py-[3px] rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[11.5px] font-medium text-[var(--color-text-secondary)]">' + escapeHtml(item.category) + '</span>' +
+              '<span class="inline-flex items-center gap-1.5 px-2.5 py-[3px] rounded-full badge-downloads font-ui-mono text-[11.5px] font-semibold">Antigravity ' + escapeHtml(item.antigravityKind) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function ensureFullShard(cb) {
+        if (fullList) { cb(fullList); return; }
+        if (loadingShard) return;
+        loadingShard = true;
+        fetch((basePrefix || '') + '/catalog/' + pageType + '.json')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data && Array.isArray(data.items)) {
+              fullList = data.items;
+              if (window.__agyTemplates && window.__agyTemplates.registerComponents) {
+                window.__agyTemplates.registerComponents(fullList);
+              }
+              cb(fullList);
+            }
+          })
+          .catch(function () {})
+          .finally(function () { loadingShard = false; });
+      }
+
+      function renderFromFullList() {
+        if (!fullList) return;
+        var q = ((searchInput && searchInput.value) || (mobileSearch && mobileSearch.value) || '').trim().toLowerCase();
+        var cat = catSelect ? catSelect.value : 'all';
+        var sortBy = sortSelect ? sortSelect.value : 'popular';
+
+        var matches = fullList.filter(function (item) {
+          var matchCat = cat === 'all' || item.category === cat;
+          var matchQ = !q ||
+            item.name.toLowerCase().indexOf(q) !== -1 ||
+            item.slug.toLowerCase().indexOf(q) !== -1 ||
+            item.category.toLowerCase().indexOf(q) !== -1 ||
+            item.description.toLowerCase().indexOf(q) !== -1;
+          return matchCat && matchQ;
+        });
+
+        if (sortBy === 'name') {
+          matches.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        } else if (sortBy === 'category') {
+          matches.sort(function (a, b) { return a.category.localeCompare(b.category) || a.name.localeCompare(b.name); });
+        }
+
+        var totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        var start = (currentPage - 1) * PAGE_SIZE;
+        var slice = matches.slice(start, start + PAGE_SIZE);
+        grid.innerHTML = slice.map(buildCardHtml).join('');
+
+        if (countLabel) {
+          countLabel.textContent = matches.length + ' components';
+        }
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', matches.length > 0);
+        }
+        if (paginationWrap) {
+          paginationWrap.classList.toggle('hidden', totalPages <= 1);
+          if (pageIndicator) pageIndicator.textContent = 'Page ' + currentPage + ' of ' + totalPages;
+          if (prevBtn) prevBtn.disabled = currentPage <= 1;
+          if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+        }
+      }
+
+      function onFilterChanged() {
+        currentPage = 1;
+        ensureFullShard(renderFromFullList);
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var urlCat = params.get('category');
+      if (urlCat && catSelect) {
+        var opts = Array.prototype.slice.call(catSelect.options);
+        if (opts.some(function (o) { return o.value === urlCat; })) {
+          catSelect.value = urlCat;
+          onFilterChanged();
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener('input', onFilterChanged);
+      if (mobileSearch) mobileSearch.addEventListener('input', onFilterChanged);
+      if (catSelect) catSelect.addEventListener('change', onFilterChanged);
+      if (sortSelect) sortSelect.addEventListener('change', onFilterChanged);
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          if (currentPage > 1) {
+            currentPage--;
+            ensureFullShard(function () {
+              renderFromFullList();
+              var mc = document.getElementById('main-content');
+              if (mc) mc.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          currentPage++;
+          ensureFullShard(function () {
+            renderFromFullList();
+            var mc = document.getElementById('main-content');
+            if (mc) mc.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      if (filtersBtn && extraFilters) {
+        filtersBtn.addEventListener('click', function () {
+          var isHidden = extraFilters.classList.toggle('hidden');
+          filtersBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          if (mobileSearch) mobileSearch.value = '';
+          if (catSelect) catSelect.value = 'all';
+          if (sortSelect) sortSelect.value = 'popular';
+          currentPage = 1;
+          ensureFullShard(renderFromFullList);
+        });
+      }
+
+      if (addPageBtn) {
+        addPageBtn.addEventListener('click', function () {
+          var visibleIds = Array.prototype.slice.call(grid.querySelectorAll('[data-comp-card]'))
+            .filter(function (c) { return !c.classList.contains('hidden'); })
+            .map(function (c) { return c.getAttribute('data-comp-id'); })
+            .filter(Boolean);
+          if (window.__agyTemplates) {
+            window.__agyTemplates.addManyToStack(visibleIds);
+          }
+        });
+      }
+
+      if (viewGridBtn && viewListBtn) {
+        viewGridBtn.addEventListener('click', function () {
+          grid.classList.remove('md:grid-cols-1');
+          grid.classList.add('md:grid-cols-2');
+          viewGridBtn.className = 'p-1.5 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer';
+          viewListBtn.className = 'p-1.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer';
+        });
+        viewListBtn.addEventListener('click', function () {
+          grid.classList.remove('md:grid-cols-2');
+          grid.classList.add('md:grid-cols-1');
+          viewListBtn.className = 'p-1.5 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer';
+          viewGridBtn.className = 'p-1.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer';
+        });
+      }
+    })();
+  </script>
+</DashboardLayout>
