@@ -31,7 +31,11 @@ const resolvedCollections = COLLECTIONS.map((col) => ({
 
 const repoStats = (CATALOG_MANIFEST as { repoStats?: { stars?: number; forks?: number } }).repoStats || { stars: 0, forks: 0 };
 const totalUniqueCategories = (CATALOG_MANIFEST as { totalUniqueCategories?: number }).totalUniqueCategories || TOP_CATEGORIES.length;
-const ecoIcons = ['eco-ag', 'eco-ui', 'eco-db', 'eco-ed', 'eco-ai', 'eco-gt', 'eco-sc', 'eco-dc'];
+const categoryBadge = (name: string) => {
+  const words = name.trim().split(/[\s-]+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  return name.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'AG';
+};
 ---
 
 <DashboardLayout
@@ -118,19 +122,13 @@ const ecoIcons = ['eco-ag', 'eco-ui', 'eco-db', 'eco-ed', 'eco-ai', 'eco-gt', 'e
         </div>
 
         <div class="home-grid">
-          {TOP_CATEGORIES.map((cat, idx) => (
+          {TOP_CATEGORIES.map((cat) => (
             <a
               href={`/skills?category=${encodeURIComponent(cat.slug)}`}
               class="home-card group flex items-center gap-3 min-w-0 rounded-xl border ry-glass px-3.5 py-3"
             >
-              <span class="w-10 h-10 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] flex items-center justify-center shrink-0">
-                <img
-                  src={`/icons/${ecoIcons[idx % ecoIcons.length]}.svg`}
-                  alt=""
-                  width="24"
-                  height="24"
-                  class="w-6 h-6 object-contain"
-                />
+              <span class="w-10 h-10 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-ui-mono text-[12px] font-bold tracking-[0.06em] flex items-center justify-center shrink-0">
+                {categoryBadge(cat.name)}
               </span>
               <span class="min-w-0 flex-1">
                 <span class="block text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate">
