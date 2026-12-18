@@ -11,12 +11,14 @@ interface Props {
   title: string;
   description?: string;
   activeNav?: ComponentType | 'home' | 'licenses' | 'imprint' | 'privacy' | 'companies' | 'trending' | 'leaderboard' | 'jobs' | 'certifications' | 'guide';
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'Browse and install pre-built Antigravity skills, agents, workflow commands, hooks, MCP integrations, and settings.',
   activeNav = 'home',
+  noindex = false,
 } = Astro.props;
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
@@ -51,6 +53,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>

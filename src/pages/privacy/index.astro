@@ -1,8 +1,15 @@
 ---
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
-import { SITE_CONFIG } from '../../config/site';
+import { SITE_CONFIG, encodeProtectedText } from '../../config/site';
 
 const { legal } = SITE_CONFIG;
+const encodedAddressEn = encodeProtectedText(
+  JSON.stringify([legal.name, legal.street, legal.postalCity, legal.countryEn]),
+);
+const encodedAddressDe = encodeProtectedText(
+  JSON.stringify([legal.name, legal.street, legal.postalCity, legal.countryDe]),
+);
+const encodedEmail = encodeProtectedText(legal.email);
 
 const LOCAL_STORAGE_ITEMS_EN = [
   {
@@ -55,6 +62,7 @@ const LOCAL_STORAGE_ITEMS_DE = [
   title="Privacy Policy / Datenschutzerklärung — AGY TEMPLATES"
   description="Bilingual GDPR / DSGVO Privacy Policy for AGY TEMPLATES hosted on IONOS SE with local fonts, no tracking cookies, and full data subject rights."
   activeNav="privacy"
+  noindex={true}
 >
   <!-- Hero Band -->
   <div
@@ -135,14 +143,22 @@ const LOCAL_STORAGE_ITEMS_DE = [
         <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
           The natural person responsible for data processing on this website is:
         </p>
-        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 text-[13px] text-[var(--color-text-secondary)] space-y-1">
-          <p class="text-[var(--color-text-primary)] font-semibold">{legal.name}</p>
-          <p>{legal.street}, {legal.postalCity}, {legal.countryEn}</p>
-          <p>
-            Email:{' '}
-            <a href={`mailto:${legal.email}`} class="font-ui-mono text-[12.5px] underline text-[var(--ry-green)] hover:opacity-80">
-              {legal.email}
-            </a>
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 text-[13px] text-[var(--color-text-secondary)] space-y-2">
+          <canvas
+            data-protected-address={encodedAddressEn}
+            class="block max-w-full"
+            role="img"
+            aria-label="Data controller address (protected against automated scraping)"
+          ></canvas>
+          <p class="flex items-center flex-wrap gap-1.5">
+            <span>Email:</span>
+            <button
+              type="button"
+              data-protected-email={encodedEmail}
+              class="px-2.5 py-0.5 rounded-md border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[12px] text-[var(--ry-green)] hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors cursor-pointer"
+            >
+              Reveal email address
+            </button>
           </p>
           <p class="text-[12px] text-[var(--color-text-tertiary)] pt-1">
             See our <a href="/imprint" class="underline hover:text-[var(--ry-green)]">Imprint</a> for full provider identification.
@@ -234,7 +250,7 @@ const LOCAL_STORAGE_ITEMS_DE = [
             6. Email Contact &amp; TLS Encryption
           </h2>
           <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
-            If you contact us by email at <a href={`mailto:${legal.email}`} class="underline hover:text-[var(--ry-green)]">{legal.email}</a>, we process your email address and message contents solely to handle your inquiry pursuant to <strong>Art. 6(1)(b)</strong> (pre-contractual/contractual) or <strong>Art. 6(1)(f) GDPR</strong> (legitimate interest in responding to inquiries). Messages are deleted once no longer required and no statutory retention duties apply.
+            If you contact us by email (<button type="button" data-protected-email={encodedEmail} class="underline text-[var(--ry-green)] hover:opacity-80 cursor-pointer">reveal email</button>), we process your email address and message contents solely to handle your inquiry pursuant to <strong>Art. 6(1)(b)</strong> (pre-contractual/contractual) or <strong>Art. 6(1)(f) GDPR</strong> (legitimate interest in responding to inquiries). Messages are deleted once no longer required and no statutory retention duties apply.
           </p>
           <p class="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">
             <strong class="text-[var(--color-text-secondary)]">SSL/TLS Encryption:</strong> This website uses HTTPS (SSL/TLS) encryption to protect data transmitted between your browser and the server.
@@ -258,8 +274,8 @@ const LOCAL_STORAGE_ITEMS_DE = [
           <li>Right to withdraw consent at any time (Art. 7(3) GDPR)</li>
         </ul>
         <div class="rounded-xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] p-4 text-[12.5px] leading-relaxed text-[var(--color-text-primary)]">
-          <strong>Right to Object (Art. 21 GDPR):</strong> Where personal data is processed on the basis of legitimate interests pursuant to Art. 6(1)(f) GDPR, you have the right to object at any time on grounds relating to your particular situation. To exercise your rights, simply email{' '}
-          <a href={`mailto:${legal.email}`} class="underline text-[var(--ry-green)]">{legal.email}</a>.
+          <strong>Right to Object (Art. 21 GDPR):</strong> Where personal data is processed on the basis of legitimate interests pursuant to Art. 6(1)(f) GDPR, you have the right to object at any time on grounds relating to your particular situation. To exercise your rights, simply contact us via email:{' '}
+          <button type="button" data-protected-email={encodedEmail} class="underline text-[var(--ry-green)] hover:opacity-80 cursor-pointer">reveal email</button>.
         </div>
         <p class="text-[12.5px] leading-relaxed text-[var(--color-text-tertiary)]">
           <strong class="text-[var(--color-text-secondary)]">Right to Lodge a Complaint (Art. 77 GDPR):</strong> You have the right to lodge a complaint with a data protection supervisory authority, in particular in the Member State of your habitual residence, workplace, or the place of the alleged infringement.{legal.authorityEn ? ` The competent authority at our place of establishment is ${legal.authorityEn}.` : ''}
@@ -281,14 +297,22 @@ const LOCAL_STORAGE_ITEMS_DE = [
         <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
           Verantwortliche Stelle für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:
         </p>
-        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 text-[13px] text-[var(--color-text-secondary)] space-y-1">
-          <p class="text-[var(--color-text-primary)] font-semibold">{legal.name}</p>
-          <p>{legal.street}, {legal.postalCity}, {legal.countryDe}</p>
-          <p>
-            E-Mail:{' '}
-            <a href={`mailto:${legal.email}`} class="font-ui-mono text-[12.5px] underline text-[var(--ry-green)] hover:opacity-80">
-              {legal.email}
-            </a>
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 text-[13px] text-[var(--color-text-secondary)] space-y-2">
+          <canvas
+            data-protected-address={encodedAddressDe}
+            class="block max-w-full"
+            role="img"
+            aria-label="Anschrift des Verantwortlichen (gegen automatisiertes Auslesen geschützt)"
+          ></canvas>
+          <p class="flex items-center flex-wrap gap-1.5">
+            <span>E-Mail:</span>
+            <button
+              type="button"
+              data-protected-email={encodedEmail}
+              class="px-2.5 py-0.5 rounded-md border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[12px] text-[var(--ry-green)] hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors cursor-pointer"
+            >
+              E-Mail-Adresse anzeigen
+            </button>
           </p>
           <p class="text-[12px] text-[var(--color-text-tertiary)] pt-1">
             Weitere Anbieterangaben finden Sie im <a href="/imprint#de" class="underline hover:text-[var(--ry-green)]">Impressum</a>.
@@ -380,7 +404,7 @@ const LOCAL_STORAGE_ITEMS_DE = [
             6. E-Mail-Kontakt &amp; TLS-Verschlüsselung
           </h2>
           <p class="text-[12.5px] leading-relaxed text-[var(--color-text-secondary)]">
-            Wenn Sie uns per E-Mail an <a href={`mailto:${legal.email}`} class="underline hover:text-[var(--ry-green)]">{legal.email}</a> kontaktieren, werden Ihre Angaben einschließlich der E-Mail-Adresse ausschließlich zur Bearbeitung Ihrer Anfrage gemäß <strong>Art. 6 Abs. 1 lit. b</strong> (vorvertraglich/vertraglich) bzw. <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> gespeichert und gelöscht, sobald der Zweck entfällt und keine gesetzlichen Aufbewahrungspflichten bestehen.
+            Wenn Sie uns per E-Mail (<button type="button" data-protected-email={encodedEmail} class="underline text-[var(--ry-green)] hover:opacity-80 cursor-pointer">E-Mail anzeigen</button>) kontaktieren, werden Ihre Angaben einschließlich der E-Mail-Adresse ausschließlich zur Bearbeitung Ihrer Anfrage gemäß <strong>Art. 6 Abs. 1 lit. b</strong> (vorvertraglich/vertraglich) bzw. <strong>Art. 6 Abs. 1 lit. f DSGVO</strong> gespeichert und gelöscht, sobald der Zweck entfällt und keine gesetzlichen Aufbewahrungspflichten bestehen.
           </p>
           <p class="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">
             <strong class="text-[var(--color-text-secondary)]">SSL-/TLS-Verschlüsselung:</strong> Diese Website nutzt aus Sicherheitsgründen eine HTTPS-Verschlüsselung (SSL/TLS) zum Schutz der Datenübertragung.
@@ -404,8 +428,8 @@ const LOCAL_STORAGE_ITEMS_DE = [
           <li>Recht auf Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO)</li>
         </ul>
         <div class="rounded-xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] p-4 text-[12.5px] leading-relaxed text-[var(--color-text-primary)]">
-          <strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit personenbezogene Daten auf Grundlage berechtigter Interessen gemäß Art. 6 Abs. 1 lit. f DSGVO verarbeitet werden, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen die Verarbeitung einzulegen. Wenden Sie sich hierzu einfach per E-Mail an{' '}
-          <a href={`mailto:${legal.email}`} class="underline text-[var(--ry-green)]">{legal.email}</a>.
+          <strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit personenbezogene Daten auf Grundlage berechtigter Interessen gemäß Art. 6 Abs. 1 lit. f DSGVO verarbeitet werden, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen die Verarbeitung einzulegen. Wenden Sie sich hierzu einfach per E-Mail an uns:{' '}
+          <button type="button" data-protected-email={encodedEmail} class="underline text-[var(--ry-green)] hover:opacity-80 cursor-pointer">E-Mail anzeigen</button>.
         </div>
         <p class="text-[12.5px] leading-relaxed text-[var(--color-text-tertiary)]">
           <strong class="text-[var(--color-text-secondary)]">Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO):</strong> Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes.{legal.authorityDe ? ` Zuständige Aufsichtsbehörde an unserem Sitz ist ${legal.authorityDe}.` : ''}
@@ -460,4 +484,5 @@ const LOCAL_STORAGE_ITEMS_DE = [
       if (initial === 'de' || initial === 'en') activate(initial, false);
     })();
   </script>
+  <script src="../../scripts/legal-protect.ts"></script>
 </DashboardLayout>

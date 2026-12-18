@@ -34,3 +34,10 @@ export function withBase(path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
   return base ? `${base}${clean}` : clean;
 }
+
+export function encodeProtectedText(value: string): string {
+  const bytes = new TextEncoder().encode(value);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).split('').reverse().join('');
+}

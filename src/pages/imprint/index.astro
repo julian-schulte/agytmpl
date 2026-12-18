@@ -1,14 +1,22 @@
 ---
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
-import { SITE_CONFIG } from '../../config/site';
+import { SITE_CONFIG, encodeProtectedText } from '../../config/site';
 
 const { legal } = SITE_CONFIG;
+const encodedAddressEn = encodeProtectedText(
+  JSON.stringify([legal.name, legal.street, legal.postalCity, legal.countryEn]),
+);
+const encodedAddressDe = encodeProtectedText(
+  JSON.stringify([legal.name, legal.street, legal.postalCity, legal.countryDe]),
+);
+const encodedEmail = encodeProtectedText(legal.email);
 ---
 
 <DashboardLayout
   title="Imprint / Impressum — AGY TEMPLATES"
   description="Legal notice and provider identification (Impressum gemäß § 5 DDG & § 18 Abs. 2 MStV) for AGY TEMPLATES in English and German."
   activeNav="imprint"
+  noindex={true}
 >
   <!-- Hero Band -->
   <div
@@ -95,21 +103,30 @@ const { legal } = SITE_CONFIG;
             <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold mb-1.5">
               Service Provider
             </div>
-            <p class="text-[var(--color-text-primary)] font-semibold">{legal.name}</p>
-            <p>{legal.street}</p>
-            <p>{legal.postalCity}</p>
-            <p>{legal.countryEn}</p>
+            <canvas
+              data-protected-address={encodedAddressEn}
+              class="block max-w-full"
+              role="img"
+              aria-label="Service provider address (protected against automated scraping)"
+            ></canvas>
+            <noscript>
+              <p class="text-[12px] text-[var(--color-text-tertiary)]">Enable JavaScript to display protected provider details.</p>
+            </noscript>
           </div>
 
           <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 space-y-1.5">
             <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold mb-1.5">
               Contact
             </div>
-            <p>
-              <strong class="text-[var(--color-text-primary)]">Email:</strong>{' '}
-              <a href={`mailto:${legal.email}`} class="font-ui-mono text-[12.5px] underline text-[var(--ry-green)] hover:opacity-80">
-                {legal.email}
-              </a>
+            <p class="flex items-center flex-wrap gap-1.5">
+              <strong class="text-[var(--color-text-primary)]">Email:</strong>
+              <button
+                type="button"
+                data-protected-email={encodedEmail}
+                class="px-2.5 py-0.5 rounded-md border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[12px] text-[var(--ry-green)] hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors cursor-pointer"
+              >
+                Reveal email address
+              </button>
             </p>
             <p>
               <strong class="text-[var(--color-text-primary)]">Website:</strong>{' '}
@@ -124,7 +141,13 @@ const { legal } = SITE_CONFIG;
           <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold">
             Person Responsible for Content (§ 18 (2) MStV)
           </div>
-          <p>{legal.name}, {legal.street}, {legal.postalCity}, {legal.countryEn}</p>
+          <canvas
+            data-protected-address={encodedAddressEn}
+            data-layout="inline"
+            class="block max-w-full"
+            role="img"
+            aria-label="Responsible person details (protected against automated scraping)"
+          ></canvas>
         </div>
       </section>
 
@@ -186,21 +209,30 @@ const { legal } = SITE_CONFIG;
             <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold mb-1.5">
               Diensteanbieter
             </div>
-            <p class="text-[var(--color-text-primary)] font-semibold">{legal.name}</p>
-            <p>{legal.street}</p>
-            <p>{legal.postalCity}</p>
-            <p>{legal.countryDe}</p>
+            <canvas
+              data-protected-address={encodedAddressDe}
+              class="block max-w-full"
+              role="img"
+              aria-label="Anschrift des Diensteanbieters (gegen automatisiertes Auslesen geschützt)"
+            ></canvas>
+            <noscript>
+              <p class="text-[12px] text-[var(--color-text-tertiary)]">Bitte JavaScript aktivieren, um die geschützten Anbieterangaben anzuzeigen.</p>
+            </noscript>
           </div>
 
           <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4 space-y-1.5">
             <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold mb-1.5">
               Kontakt
             </div>
-            <p>
-              <strong class="text-[var(--color-text-primary)]">E-Mail:</strong>{' '}
-              <a href={`mailto:${legal.email}`} class="font-ui-mono text-[12.5px] underline text-[var(--ry-green)] hover:opacity-80">
-                {legal.email}
-              </a>
+            <p class="flex items-center flex-wrap gap-1.5">
+              <strong class="text-[var(--color-text-primary)]">E-Mail:</strong>
+              <button
+                type="button"
+                data-protected-email={encodedEmail}
+                class="px-2.5 py-0.5 rounded-md border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[12px] text-[var(--ry-green)] hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors cursor-pointer"
+              >
+                E-Mail-Adresse anzeigen
+              </button>
             </p>
             <p>
               <strong class="text-[var(--color-text-primary)]">Website:</strong>{' '}
@@ -215,7 +247,13 @@ const { legal } = SITE_CONFIG;
           <div class="font-ui-mono text-[11px] uppercase tracking-wider text-[var(--ry-green)] font-semibold">
             Redaktionell verantwortlich gemäß § 18 Abs. 2 MStV
           </div>
-          <p>{legal.name}, {legal.street}, {legal.postalCity}, {legal.countryDe}</p>
+          <canvas
+            data-protected-address={encodedAddressDe}
+            data-layout="inline"
+            class="block max-w-full"
+            role="img"
+            aria-label="Angaben zum Verantwortlichen (gegen automatisiertes Auslesen geschützt)"
+          ></canvas>
         </div>
       </section>
 
@@ -308,4 +346,5 @@ const { legal } = SITE_CONFIG;
       if (initial === 'de' || initial === 'en') activate(initial, false);
     })();
   </script>
+  <script src="../../scripts/legal-protect.ts"></script>
 </DashboardLayout>
