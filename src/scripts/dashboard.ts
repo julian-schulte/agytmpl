@@ -155,7 +155,57 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     }
   }
 
+  const ALLOWED_TYPES = new Set([
+    'skills',
+    'agents',
+    'commands',
+    'settings',
+    'hooks',
+    'mcps',
+    'mods',
+    'plugins',
+  ]);
+  const DEFAULT_REPO_URL = 'https://github.com/julian-schulte/antigravity-templates';
+
+  function isAllowedRawUrl(url?: string): url is string {
+    if (!url) return false;
+    try {
+      const parsed = new URL(url);
+      return (
+        parsed.protocol === 'https:' &&
+        parsed.hostname === 'raw.githubusercontent.com' &&
+        parsed.pathname.startsWith('/julian-schulte/antigravity-templates/')
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function sanitizeGithubUrl(url?: string): string {
+    if (!url) return DEFAULT_REPO_URL;
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === 'https:' && parsed.hostname === 'github.com') {
+        return parsed.href;
+      }
+    } catch {}
+    return DEFAULT_REPO_URL;
+  }
+
+  function sanitizeShellPath(p: string): string {
+    const cleaned = String(p || '')
+      .replace(/[^A-Za-z0-9._/~-]/g, '-')
+      .replace(/\/{2,}/g, '/');
+    const parts = cleaned.split('/').filter((seg) => seg !== '..');
+    return parts.join('/') || '.agents/skills/component/SKILL.md';
+  }
+
+  function sanitizeSlug(slug: string): string {
+    return String(slug || 'component').replace(/[^A-Za-z0-9._-]/g, '-') || 'component';
+  }
+
   function fetchTypeShard(type: string): Promise<ClientCatalogItem[]> {
+    if (!ALLOWED_TYPES.has(type)) return Promise.resolve([]);
     const existing = SHARD_PROMISES[type];
     if (existing) return existing;
     const req = fetch(`${BASE}/catalog/${type}.json`)
@@ -366,7 +416,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       comp.fileContent = RAW_CACHE[comp.id];
       return Promise.resolve(true);
     }
-    if (!comp.rawUrl) {
+    if (!isAllowedRawUrl(comp.rawUrl)) {
       comp.fileContent = ensureFallbackContent(comp);
       return Promise.resolve(false);
     }
@@ -545,11 +595,14 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     shell: 'powershell' | 'bash',
     targetOverride?: string,
   ): string {
-    const target = targetOverride || (scope === 'workspace' ? comp.workspacePath : comp.globalPath);
+    const target = sanitizeShellPath(
+      targetOverride || (scope === 'workspace' ? comp.workspacePath : comp.globalPath),
+    );
+    const safeSlug = sanitizeSlug(comp.slug);
     const content = ensureFallbackContent(comp);
     if (shell === 'powershell') {
       const psTarget = target.replace(/^~\//, '$HOME/').replace(/\//g, '\\');
-      const safe = content.replace(/'@/g, "' @");
+      const safe = content.replace(/(^|\r?\n)'@/g, "$1 '@").replace(/'@/g, "' @");
       return [
         '$target = "' + psTarget + '"',
         '$dir = Split-Path -Parent $target',
@@ -557,7 +610,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
         "@'",
         safe,
         "'@ | Set-Content -Path $target -Encoding UTF8",
-        'Write-Host "Installed ' + comp.slug + ' for Antigravity -> $target" -ForegroundColor Green',
+        'Write-Host "Installed ' + safeSlug + ' for Antigravity -> $target" -ForegroundColor Green',
       ].join('\n');
     }
     const shTarget = target.replace(/^~\//, '$HOME/');
@@ -571,7 +624,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       `cat << '${eof}' > "${shTarget}"`,
       content,
       eof,
-      'echo "Installed ' + comp.slug + ' for Antigravity -> ' + shTarget + '"',
+      'echo "Installed ' + safeSlug + ' for Antigravity -> ' + shTarget + '"',
     ].join('\n');
   }
 
@@ -839,7 +892,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     state.activeComp = comp;
 
     const ghLink = document.getElementById('cm-github-link') as HTMLAnchorElement | null;
-    if (ghLink) ghLink.href = comp.githubUrl || 'https://github.com/julian-schulte/antigravity-templates';
+    if (ghLink) ghLink.href = sanitizeGithubUrl(comp.githubUrl);
     const statusEl = document.getElementById('cm-sync-status');
     if (statusEl) statusEl.textContent = RAW_CACHE[comp.id] ? 'Live from GitHub' : 'Loading from GitHub...';
 
