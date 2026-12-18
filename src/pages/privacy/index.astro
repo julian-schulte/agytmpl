@@ -262,7 +262,7 @@ const LOCAL_STORAGE_ITEMS_DE = [
           <a href={`mailto:${legal.email}`} class="underline text-[var(--ry-green)]">{legal.email}</a>.
         </div>
         <p class="text-[12.5px] leading-relaxed text-[var(--color-text-tertiary)]">
-          <strong class="text-[var(--color-text-secondary)]">Right to Lodge a Complaint (Art. 77 GDPR):</strong> You have the right to lodge a complaint with a data protection supervisory authority, in particular in the Member State of your habitual residence, workplace, or the place of the alleged infringement. The competent authority at our place of establishment (North Rhine-Westphalia) is the <em>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)</em>, Kavalleriestraße 2–4, 40213 Düsseldorf, Germany.
+          <strong class="text-[var(--color-text-secondary)]">Right to Lodge a Complaint (Art. 77 GDPR):</strong> You have the right to lodge a complaint with a data protection supervisory authority, in particular in the Member State of your habitual residence, workplace, or the place of the alleged infringement.{legal.authorityEn ? ` The competent authority at our place of establishment is ${legal.authorityEn}.` : ''}
         </p>
       </section>
     </div>
@@ -408,7 +408,7 @@ const LOCAL_STORAGE_ITEMS_DE = [
           <a href={`mailto:${legal.email}`} class="underline text-[var(--ry-green)]">{legal.email}</a>.
         </div>
         <p class="text-[12.5px] leading-relaxed text-[var(--color-text-tertiary)]">
-          <strong class="text-[var(--color-text-secondary)]">Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO):</strong> Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Die für unseren Sitz (Nordrhein-Westfalen) zuständige Aufsichtsbehörde ist die <em>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)</em>, Kavalleriestraße 2–4, 40213 Düsseldorf.
+          <strong class="text-[var(--color-text-secondary)]">Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO):</strong> Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes.{legal.authorityDe ? ` Zuständige Aufsichtsbehörde an unserem Sitz ist ${legal.authorityDe}.` : ''}
         </p>
       </section>
     </div>

@@ -19,13 +19,3 @@ credentials.json
 .DS_Store
 Thumbs.db
 *.log
-
-# Local builder / capture artifacts (never commit)
-capture/
-checks/
-inbox/
-reference/
-*.cany/
-craft.json
-feed.json
-usage.json
