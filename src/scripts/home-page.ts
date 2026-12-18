@@ -105,6 +105,15 @@ interface HomePayload {
     );
   }
 
+  const navPlatform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ||
+    navigator.platform ||
+    navigator.userAgent ||
+    '';
+  const isWindows = /win/i.test(navPlatform);
+  const bundleExt = isWindows ? '.ps1' : '.sh';
+  const bundleShell = isWindows ? 'PowerShell' : 'Bash';
+
   function renderCollectionCard(col: HomeCollection): string {
     const pills = col.items
       .map(
@@ -118,6 +127,8 @@ interface HomePayload {
           '</span></button></li>',
       )
       .join('');
+
+    const previewLabel = `${col.commandPreview}${bundleExt} (${col.items.length} files · ${bundleShell})`;
 
     return (
       '<div class="ry-async-enter flex flex-col gap-2.5 min-w-0 rounded-xl border ry-glass p-4">' +
@@ -135,9 +146,11 @@ interface HomePayload {
       '" aria-label="Copy the Antigravity install script for ' +
       escapeHtml(col.title) +
       '" class="home-copy group mt-auto flex items-center gap-2 min-w-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-0)] px-2.5 py-2 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:border-[var(--ry-green-border)] text-left cursor-pointer">' +
-      '<span class="text-[var(--ry-green)]">$</span>' +
+      '<span class="text-[var(--ry-green)]">' +
+      (isWindows ? '&gt;' : '$') +
+      '</span>' +
       '<span class="truncate min-w-0">' +
-      escapeHtml(col.commandPreview) +
+      escapeHtml(previewLabel) +
       '</span>' +
       '<span class="home-copy-label ml-auto shrink-0 text-[0.75rem] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--ry-green)]">Copy</span>' +
       '</button>' +

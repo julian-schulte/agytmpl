@@ -102,7 +102,15 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
   const CATALOG: ClientCatalogItem[] = [];
   const CATALOG_MAP: Record<string, ClientCatalogItem> = {};
   const RAW_CACHE: Record<string, string> = {};
+  const RAW_PROMISES: Record<string, Promise<boolean>> = {};
   const SHARD_PROMISES: Record<string, Promise<ClientCatalogItem[]>> = {};
+
+  const navPlatform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ||
+    navigator.platform ||
+    navigator.userAgent ||
+    '';
+  const defaultShell: 'powershell' | 'bash' = /win/i.test(navPlatform) ? 'powershell' : 'bash';
 
   let fullSearchLoaded = false;
   let fullSearchPromise: Promise<void> | null = null;
@@ -125,9 +133,9 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     activeComp: null,
     cmScope: 'workspace',
     cmView: 'install',
-    cmShell: 'powershell',
+    cmShell: defaultShell,
     stackScope: 'workspace',
-    stackShell: 'powershell',
+    stackShell: defaultShell,
     searchFilter: 'all',
   };
 
@@ -352,19 +360,20 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     );
   }
 
-  function fetchLiveComponentFile(comp: ClientCatalogItem, onReady: (fromGithub: boolean) => void) {
-    if (!comp) return;
+  function ensureLiveComponentFile(comp: ClientCatalogItem): Promise<boolean> {
+    if (!comp) return Promise.resolve(false);
     if (RAW_CACHE[comp.id]) {
       comp.fileContent = RAW_CACHE[comp.id];
-      onReady(true);
-      return;
+      return Promise.resolve(true);
     }
     if (!comp.rawUrl) {
       comp.fileContent = ensureFallbackContent(comp);
-      onReady(false);
-      return;
+      return Promise.resolve(false);
     }
-    fetch(comp.rawUrl)
+    const pending = RAW_PROMISES[comp.id];
+    if (pending) return pending;
+
+    const req = fetch(comp.rawUrl)
       .then((r) => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.text();
@@ -373,12 +382,21 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
         const adapted = convertToAntigravity(comp, txt);
         RAW_CACHE[comp.id] = adapted;
         comp.fileContent = adapted;
-        onReady(true);
+        return true;
       })
       .catch(() => {
         comp.fileContent = ensureFallbackContent(comp);
-        onReady(false);
+        return false;
+      })
+      .finally(() => {
+        delete RAW_PROMISES[comp.id];
       });
+    RAW_PROMISES[comp.id] = req;
+    return req;
+  }
+
+  function fetchLiveComponentFile(comp: ClientCatalogItem, onReady: (fromGithub: boolean) => void) {
+    ensureLiveComponentFile(comp).then(onReady);
   }
 
   function loadFullSearchIndex(): Promise<void> {
@@ -452,6 +470,37 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     }
   }
 
+  function copyAsyncText(textPromise: Promise<string>, successMsg?: string): Promise<boolean> {
+    if (
+      typeof ClipboardItem !== 'undefined' &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.write === 'function'
+    ) {
+      const item = new ClipboardItem({
+        'text/plain': textPromise.then((text) => new Blob([text], { type: 'text/plain' })),
+      });
+      return navigator.clipboard
+        .write([item])
+        .then(() => {
+          showToast(successMsg || 'Copied to clipboard');
+          return true;
+        })
+        .catch(() =>
+          textPromise.then((text) => {
+            if (!text) return false;
+            copyText(text, successMsg);
+            return true;
+          }),
+        );
+    }
+
+    return textPromise.then((text) => {
+      if (!text) return false;
+      copyText(text, successMsg);
+      return true;
+    });
+  }
+
   function downloadFile(filename: string, content: string) {
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -465,12 +514,38 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     showToast('Downloaded ' + filename);
   }
 
+  function resolveUniqueTargetPath(
+    comp: ClientCatalogItem,
+    scope: 'workspace' | 'global',
+    usedTargets: Set<string>,
+  ): string {
+    const base = scope === 'workspace' ? comp.workspacePath : comp.globalPath;
+    if (!usedTargets.has(base)) {
+      usedTargets.add(base);
+      return base;
+    }
+    const suffix = comp.type.replace(/s$/, '');
+    let candidate = base.endsWith('/SKILL.md')
+      ? base.replace(/\/SKILL\.md$/, `-${suffix}/SKILL.md`)
+      : base.replace(/(\.[^./]+)$/, `-${suffix}$1`);
+    let counter = 2;
+    while (usedTargets.has(candidate)) {
+      candidate = base.endsWith('/SKILL.md')
+        ? base.replace(/\/SKILL\.md$/, `-${suffix}-${counter}/SKILL.md`)
+        : base.replace(/(\.[^./]+)$/, `-${suffix}-${counter}$1`);
+      counter++;
+    }
+    usedTargets.add(candidate);
+    return candidate;
+  }
+
   function buildSingleInstall(
     comp: ClientCatalogItem,
     scope: 'workspace' | 'global',
     shell: 'powershell' | 'bash',
+    targetOverride?: string,
   ): string {
-    const target = scope === 'workspace' ? comp.workspacePath : comp.globalPath;
+    const target = targetOverride || (scope === 'workspace' ? comp.workspacePath : comp.globalPath);
     const content = ensureFallbackContent(comp);
     if (shell === 'powershell') {
       const psTarget = target.replace(/^~\//, '$HOME/').replace(/\//g, '\\');
@@ -486,11 +561,16 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       ].join('\n');
     }
     const shTarget = target.replace(/^~\//, '$HOME/');
+    let eof = 'ANTIGRAVITY_EOF';
+    let eofIdx = 2;
+    while (content.includes(eof)) {
+      eof = 'ANTIGRAVITY_EOF_' + eofIdx++;
+    }
     return [
       'mkdir -p "$(dirname "' + shTarget + '")"',
-      'cat << \'ANTIGRAVITY_EOF\' > "' + shTarget + '"',
+      `cat << '${eof}' > "${shTarget}"`,
       content,
-      'ANTIGRAVITY_EOF',
+      eof,
       'echo "Installed ' + comp.slug + ' for Antigravity -> ' + shTarget + '"',
     ].join('\n');
   }
@@ -502,6 +582,9 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
   ): Promise<string> {
     const items = await ensureComponentsByIds(ids);
     if (!items.length) return '';
+    await Promise.all(items.map((c) => ensureLiveComponentFile(c)));
+
+    const usedTargets = new Set<string>();
     const header =
       shell === 'powershell'
         ? '# Antigravity Stack Installer (' + items.length + ' components, scope: ' + scope + ')\n$ErrorActionPreference = "Stop"\n'
@@ -509,7 +592,12 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     return (
       header +
       '\n' +
-      items.map((c) => buildSingleInstall(c, scope, shell)).join('\n\n')
+      items
+        .map((c) => {
+          const target = resolveUniqueTargetPath(c, scope, usedTargets);
+          return buildSingleInstall(c, scope, shell, target);
+        })
+        .join('\n\n')
     );
   }
 
@@ -916,26 +1004,51 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     saveStack();
   });
 
-  document.getElementById('copy-stack-script-btn')?.addEventListener('click', async () => {
+  document.getElementById('copy-stack-script-btn')?.addEventListener('click', (ev) => {
     if (!state.stack.length) {
       showToast('Add components to your stack first');
       return;
     }
-    const script = await buildStackInstallScript(state.stack, state.stackScope, state.stackShell);
-    if (script) {
-      copyText(script, 'Copied combined Antigravity installer (' + state.stack.length + ' items)');
+    const btn = ev.currentTarget as HTMLButtonElement | null;
+    const prevText = btn?.textContent || 'Copy Combined Install Script';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Loading files from GitHub...';
     }
+    const scriptPromise = buildStackInstallScript(state.stack, state.stackScope, state.stackShell);
+    copyAsyncText(
+      scriptPromise,
+      'Copied full Antigravity installer (' + state.stack.length + ' items)',
+    ).finally(() => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    });
   });
 
-  document.getElementById('download-stack-script-btn')?.addEventListener('click', async () => {
+  document.getElementById('download-stack-script-btn')?.addEventListener('click', async (ev) => {
     if (!state.stack.length) {
       showToast('Add components to your stack first');
       return;
     }
-    const script = await buildStackInstallScript(state.stack, state.stackScope, state.stackShell);
-    if (script) {
-      const ext = state.stackShell === 'powershell' ? 'ps1' : 'sh';
-      downloadFile('install-antigravity-stack.' + ext, script);
+    const btn = ev.currentTarget as HTMLButtonElement | null;
+    const prevText = btn?.textContent || 'Download Script';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Loading...';
+    }
+    try {
+      const script = await buildStackInstallScript(state.stack, state.stackScope, state.stackShell);
+      if (script) {
+        const ext = state.stackShell === 'powershell' ? 'ps1' : 'sh';
+        downloadFile('install-antigravity-stack.' + ext, script);
+      }
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
     }
   });
 
@@ -1036,14 +1149,14 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       e.stopPropagation();
       const qid = quickCopy.getAttribute('data-quick-copy');
       if (qid) {
-        ensureComponentsByIds([qid]).then(([qcomp]) => {
-          if (qcomp) {
-            copyText(
-              buildSingleInstall(qcomp, 'workspace', 'powershell'),
-              'Copied PowerShell install for ' + qcomp.slug,
-            );
-          }
+        const shell = state.stackShell;
+        const shellName = shell === 'powershell' ? 'PowerShell' : 'Bash';
+        const scriptPromise = ensureComponentsByIds([qid]).then(async ([qcomp]) => {
+          if (!qcomp) return '';
+          await ensureLiveComponentFile(qcomp);
+          return buildSingleInstall(qcomp, state.stackScope, shell);
         });
+        copyAsyncText(scriptPromise, 'Copied full ' + shellName + ' install script');
       }
       return;
     }
@@ -1066,21 +1179,35 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       return;
     }
 
-    const copyCollection = target.closest('[data-collection-copy]');
+    const copyCollection = target.closest('[data-collection-copy]') as HTMLButtonElement | null;
     if (copyCollection) {
       const idsRaw = copyCollection.getAttribute('data-collection-copy') || '';
       const colIds = idsRaw.split(',').filter(Boolean);
-      buildStackInstallScript(colIds, 'workspace', 'powershell').then((script) => {
-        if (!script) return;
-        copyText(script, 'Copied Antigravity bundle install script (' + colIds.length + ' components)');
-        const labelEl = copyCollection.querySelector('.home-copy-label');
-        if (labelEl) {
-          labelEl.textContent = 'Copied!';
-          window.setTimeout(() => {
-            labelEl.textContent = 'Copy';
-          }, 1600);
-        }
-      });
+      if (!colIds.length) return;
+      const labelEl = copyCollection.querySelector('.home-copy-label');
+      const shell = state.stackShell;
+      const shellLabel = shell === 'powershell' ? 'PowerShell' : 'Bash';
+      if (labelEl) labelEl.textContent = 'Loading...';
+      copyCollection.disabled = true;
+
+      const scriptPromise = buildStackInstallScript(colIds, state.stackScope, shell);
+      copyAsyncText(
+        scriptPromise,
+        'Copied full ' + shellLabel + ' bundle (' + colIds.length + ' components)',
+      )
+        .then((ok) => {
+          if (labelEl) {
+            labelEl.textContent = ok ? 'Copied!' : 'Copy';
+            if (ok) {
+              window.setTimeout(() => {
+                labelEl.textContent = 'Copy';
+              }, 1600);
+            }
+          }
+        })
+        .finally(() => {
+          copyCollection.disabled = false;
+        });
       return;
     }
 
@@ -1098,7 +1225,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     if (target.id === 'guide-modal') closeGuideModal();
   });
 
-  // OS shortcut badge
+  // OS shortcut badge + sync default stack shell toggle
   const navWithUAD = navigator as Navigator & { userAgentData?: { platform?: string } };
   const platform = navWithUAD.userAgentData?.platform || navigator.platform || navigator.userAgent || '';
   if (!/mac|iphone|ipad|ipod/i.test(platform)) {
@@ -1106,6 +1233,12 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       el.textContent = 'CTRL + K';
     });
   }
+  document.querySelectorAll('.stack-shell-btn').forEach((b) => {
+    const on = b.getAttribute('data-stack-shell') === state.stackShell;
+    b.className =
+      'stack-shell-btn px-2 py-1 rounded cursor-pointer ' +
+      (on ? 'bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold' : 'text-[var(--color-text-tertiary)]');
+  });
 
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

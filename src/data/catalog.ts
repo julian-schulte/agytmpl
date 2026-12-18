@@ -63,7 +63,7 @@ export const COLLECTIONS: StarterCollection[] = [
       findId('agents', 'frontend-developer'),
       findId('agents', 'ui-ux-designer'),
     ].filter(Boolean),
-    commandPreview: 'mkdir -p .agents/skills/{frontend-design,senior-frontend,frontend-developer,ui-ux-designer}',
+    commandPreview: 'install-frontend-bundle',
   },
   {
     slug: 'security-baseline',
@@ -75,19 +75,19 @@ export const COLLECTIONS: StarterCollection[] = [
       findId('hooks', 'security'),
       findId('commands', 'security'),
     ].filter(Boolean),
-    commandPreview: 'mkdir -p .agents/skills/senior-security && touch .agents/hooks.json',
+    commandPreview: 'install-security-bundle',
   },
   {
     slug: 'code-review-and-tests',
     title: 'Code review and tests',
-    description: 'Review a diff, get a second opinion from a specialist agent, and generate missing tests automatically.',
+    description: 'Review a diff, pair with a specialist test engineer agent, and generate missing tests automatically.',
     componentIds: [
       findId('skills', 'code-reviewer'),
-      findId('agents', 'code-reviewer'),
+      findId('agents', 'test-engineer'),
       findId('commands', 'generate-tests'),
       findId('commands', 'code-review'),
     ].filter(Boolean),
-    commandPreview: 'mkdir -p .agents/skills/{code-reviewer,generate-tests,code-review}',
+    commandPreview: 'install-review-tests-bundle',
   },
 ];
 
