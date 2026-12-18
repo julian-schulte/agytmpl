@@ -1,26 +1,8 @@
 ---
 import DashboardLayout from '../layouts/DashboardLayout.astro';
-import TypeIcon from '../components/TypeIcon.astro';
 import { HOME_TAB_ORDER, TYPE_META } from '../data/typeMeta';
 import { SITE_CONFIG } from '../config/site';
-import {
-  CATALOG_MANIFEST,
-  COMPONENTS_BY_TYPE,
-  TOP_CATEGORIES,
-  COLLECTIONS,
-  FEATURED_SPOTLIGHT_IDS,
-  RECENT_FORK_IDS,
-  getComponentById,
-} from '../data/catalog';
-
-const spotlightItems = FEATURED_SPOTLIGHT_IDS.map((id) => getComponentById(id)).filter((c): c is NonNullable<typeof c> => !!c);
-const recentItems = RECENT_FORK_IDS.map((id) => getComponentById(id)).filter((c): c is NonNullable<typeof c> => !!c);
-const resolvedCollections = COLLECTIONS.map((col) => ({
-  ...col,
-  items: col.componentIds
-    .map((id) => getComponentById(id))
-    .filter((c): c is NonNullable<typeof c> => !!c),
-}));
+import { CATALOG_MANIFEST, TOP_CATEGORIES } from '../data/catalog';
 
 const repoStats = (CATALOG_MANIFEST as { repoStats?: { stars?: number; forks?: number } }).repoStats || { stars: 0, forks: 0 };
 const totalUniqueCategories = (CATALOG_MANIFEST as { totalUniqueCategories?: number }).totalUniqueCategories || TOP_CATEGORIES.length;
@@ -48,7 +30,6 @@ const categoryBadge = (name: string) => {
   <div class="max-w-7xl mx-auto">
     <!-- Hero Banner -->
     <div class="px-4 sm:px-6 pt-2 sm:pt-3 pb-1 ry-hero-stagger">
-      <!-- Centered Large AGY TEMPLATES Logo (unclipped glow) -->
       <div class="flex items-center justify-center gap-3 sm:gap-4 lg:gap-5 py-4 sm:py-5 max-w-full overflow-visible">
         <span class="w-12 h-12 sm:w-14 sm:h-14 lg:w-[76px] lg:h-[76px] rounded-xl sm:rounded-2xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] flex items-center justify-center shrink-0 shadow-[0_0_28px_var(--ry-green-glow)]">
           <img
@@ -76,7 +57,6 @@ const categoryBadge = (name: string) => {
           Skills, agents, MCP servers, hooks, settings, mods, and plugins — engineered for Antigravity &amp; Gemini.
         </p>
 
-        <!-- Real Live Stats from julian-schulte/antigravity-templates -->
         <div class="hs-root" aria-label="GitHub repository statistics">
           <div class="hs-item">
             <a class="hs-cell-wrap" href="/skills" title="Total components synced from julian-schulte/antigravity-templates">
@@ -108,7 +88,7 @@ const categoryBadge = (name: string) => {
 
     <!-- Home Shelves -->
     <div class="home-shelves px-4 sm:px-6 pt-8 space-y-10">
-      <!-- Section 1: Top Categories (real counts from forked repo) -->
+      <!-- Section 1: Top Categories -->
       <section id="categories" aria-labelledby="home-categories">
         <div class="flex items-baseline justify-between gap-3 mb-3">
           <div>
@@ -149,7 +129,7 @@ const categoryBadge = (name: string) => {
         </div>
       </section>
 
-      <!-- Section 2: Browse by Type (interactive Tabs!) -->
+      <!-- Section 2: Browse by Type (Async Tabs + RYZONE Skeletons) -->
       <section id="browse-by-type" aria-labelledby="home-top">
         <div class="flex items-baseline justify-between gap-3 mb-3">
           <div>
@@ -168,7 +148,6 @@ const categoryBadge = (name: string) => {
           </a>
         </div>
 
-        <!-- Interactive ARIA Tablist -->
         <div class="home-tabs flex gap-1 overflow-x-auto pb-1 mb-3" role="tablist" aria-label="Component type">
           {HOME_TAB_ORDER.map((tabType, index) => {
             const tMeta = TYPE_META[tabType];
@@ -178,7 +157,7 @@ const categoryBadge = (name: string) => {
                 type="button"
                 role="tab"
                 id={`home-tab-${tabType}`}
-                aria-controls={`home-panel-${tabType}`}
+                aria-controls="home-featured-grid"
                 aria-selected={selected ? 'true' : 'false'}
                 tabindex={selected ? 0 : -1}
                 data-home-tab={tabType}
@@ -190,47 +169,28 @@ const categoryBadge = (name: string) => {
           })}
         </div>
 
-        <!-- Tab Panels -->
-        {HOME_TAB_ORDER.map((tabType, index) => {
-          const topEight = COMPONENTS_BY_TYPE[tabType].slice(0, 8);
-          return (
-            <div
-              id={`home-panel-${tabType}`}
-              role="tabpanel"
-              aria-labelledby={`home-tab-${tabType}`}
-              hidden={index !== 0}
-              class="home-grid ry-tab-panel"
-            >
-              {topEight.map((item, rankIdx) => (
-                <a
-                  href={`/${tabType}#${item.slug}`}
-                  data-open-comp={item.id}
-                  class="home-card group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3"
-                >
-                  <span class="flex items-center gap-2 min-w-0">
-                    <span class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)] w-4 shrink-0 tabular-nums">
-                      {rankIdx + 1}
-                    </span>
-                    <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">
-                      {item.slug}
-                    </span>
-                    <span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)] group-hover:text-[var(--ry-green)]">
-                      <TypeIcon type={tabType} size={15} />
-                    </span>
-                  </span>
-                  <span class="home-card-desc text-[12px] leading-[1.45] text-[var(--color-text-secondary)]">
-                    {item.description}
-                  </span>
-                  <span class="mt-auto flex items-center gap-2 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] truncate">
-                    <span>{item.category}</span>
-                    <span>·</span>
-                    <span class="text-[var(--ry-green)]">{item.antigravityKind}</span>
-                  </span>
-                </a>
-              ))}
+        <div
+          id="home-featured-grid"
+          role="tabpanel"
+          aria-labelledby={`home-tab-${HOME_TAB_ORDER[0]}`}
+          aria-busy="true"
+          class="home-grid ry-tab-panel"
+        >
+          {Array.from({ length: 8 }).map(() => (
+            <div class="home-card rounded-xl border ry-glass skel-card px-3.5 py-3 flex flex-col gap-2.5" aria-hidden="true">
+              <div class="flex items-center gap-2">
+                <div class="skel h-3.5 w-4 shrink-0" />
+                <div class="skel h-3.5 w-3/5" />
+                <div class="skel h-4 w-4 ml-auto shrink-0 rounded" />
+              </div>
+              <div class="space-y-1.5">
+                <div class="skel h-3 w-full" />
+                <div class="skel h-3 w-4/5" />
+              </div>
+              <div class="skel h-3 w-1/2 mt-auto" />
             </div>
-          );
-        })}
+          ))}
+        </div>
       </section>
 
       <!-- Section 3: Spotlight -->
@@ -252,30 +212,19 @@ const categoryBadge = (name: string) => {
           </a>
         </div>
 
-        <div class="home-grid">
-          {spotlightItems.map((item) => (
-            <a
-              href={`/${item.type}#${item.slug}`}
-              data-open-comp={item.id}
-              class="home-card group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3"
-            >
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">
-                  {item.slug}
-                </span>
-                <span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)]">
-                  <TypeIcon type={item.type} size={15} />
-                </span>
-              </span>
-              <span class="home-card-desc text-[12px] leading-[1.45] text-[var(--color-text-secondary)]">
-                {item.description}
-              </span>
-              <span class="mt-auto flex items-center gap-2 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
-                <span>{item.type}</span>
-                <span>·</span>
-                <span class="text-[var(--ry-green)]">{item.antigravityKind}</span>
-              </span>
-            </a>
+        <div id="home-spotlight-grid" aria-busy="true" class="home-grid">
+          {Array.from({ length: 3 }).map(() => (
+            <div class="home-card rounded-xl border ry-glass skel-card px-3.5 py-3 flex flex-col gap-2.5" aria-hidden="true">
+              <div class="flex items-center gap-2">
+                <div class="skel h-3.5 w-3/5" />
+                <div class="skel h-4 w-4 ml-auto shrink-0 rounded" />
+              </div>
+              <div class="space-y-1.5">
+                <div class="skel h-3 w-full" />
+                <div class="skel h-3 w-4/5" />
+              </div>
+              <div class="skel h-3 w-1/2 mt-auto" />
+            </div>
           ))}
         </div>
       </section>
@@ -293,30 +242,19 @@ const categoryBadge = (name: string) => {
           </div>
         </div>
 
-        <div class="home-grid">
-          {recentItems.map((item) => (
-            <a
-              href={`/${item.type}#${item.slug}`}
-              data-open-comp={item.id}
-              class="home-card group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3"
-            >
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">
-                  {item.slug}
-                </span>
-                <span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)]">
-                  <TypeIcon type={item.type} size={15} />
-                </span>
-              </span>
-              <span class="home-card-desc text-[12px] leading-[1.45] text-[var(--color-text-secondary)]">
-                {item.description}
-              </span>
-              <span class="mt-auto flex items-center gap-2 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] truncate">
-                <span>{item.category}</span>
-                <span>·</span>
-                <span class="text-[var(--ry-green)]">{item.antigravityKind}</span>
-              </span>
-            </a>
+        <div id="home-recent-grid" aria-busy="true" class="home-grid">
+          {Array.from({ length: 8 }).map(() => (
+            <div class="home-card rounded-xl border ry-glass skel-card px-3.5 py-3 flex flex-col gap-2.5" aria-hidden="true">
+              <div class="flex items-center gap-2">
+                <div class="skel h-3.5 w-3/5" />
+                <div class="skel h-4 w-4 ml-auto shrink-0 rounded" />
+              </div>
+              <div class="space-y-1.5">
+                <div class="skel h-3 w-full" />
+                <div class="skel h-3 w-4/5" />
+              </div>
+              <div class="skel h-3 w-1/2 mt-auto" />
+            </div>
           ))}
         </div>
       </section>
@@ -334,41 +272,20 @@ const categoryBadge = (name: string) => {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-          {resolvedCollections.map((col) => (
-            <div class="flex flex-col gap-2.5 min-w-0 rounded-xl border ry-glass p-4">
-              <div class="text-[14px] font-semibold text-[var(--color-text-primary)]">
-                {col.title}
+        <div id="home-collections-grid" aria-busy="true" class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          {Array.from({ length: 3 }).map(() => (
+            <div class="rounded-xl border ry-glass skel-card p-4 flex flex-col gap-3" aria-hidden="true">
+              <div class="skel h-4 w-2/3" />
+              <div class="space-y-1.5">
+                <div class="skel h-3 w-full" />
+                <div class="skel h-3 w-4/5" />
               </div>
-              <p class="text-[12.5px] leading-[1.45] text-[var(--color-text-secondary)]">
-                {col.description}
-              </p>
-              <ul class="flex flex-wrap gap-1.5 list-none p-0 m-0">
-                {col.items.map((ci) => (
-                  <li>
-                    <button
-                      type="button"
-                      data-open-comp={ci.id}
-                      class="inline-flex items-center gap-1 rounded bg-[var(--color-surface-3)] px-1.5 py-0.5 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] cursor-pointer"
-                    >
-                      <TypeIcon type={ci.type} size={12} />
-                      <span>{ci.slug}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                data-collection-copy={col.componentIds.join(',')}
-                aria-label={`Copy the Antigravity install script for ${col.title}`}
-                class="home-copy group mt-auto flex items-center gap-2 min-w-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-0)] px-2.5 py-2 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:border-[var(--ry-green-border)] text-left cursor-pointer"
-              >
-                <span class="text-[var(--ry-green)]">$</span>
-                <span class="truncate min-w-0">{col.commandPreview}</span>
-                <span class="home-copy-label ml-auto shrink-0 text-[0.75rem] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--ry-green)]">
-                  Copy
-                </span>
-              </button>
+              <div class="flex flex-wrap gap-1.5">
+                <div class="skel h-5 w-20 rounded" />
+                <div class="skel h-5 w-24 rounded" />
+                <div class="skel h-5 w-18 rounded" />
+              </div>
+              <div class="skel h-9 w-full rounded-md mt-auto" />
             </div>
           ))}
         </div>
@@ -392,56 +309,5 @@ const categoryBadge = (name: string) => {
     </section>
   </div>
 
-  <!-- Home Interactive Tabs & Live Fork Stars Script -->
-  <script is:inline>
-    (function () {
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-home-tab]'));
-      function activateTab(targetTab, moveFocus) {
-        tabs.forEach(function (tab) {
-          var isSelected = tab === targetTab;
-          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-          var panelId = tab.getAttribute('aria-controls');
-          var panel = panelId ? document.getElementById(panelId) : null;
-          if (panel) panel.hidden = !isSelected;
-        });
-        if (moveFocus) targetTab.focus();
-      }
-
-      tabs.forEach(function (tab, idx) {
-        tab.addEventListener('click', function () { activateTab(tab, false); });
-        tab.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length], true); }
-          else if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
-          else if (e.key === 'Home') { e.preventDefault(); activateTab(tabs[0], true); }
-          else if (e.key === 'End') { e.preventDefault(); activateTab(tabs[tabs.length - 1], true); }
-        });
-      });
-
-      // Refresh live fork star count (cached 1h) from julian-schulte/antigravity-templates
-      try {
-        var cacheKey = 'agy-fork-stars-v1';
-        var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-        var updateStars = function (n) {
-          if (typeof n !== 'number' || !isFinite(n)) return;
-          var h1 = document.getElementById('hero-fork-stars');
-          var h2 = document.getElementById('header-fork-stars');
-          if (h1) h1.textContent = String(n);
-          if (h2) h2.textContent = String(n);
-        };
-        if (cached && typeof cached.stars === 'number') updateStars(cached.stars);
-        if (!cached || Date.now() - cached.ts > 3600000) {
-          fetch('https://api.github.com/repos/julian-schulte/antigravity-templates')
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (d) {
-              if (d && typeof d.stargazers_count === 'number') {
-                updateStars(d.stargazers_count);
-                localStorage.setItem(cacheKey, JSON.stringify({ stars: d.stargazers_count, ts: Date.now() }));
-              }
-            })
-            .catch(function () {});
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <script src="../scripts/home-page.ts"></script>
 </DashboardLayout>

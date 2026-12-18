@@ -2,7 +2,7 @@
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TypeIcon from './TypeIcon.astro';
 import { TYPE_META } from '../data/typeMeta';
-import { COMPONENTS_BY_TYPE, CATEGORIES_BY_TYPE } from '../data/catalog';
+import { CATEGORIES_BY_TYPE } from '../data/catalog';
 import type { ComponentType } from '../data/antigravity';
 
 interface Props {
@@ -11,22 +11,12 @@ interface Props {
 
 const { type } = Astro.props;
 const meta = TYPE_META[type];
-const items = COMPONENTS_BY_TYPE[type];
-const categories = CATEGORIES_BY_TYPE[type] || Array.from(new Set(items.map((i) => i.category))).sort();
+const categories = CATEGORIES_BY_TYPE[type] || [];
 const CORE_MOBILE_TYPES: ComponentType[] = ['skills', 'agents', 'commands', 'settings', 'hooks'];
 const mobilePillTypes: ComponentType[] = CORE_MOBILE_TYPES.includes(type)
   ? CORE_MOBILE_TYPES
   : [...CORE_MOBILE_TYPES.slice(0, 4), type];
-const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-const formatAcronyms = (text: string) =>
-  text
-    .replace(/\bUi Ux\b/g, 'UI/UX')
-    .replace(/\bAi\b/g, 'AI')
-    .replace(/\bDevtools\b/g, 'DevTools')
-    .replace(/\bUi\b/g, 'UI')
-    .replace(/\bUx\b/g, 'UX')
-    .replace(/\bApi\b/g, 'API')
-    .replace(/\bMcp\b/g, 'MCP');
+const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
 ---
 
 <DashboardLayout
@@ -85,7 +75,6 @@ const formatAcronyms = (text: string) =>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
     <!-- Filter Controls Bar -->
     <div class="flex flex-wrap items-center gap-2.5 mb-5 sm:mb-6">
-      <!-- Search input (hidden on tiny mobile, shown sm+, matching 390px capture) -->
       <div class="hidden sm:block relative flex-1 min-w-[120px] max-w-md">
         <svg
           width="16"
@@ -109,7 +98,6 @@ const formatAcronyms = (text: string) =>
         />
       </div>
 
-      <!-- Category Select -->
       <select
         id="catalog-category-select"
         aria-label="Filter by category"
@@ -121,7 +109,6 @@ const formatAcronyms = (text: string) =>
         ))}
       </select>
 
-      <!-- Filters Toggle Button -->
       <button
         id="catalog-filters-toggle"
         type="button"
@@ -143,7 +130,6 @@ const formatAcronyms = (text: string) =>
         <span class="hidden sm:inline">Filters</span>
       </button>
 
-      <!-- Grid / List toggle -->
       <div class="hidden sm:inline-flex items-center h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-1">
         <button
           type="button"
@@ -177,7 +163,6 @@ const formatAcronyms = (text: string) =>
         </button>
       </div>
 
-      <!-- Sort By -->
       <div class="hidden sm:flex items-center gap-2 ml-auto">
         <span class="text-[12.5px] text-[var(--color-text-tertiary)] whitespace-nowrap">Sort by</span>
         <select
@@ -220,7 +205,7 @@ const formatAcronyms = (text: string) =>
       </div>
     </div>
 
-    <!-- Sub-toolbar: count + Add Page to Stack + shortcut -->
+    <!-- Sub-toolbar -->
     <div class="flex items-center justify-between gap-3 mb-5 sm:mb-6">
       <div class="flex items-center gap-3">
         <span id="catalog-count-label" class="text-[13px] text-[var(--color-text-secondary)]">
@@ -240,88 +225,26 @@ const formatAcronyms = (text: string) =>
       </div>
     </div>
 
-    <!-- Component Cards Grid -->
-    <div id="catalog-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {items.map((item) => (
-        <div
-          data-comp-card="true"
-          data-open-comp={item.id}
-          data-comp-id={item.id}
-          data-comp-name={item.name.toLowerCase()}
-          data-comp-slug={item.slug.toLowerCase()}
-          data-comp-category={item.category}
-          data-comp-desc={item.description.toLowerCase()}
-          data-comp-downloads={item.downloads}
-          class="group rounded-2xl border ry-glass ry-card-interactive p-4 lg:p-5 flex items-start gap-3 lg:gap-4 relative cursor-pointer overflow-hidden"
-        >
-          <!-- Left Type Icon Square -->
-          <div
-            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border mt-0.5 transition-shadow group-hover:shadow-[0_0_16px_var(--ry-green-glow)]"
-            style="background-color: var(--ry-green-subtle); border-color: var(--ry-green-border); color: var(--ry-green);"
-          >
-            <TypeIcon type={type} size={20} />
-          </div>
-
-          <!-- Content -->
-          <div class="min-w-0 flex-1">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors leading-snug">
-                <a
-                  href={`#${item.slug}`}
-                  data-open-comp={item.id}
-                  class="hover:underline focus-visible:outline-none"
-                >
-                  {formatAcronyms(item.name)}
-                </a>
-              </h3>
-
-              <!-- Top-right quick actions (reveal cleanly on hover, matching original resting card) -->
-              <div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
-                <a
-                  href={`#copy-${item.slug}`}
-                  role="button"
-                  data-quick-copy={item.id}
-                  class="p-1.5 rounded-md border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer"
-                  title="Copy Antigravity install command"
-                  aria-label={`Copy install command for ${item.name}`}
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
-                </a>
-                <a
-                  href={`#stack-${item.slug}`}
-                  role="button"
-                  data-stack-add={item.id}
-                  class="p-1.5 rounded-md border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] data-[in-stack=true]:text-[var(--color-accent)] cursor-pointer"
-                  title="Add to Antigravity Stack"
-                  aria-label={`Add ${item.name} to stack`}
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <line x1="12" y1="5" x2="12" y2="19" />
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                  </svg>
-                </a>
-              </div>
+    <!-- Component Cards Grid (RYZONE Frosted-Glass Skeletons -> populated asynchronously) -->
+    <div
+      id="catalog-cards-grid"
+      data-catalog-type={type}
+      aria-busy="true"
+      aria-label={`Loading ${meta.label}`}
+      class="grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      {Array.from({ length: skeletonCount }).map(() => (
+        <div class="rounded-2xl border ry-glass skel-card p-4 lg:p-5 flex items-start gap-3 lg:gap-4" aria-hidden="true">
+          <div class="skel w-10 h-10 rounded-lg shrink-0 mt-0.5" />
+          <div class="min-w-0 flex-1 space-y-2.5">
+            <div class="skel h-4 w-3/5" />
+            <div class="space-y-1.5">
+              <div class="skel h-3 w-full" />
+              <div class="skel h-3 w-4/5" />
             </div>
-
-            <p class="text-[12px] text-[var(--color-text-secondary)] line-clamp-2 leading-[1.6] mt-1">
-              {item.description}
-            </p>
-
-            <!-- Badges Row: Category + Antigravity Ready -->
-            <div class="flex flex-wrap items-center gap-2 mt-3">
-              <span class="px-2 py-[3px] rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[11.5px] font-medium text-[var(--color-text-secondary)]">
-                {item.category}
-              </span>
-              <span class="inline-flex items-center gap-1 px-2 py-[2px] rounded-full badge-downloads font-ui-mono text-[10.5px] lg:text-[11px] font-semibold whitespace-nowrap max-w-full">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--ry-green)" stroke-width="2.2" class="shrink-0" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <polyline points="9 12 11 14 15 10" />
-                </svg>
-                <span class="truncate">Antigravity {item.antigravityKind}</span>
-              </span>
+            <div class="flex items-center gap-2 pt-1">
+              <div class="skel h-6 w-20 rounded" />
+              <div class="skel h-6 w-28 rounded-full" />
             </div>
           </div>
         </div>
@@ -340,7 +263,7 @@ const formatAcronyms = (text: string) =>
       </p>
     </div>
 
-    {meta.displayCount > items.length && (
+    {meta.displayCount > 24 && (
       <div id="catalog-pagination-wrap" class="mt-8 flex items-center justify-center gap-2 font-ui-mono text-[12.5px]">
         <button
           id="catalog-prev-btn"
@@ -364,237 +287,5 @@ const formatAcronyms = (text: string) =>
     )}
   </div>
 
-  <script is:inline define:vars={{
-    pageType: type,
-    totalDisplayCount: meta.displayCount,
-    accentColor: meta.accentColor,
-    tintBg: meta.tintBg,
-    basePrefix,
-  }}>
-    (function () {
-      var grid = document.getElementById('catalog-cards-grid');
-      if (!grid) return;
-      var searchInput = document.getElementById('catalog-search-input');
-      var mobileSearch = document.getElementById('mobile-catalog-search');
-      var catSelect = document.getElementById('catalog-category-select');
-      var sortSelect = document.getElementById('catalog-sort-select');
-      var countLabel = document.getElementById('catalog-count-label');
-      var emptyState = document.getElementById('catalog-empty-state');
-      var filtersBtn = document.getElementById('catalog-filters-toggle');
-      var extraFilters = document.getElementById('catalog-extra-filters');
-      var resetBtn = document.getElementById('catalog-reset-filters');
-      var addPageBtn = document.getElementById('add-page-to-stack-btn');
-      var viewGridBtn = document.getElementById('view-grid-btn');
-      var viewListBtn = document.getElementById('view-list-btn');
-      var paginationWrap = document.getElementById('catalog-pagination-wrap');
-      var prevBtn = document.getElementById('catalog-prev-btn');
-      var nextBtn = document.getElementById('catalog-next-btn');
-      var pageIndicator = document.getElementById('catalog-page-indicator');
-
-      var PAGE_SIZE = 24;
-      var currentPage = 1;
-      var fullList = null;
-      var loadingShard = false;
-      var sampleIconSvg = (grid.querySelector('[data-comp-card] svg') || {}).outerHTML || '';
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function formatTitleJs(str) {
-        return String(str || '')
-          .replace(/\bUi Ux\b/g, 'UI/UX')
-          .replace(/\bAi\b/g, 'AI')
-          .replace(/\bDevtools\b/g, 'DevTools')
-          .replace(/\bUi\b/g, 'UI')
-          .replace(/\bUx\b/g, 'UX')
-          .replace(/\bApi\b/g, 'API')
-          .replace(/\bMcp\b/g, 'MCP');
-      }
-
-      function buildCardHtml(item) {
-        var displayName = formatTitleJs(item.name);
-        return '<div data-comp-card="true" data-open-comp="' + escapeHtml(item.id) + '" data-comp-id="' + escapeHtml(item.id) + '" class="group rounded-2xl border ry-glass ry-card-interactive p-4 lg:p-5 flex items-start gap-3 lg:gap-4 relative cursor-pointer overflow-hidden">' +
-          '<div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border mt-0.5 transition-shadow group-hover:shadow-[0_0_16px_var(--ry-green-glow)]" style="background-color:var(--ry-green-subtle);border-color:var(--ry-green-border);color:var(--ry-green);">' + sampleIconSvg + '</div>' +
-          '<div class="min-w-0 flex-1">' +
-            '<div class="flex items-start justify-between gap-2">' +
-              '<h3 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug">' +
-                '<a href="#' + escapeHtml(item.slug) + '" data-open-comp="' + escapeHtml(item.id) + '" class="hover:underline focus-visible:outline-none">' + escapeHtml(displayName) + '</a>' +
-              '</h3>' +
-              '<div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">' +
-                '<a href="#copy-' + escapeHtml(item.slug) + '" role="button" data-quick-copy="' + escapeHtml(item.id) + '" class="p-1.5 rounded-md border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer" title="Copy Antigravity install command" aria-label="Copy install command for ' + escapeHtml(displayName) + '">' +
-                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>' +
-                '</a>' +
-                '<a href="#stack-' + escapeHtml(item.slug) + '" role="button" data-stack-add="' + escapeHtml(item.id) + '" class="p-1.5 rounded-md border border-transparent hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] data-[in-stack=true]:text-[var(--color-accent)] cursor-pointer" title="Add to Antigravity Stack" aria-label="Add ' + escapeHtml(displayName) + ' to stack">' +
-                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>' +
-                '</a>' +
-              '</div>' +
-            '</div>' +
-            '<p class="text-[12px] text-[var(--color-text-secondary)] line-clamp-2 leading-[1.6] mt-1">' + escapeHtml(item.description) + '</p>' +
-            '<div class="flex flex-wrap items-center gap-2 mt-3">' +
-              '<span class="px-2 py-[3px] rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[11.5px] font-medium text-[var(--color-text-secondary)]">' + escapeHtml(item.category) + '</span>' +
-              '<span class="inline-flex items-center gap-1 px-2 py-[2px] rounded-full badge-downloads font-ui-mono text-[10.5px] lg:text-[11px] font-semibold whitespace-nowrap max-w-full">' +
-                '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--ry-green)" stroke-width="2.2" class="shrink-0" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>' +
-                '<span class="truncate">Antigravity ' + escapeHtml(item.antigravityKind) + '</span>' +
-              '</span>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      }
-
-      function ensureFullShard(cb) {
-        if (fullList) { cb(fullList); return; }
-        if (loadingShard) return;
-        loadingShard = true;
-        fetch((basePrefix || '') + '/catalog/' + pageType + '.json')
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) {
-            if (data && Array.isArray(data.items)) {
-              fullList = data.items;
-              if (window.__agyTemplates && window.__agyTemplates.registerComponents) {
-                window.__agyTemplates.registerComponents(fullList);
-              }
-              cb(fullList);
-            }
-          })
-          .catch(function () {})
-          .finally(function () { loadingShard = false; });
-      }
-
-      function renderFromFullList() {
-        if (!fullList) return;
-        var q = ((searchInput && searchInput.value) || (mobileSearch && mobileSearch.value) || '').trim().toLowerCase();
-        var cat = catSelect ? catSelect.value : 'all';
-        var sortBy = sortSelect ? sortSelect.value : 'featured';
-
-        var matches = fullList.filter(function (item) {
-          var matchCat = cat === 'all' || item.category === cat;
-          var matchQ = !q ||
-            item.name.toLowerCase().indexOf(q) !== -1 ||
-            item.slug.toLowerCase().indexOf(q) !== -1 ||
-            item.category.toLowerCase().indexOf(q) !== -1 ||
-            item.description.toLowerCase().indexOf(q) !== -1;
-          return matchCat && matchQ;
-        });
-
-        if (sortBy === 'name') {
-          matches.sort(function (a, b) { return a.name.localeCompare(b.name); });
-        } else if (sortBy === 'category') {
-          matches.sort(function (a, b) { return a.category.localeCompare(b.category) || a.name.localeCompare(b.name); });
-        }
-
-        var totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
-        if (currentPage > totalPages) currentPage = totalPages;
-        var start = (currentPage - 1) * PAGE_SIZE;
-        var slice = matches.slice(start, start + PAGE_SIZE);
-        grid.innerHTML = slice.map(buildCardHtml).join('');
-
-        if (countLabel) {
-          countLabel.textContent = matches.length.toLocaleString('en-US') + ' components';
-        }
-        if (emptyState) {
-          emptyState.classList.toggle('hidden', matches.length > 0);
-        }
-        if (paginationWrap) {
-          paginationWrap.classList.toggle('hidden', totalPages <= 1);
-          if (pageIndicator) pageIndicator.textContent = 'Page ' + currentPage + ' of ' + totalPages;
-          if (prevBtn) prevBtn.disabled = currentPage <= 1;
-          if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
-        }
-      }
-
-      function onFilterChanged() {
-        currentPage = 1;
-        ensureFullShard(renderFromFullList);
-      }
-
-      var params = new URLSearchParams(window.location.search);
-      var urlCat = params.get('category');
-      if (urlCat && catSelect) {
-        var opts = Array.prototype.slice.call(catSelect.options);
-        if (opts.some(function (o) { return o.value === urlCat; })) {
-          catSelect.value = urlCat;
-          onFilterChanged();
-        }
-      }
-
-      if (searchInput) searchInput.addEventListener('input', onFilterChanged);
-      if (mobileSearch) mobileSearch.addEventListener('input', onFilterChanged);
-      if (catSelect) catSelect.addEventListener('change', onFilterChanged);
-      if (sortSelect) sortSelect.addEventListener('change', onFilterChanged);
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', function () {
-          if (currentPage > 1) {
-            currentPage--;
-            ensureFullShard(function () {
-              renderFromFullList();
-              var mc = document.getElementById('main-content');
-              if (mc) mc.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-          }
-        });
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', function () {
-          currentPage++;
-          ensureFullShard(function () {
-            renderFromFullList();
-            var mc = document.getElementById('main-content');
-            if (mc) mc.scrollTo({ top: 0, behavior: 'smooth' });
-          });
-        });
-      }
-
-      if (filtersBtn && extraFilters) {
-        filtersBtn.addEventListener('click', function () {
-          var isHidden = extraFilters.classList.toggle('hidden');
-          filtersBtn.setAttribute('aria-expanded', String(!isHidden));
-        });
-      }
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-          if (searchInput) searchInput.value = '';
-          if (mobileSearch) mobileSearch.value = '';
-          if (catSelect) catSelect.value = 'all';
-          if (sortSelect) sortSelect.value = 'featured';
-          currentPage = 1;
-          ensureFullShard(renderFromFullList);
-        });
-      }
-
-      if (addPageBtn) {
-        addPageBtn.addEventListener('click', function () {
-          var visibleIds = Array.prototype.slice.call(grid.querySelectorAll('[data-comp-card]'))
-            .filter(function (c) { return !c.classList.contains('hidden'); })
-            .map(function (c) { return c.getAttribute('data-comp-id'); })
-            .filter(Boolean);
-          if (window.__agyTemplates) {
-            window.__agyTemplates.addManyToStack(visibleIds);
-          }
-        });
-      }
-
-      if (viewGridBtn && viewListBtn) {
-        viewGridBtn.addEventListener('click', function () {
-          grid.classList.remove('md:grid-cols-1');
-          grid.classList.add('md:grid-cols-2');
-          viewGridBtn.className = 'p-1.5 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer';
-          viewListBtn.className = 'p-1.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer';
-        });
-        viewListBtn.addEventListener('click', function () {
-          grid.classList.remove('md:grid-cols-2');
-          grid.classList.add('md:grid-cols-1');
-          viewListBtn.className = 'p-1.5 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer';
-          viewGridBtn.className = 'p-1.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer';
-        });
-      }
-    })();
-  </script>
+  <script src="../scripts/catalog-page.ts"></script>
 </DashboardLayout>

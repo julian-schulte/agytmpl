@@ -1,20 +1,10 @@
 ---
-import '@fontsource/teko/500.css';
-import '@fontsource/teko/600.css';
-import '@fontsource/teko/700.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/geist-mono/400.css';
-import '@fontsource/geist-mono/500.css';
-import '@fontsource/geist-mono/600.css';
-import '@fontsource/geist-mono/700.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
 import TypeIcon from '../components/TypeIcon.astro';
 import { BROWSE_TYPES, TYPE_META } from '../data/typeMeta';
-import { ALL_COMPONENTS, CATALOG_MANIFEST } from '../data/catalog';
-import { SITE_CONFIG, withBase } from '../config/site';
+import { CATALOG_MANIFEST } from '../data/catalog';
+import { SITE_CONFIG } from '../config/site';
 import type { ComponentType } from '../data/antigravity';
 
 interface Props {
@@ -29,21 +19,6 @@ const {
   activeNav = 'home',
 } = Astro.props;
 
-const clientCatalog = ALL_COMPONENTS.map((c) => ({
-  id: c.id,
-  slug: c.slug,
-  name: c.name,
-  type: c.type,
-  category: c.category,
-  description: c.description,
-  downloads: c.downloads,
-  antigravityKind: c.antigravityKind,
-  workspacePath: c.workspacePath,
-  globalPath: c.globalPath,
-  rawUrl: c.rawUrl || '',
-  githubUrl: c.githubUrl || SITE_CONFIG.sourceRepoUrl,
-  fileContent: c.fileContent,
-}));
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
 function formatEnglishTimestamp(iso: string): string {
@@ -70,7 +45,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-base={basePrefix}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -87,8 +62,276 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         html.classList.add(theme);
       })();
     </script>
+    <style is:inline>
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse 70% 60% at 50% 45%, #161a16 0%, #0d0e0d 100%);
+        opacity: 1;
+        transition:
+          opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      html.light #boot-loader {
+        background: radial-gradient(ellipse 70% 60% at 50% 45%, #f6faf6 0%, #eaf0ea 100%);
+      }
+      #boot-loader.is-exiting {
+        opacity: 0;
+        transform: scale(1.03);
+        pointer-events: none;
+      }
+      .boot-loader-grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 28px 28px;
+        mask-image: radial-gradient(circle at 50% 50%, #000 16%, transparent 72%);
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 16%, transparent 72%);
+      }
+      .boot-loader-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.4rem;
+        opacity: 0;
+        animation: bootInnerIn 180ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+      }
+      #boot-loader.is-preview .boot-loader-inner {
+        opacity: 1;
+        animation: none;
+      }
+      .boot-hex-wrap {
+        position: relative;
+        width: min(72vw, 250px);
+        aspect-ratio: 1 / 1;
+        display: grid;
+        place-items: center;
+      }
+      .boot-hex-glow {
+        position: absolute;
+        inset: 18%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 254, 0, 0.2) 0%, rgba(0, 254, 0, 0.04) 55%, transparent 76%);
+        filter: blur(20px);
+        animation: bootGlowPulse 1.8s ease-in-out infinite alternate;
+      }
+      .boot-hex-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .boot-orbit-ring {
+        stroke: rgba(255, 255, 255, 0.09);
+        stroke-width: 1;
+        stroke-dasharray: 5 11;
+        transform-origin: 160px 160px;
+        animation: bootSpin 22s linear infinite;
+      }
+      html.light .boot-orbit-ring {
+        stroke: rgba(16, 17, 16, 0.14);
+      }
+      .boot-hex-base {
+        fill: rgba(20, 22, 20, 0.86);
+      }
+      html.light .boot-hex-base {
+        fill: rgba(255, 255, 255, 0.9);
+      }
+      .boot-hex-track {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.14);
+        stroke-width: 1.5;
+      }
+      html.light .boot-hex-track {
+        stroke: rgba(16, 17, 16, 0.15);
+      }
+      .boot-hex-trace {
+        fill: none;
+        stroke: #00fe00;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 210 420;
+        filter: drop-shadow(0 0 8px rgba(0, 254, 0, 0.65));
+        animation: bootHexTrace 1.55s linear infinite;
+      }
+      .boot-spoke {
+        stroke: rgba(255, 255, 255, 0.14);
+        stroke-width: 1.4;
+        animation: bootSpokeLit 1.2s ease-in-out infinite;
+      }
+      .boot-node-dot {
+        fill: rgba(255, 255, 255, 0.24);
+        stroke: #111311;
+        stroke-width: 2;
+        animation: bootNodeLit 1.2s ease-in-out infinite;
+      }
+      .boot-core-hex {
+        fill: rgba(15, 17, 15, 0.96);
+        stroke: rgba(0, 254, 0, 0.45);
+        stroke-width: 1.5;
+      }
+      .boot-core-mark {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        filter: drop-shadow(0 0 12px rgba(0, 254, 0, 0.45));
+        animation: bootCorePulse 1.6s ease-in-out infinite;
+      }
+      .boot-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .boot-brand {
+        font-family: 'Teko', 'Arial Narrow', system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 1.7rem;
+        line-height: 0.92;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+      html.light .boot-brand {
+        color: #101110;
+      }
+      .boot-bar {
+        margin-top: 0.2rem;
+        width: 156px;
+        height: 2px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        position: relative;
+      }
+      html.light .boot-bar {
+        background: rgba(16, 17, 16, 0.12);
+      }
+      .boot-bar-fill {
+        position: absolute;
+        inset: 0;
+        width: 48%;
+        border-radius: inherit;
+        background: #00fe00;
+        box-shadow: 0 0 10px #00fe00;
+        animation: bootBarSweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+      @keyframes bootInnerIn {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes bootSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes bootHexTrace {
+        from { stroke-dashoffset: 630; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes bootSpokeLit {
+        0%, 100% { stroke: rgba(255, 255, 255, 0.12); }
+        40% { stroke: rgba(0, 254, 0, 0.72); }
+      }
+      @keyframes bootNodeLit {
+        0%, 100% { fill: rgba(255, 255, 255, 0.22); }
+        40% { fill: #00fe00; }
+      }
+      @keyframes bootCorePulse {
+        0%, 100% { transform: scale(0.96); opacity: 0.9; }
+        50% { transform: scale(1.06); opacity: 1; }
+      }
+      @keyframes bootGlowPulse {
+        from { opacity: 0.65; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1.06); }
+      }
+      @keyframes bootBarSweep {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(220%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-loader, #boot-loader * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #boot-loader { display: none !important; }
+      </style>
+    </noscript>
   </head>
   <body class="bg-[var(--color-surface-0)] text-[var(--color-text-primary)] transition-colors duration-200 overflow-x-hidden">
+    <div id="boot-loader" role="status" aria-live="polite" aria-label="Loading AGY Templates">
+      <div class="boot-loader-grid" aria-hidden="true"></div>
+      <div class="boot-loader-inner">
+        <div class="boot-hex-wrap" aria-hidden="true">
+          <div class="boot-hex-glow"></div>
+          <svg viewBox="0 0 320 320" class="boot-hex-svg" fill="none">
+            <circle cx="160" cy="160" r="138" class="boot-orbit-ring" />
+            <polygon points="160.0,56.0 250.1,108.0 250.1,212.0 160.0,264.0 69.9,212.0 69.9,108.0" class="boot-hex-base" />
+            <g>
+              <line x1="160.0" y1="116.0" x2="160.0" y2="56.0" class="boot-spoke" style="animation-delay:0ms" />
+              <circle cx="160.0" cy="56.0" r="5.5" class="boot-node-dot" style="animation-delay:0ms" />
+            </g>
+            <g>
+              <line x1="198.1" y1="138.0" x2="250.1" y2="108.0" class="boot-spoke" style="animation-delay:160ms" />
+              <circle cx="250.1" cy="108.0" r="5.5" class="boot-node-dot" style="animation-delay:160ms" />
+            </g>
+            <g>
+              <line x1="198.1" y1="182.0" x2="250.1" y2="212.0" class="boot-spoke" style="animation-delay:320ms" />
+              <circle cx="250.1" cy="212.0" r="5.5" class="boot-node-dot" style="animation-delay:320ms" />
+            </g>
+            <g>
+              <line x1="160.0" y1="204.0" x2="160.0" y2="264.0" class="boot-spoke" style="animation-delay:480ms" />
+              <circle cx="160.0" cy="264.0" r="5.5" class="boot-node-dot" style="animation-delay:480ms" />
+            </g>
+            <g>
+              <line x1="121.9" y1="182.0" x2="69.9" y2="212.0" class="boot-spoke" style="animation-delay:640ms" />
+              <circle cx="69.9" cy="212.0" r="5.5" class="boot-node-dot" style="animation-delay:640ms" />
+            </g>
+            <g>
+              <line x1="121.9" y1="138.0" x2="69.9" y2="108.0" class="boot-spoke" style="animation-delay:800ms" />
+              <circle cx="69.9" cy="108.0" r="5.5" class="boot-node-dot" style="animation-delay:800ms" />
+            </g>
+            <polygon points="160.0,56.0 250.1,108.0 250.1,212.0 160.0,264.0 69.9,212.0 69.9,108.0" class="boot-hex-track" />
+            <polygon points="160.0,56.0 250.1,108.0 250.1,212.0 160.0,264.0 69.9,212.0 69.9,108.0" class="boot-hex-trace" />
+            <polygon points="160.0,116.0 198.1,138.0 198.1,182.0 160.0,204.0 121.9,182.0 121.9,138.0" class="boot-core-hex" />
+          </svg>
+          <svg
+            viewBox="0 0 3293 3293"
+            width="44"
+            height="44"
+            class="boot-core-mark"
+            aria-hidden="true"
+            style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2"
+          >
+            <g transform="matrix(1,0,0,1,9091.724595,-2525.597359)">
+              <g transform="matrix(0.755,0,0,0.755,-37560.075301,-36715.438259)">
+                <path d="M39790.871,55899.899L38315.695,55048.205L38315.695,53344.579L38933.796,53701.988L38933.796,54691.344L39790.752,55186.108L39790.871,55899.899ZM39966.246,55186.414L40823.732,54691.344L40823.732,53701.988L41441.834,53344.579L41441.834,55048.205L39966.365,55900.067L39966.246,55186.414ZM38403.505,53192.631L39878.764,52340.889L41354.024,53192.631L40736.396,53549.765L39878.764,53054.612L39021.133,53549.765L38403.505,53192.631Z" fill="#00fe00" />
+              </g>
+              <g transform="matrix(0.746885,0,0,0.746885,-11456.458826,1073.866121)">
+                <path d="M5421.033,4204.836L5421.033,4544.764C5401.819,4547.776 5382.128,4549.34 5362.075,4549.34C5342.021,4549.34 5322.33,4547.776 5303.116,4544.764L5303.116,4204.836L5009.921,4032.79C5024.515,3995.697 5044.803,3961.458 5069.707,3931.154L5362.075,4102.714L5654.442,3931.154C5679.346,3961.458 5699.635,3995.697 5714.228,4032.79L5421.033,4204.836Z" fill="#00fe00" />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="boot-meta">
+          <span class="boot-brand">AGY TEMPLATES</span>
+          <span class="boot-bar" aria-hidden="true">
+            <span class="boot-bar-fill"></span>
+          </span>
+        </div>
+      </div>
+    </div>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-[var(--color-text-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-surface-0)]"
@@ -790,935 +1033,6 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
       aria-live="polite"
     ></div>
 
-    <!-- Embedded catalog JSON for zero-latency client inspection, search, and stack generation -->
-    <script id="antigravity-catalog-data" type="application/json" set:html={JSON.stringify(clientCatalog)}></script>
-
-    <script is:inline define:vars={{ basePrefix }}>
-      (function () {
-        var BASE = basePrefix || '';
-        var catalogEl = document.getElementById('antigravity-catalog-data');
-        var CATALOG = catalogEl ? JSON.parse(catalogEl.textContent || '[]') : [];
-        var CATALOG_MAP = {};
-        CATALOG.forEach(function (item) { CATALOG_MAP[item.id] = item; });
-
-        var RAW_CACHE = {};
-        var fullSearchLoaded = false;
-        var fullSearchLoading = false;
-
-        var STACK_KEY = 'agy-templates-stack-v1';
-        var THEME_KEY = 'agy-ryzone-theme';
-        var SIDEBAR_KEY = 'agy-templates-sidebar-collapsed';
-
-        var state = {
-          stack: [],
-          activeComp: null,
-          cmScope: 'workspace',
-          cmView: 'install',
-          cmShell: 'powershell',
-          stackScope: 'workspace',
-          stackShell: 'powershell',
-          searchFilter: 'all',
-        };
-
-        // Replace all Claude/Anthropic mentions with Antigravity/Gemini cleanly
-        function sanitizeBrandText(text) {
-          return String(text || '')
-            .replace(/Claude\s+Code\s+Templates/gi, 'AGY TEMPLATES')
-            .replace(/claude-code-templates/gi, 'antigravity-templates')
-            .replace(/Claude\s+Code/gi, 'Antigravity')
-            .replace(/claude-code/gi, 'antigravity')
-            .replace(/Claude\s+Opus/gi, 'Gemini Ultra')
-            .replace(/Claude\s+Sonnet/gi, 'Gemini Pro')
-            .replace(/Claude\s+Haiku/gi, 'Gemini Flash')
-            .replace(/\bCLAUDE\.md\b/g, 'GEMINI.md')
-            .replace(/~\/\.claude\//g, '~/.gemini/config/')
-            .replace(/\.claude\/skills\//g, '.agents/skills/')
-            .replace(/\.claude\/commands\//g, '.agents/skills/')
-            .replace(/\.claude\/agents\//g, '.agents/skills/')
-            .replace(/\.claude\//g, '.agents/')
-            .replace(/\bAnthropic\b/gi, 'Google Gemini')
-            .replace(/\bClaude\b/gi, 'Gemini')
-            .replace(/\bclaude\b/g, 'gemini');
-        }
-
-        // Convert raw markdown/json from julian-schulte/antigravity-templates into native Antigravity format
-        function convertToAntigravity(comp, rawText) {
-          if (!rawText || !rawText.trim()) return comp.fileContent || '';
-          var kind = comp.antigravityKind;
-
-          if (kind === 'SKILL.md') {
-            var body = sanitizeBrandText(rawText)
-              .replace(/\ballowed-tools:\s*([^\n]+)/gi, function (_, tools) {
-                var mapped = tools
-                  .replace(/\bRead\b/g, 'read_file')
-                  .replace(/\bWrite\b/g, 'write_file')
-                  .replace(/\bEdit\b/g, 'edit_file')
-                  .replace(/\bBash\b/g, 'run_command')
-                  .replace(/\bWebFetch\b/g, 'search_web');
-                return 'antigravity-tools: ' + mapped;
-              });
-
-            // Guarantee valid Antigravity YAML frontmatter with both name and description
-            if (/^---\r?\n/.test(body)) {
-              var fmMatch = body.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-              if (fmMatch) {
-                var fm = fmMatch[1];
-                if (!/^name\s*:/m.test(fm)) {
-                  fm = 'name: ' + comp.slug + '\n' + fm;
-                }
-                if (!/^description\s*:/m.test(fm)) {
-                  fm = fm + '\ndescription: "' + (comp.description || comp.name).replace(/"/g, '\\"') + '"';
-                }
-                return '---\n' + fm + '\n---' + body.slice(fmMatch[0].length);
-              }
-            }
-            return '---\nname: ' + comp.slug + '\ndescription: >-\n  ' + (comp.description || comp.name) + '\n---\n\n' + body;
-          }
-
-          if (kind === 'hooks.json') {
-            try {
-              var parsedHook = JSON.parse(rawText);
-              var rawHooks = parsedHook.hooks || parsedHook;
-              var converted = {};
-              var eventMap = {
-                PreToolUse: 'PreToolUse',
-                PostToolUse: 'PostToolUse',
-                SessionStart: 'SessionStart',
-                UserPromptSubmit: 'PreInvocation',
-                Stop: 'Stop',
-              };
-              var outEvents = {};
-              Object.keys(rawHooks).forEach(function (evKey) {
-                var targetEv = eventMap[evKey];
-                if (!targetEv) return;
-                var entries = Array.isArray(rawHooks[evKey]) ? rawHooks[evKey] : [];
-                if (targetEv === 'PreToolUse' || targetEv === 'PostToolUse') {
-                  outEvents[targetEv] = entries.map(function (g) {
-                    var matcher = String(g.matcher || '*')
-                      .replace(/\bBash\b/g, 'run_command')
-                      .replace(/\bEdit\b/g, 'edit_file')
-                      .replace(/\bWrite\b/g, 'write_file')
-                      .replace(/\bRead\b/g, 'read_file');
-                    var list = Array.isArray(g.hooks) ? g.hooks : [];
-                    return {
-                      matcher: matcher,
-                      hooks: list.map(function (h) {
-                        return {
-                          type: 'command',
-                          command: String(h.command || '').replace(/\.claude\//g, '.agents/'),
-                          timeout: h.timeout || 15,
-                        };
-                      }),
-                    };
-                  });
-                } else {
-                  var flat = [];
-                  entries.forEach(function (g) {
-                    var list = Array.isArray(g.hooks) ? g.hooks : [g];
-                    list.forEach(function (h) {
-                      if (h && h.command) {
-                        flat.push({
-                          type: 'command',
-                          command: String(h.command).replace(/\.claude\//g, '.agents/'),
-                          timeout: h.timeout || 15,
-                        });
-                      }
-                    });
-                  });
-                  if (flat.length) outEvents[targetEv] = flat;
-                }
-              });
-              converted[comp.slug] = Object.keys(outEvents).length ? outEvents : {
-                SessionStart: [{ type: 'command', command: 'echo "Antigravity hook ' + comp.slug + ' active"', timeout: 10 }]
-              };
-              return JSON.stringify(converted, null, 2);
-            } catch (e) {
-              return rawText;
-            }
-          }
-
-          if (kind === 'mcp_config.json') {
-            try {
-              var parsedMcp = JSON.parse(rawText);
-              var servers = parsedMcp.mcpServers || parsedMcp;
-              var cleanServers = {};
-              Object.keys(servers).forEach(function (k) {
-                var srv = servers[k];
-                if (!srv || typeof srv !== 'object') return;
-                if (srv.url || srv.serverUrl) {
-                  cleanServers[k] = { url: srv.url || srv.serverUrl };
-                } else if (srv.command) {
-                  var obj = { command: srv.command };
-                  if (Array.isArray(srv.args)) obj.args = srv.args;
-                  if (srv.env && typeof srv.env === 'object') obj.env = srv.env;
-                  cleanServers[k] = obj;
-                }
-              });
-              if (Object.keys(cleanServers).length) {
-                return JSON.stringify({ mcpServers: cleanServers }, null, 2);
-              }
-            } catch (e) {}
-            return rawText;
-          }
-
-          return sanitizeBrandText(rawText);
-        }
-
-        function ensureFallbackContent(comp) {
-          if (comp.fileContent) return comp.fileContent;
-          if (comp.antigravityKind === 'SKILL.md') {
-            return '---\nname: ' + comp.slug + '\ndescription: >-\n  ' + (comp.description || comp.name) + '\n---\n\n# ' + comp.name + '\n\n' + (comp.description || '') + '\n';
-          }
-          return JSON.stringify({ name: comp.slug, description: comp.description, source: comp.githubUrl }, null, 2);
-        }
-
-        function fetchLiveComponentFile(comp, onReady) {
-          if (!comp) return;
-          if (RAW_CACHE[comp.id]) {
-            comp.fileContent = RAW_CACHE[comp.id];
-            onReady(true);
-            return;
-          }
-          if (!comp.rawUrl) {
-            comp.fileContent = ensureFallbackContent(comp);
-            onReady(false);
-            return;
-          }
-          fetch(comp.rawUrl)
-            .then(function (r) {
-              if (!r.ok) throw new Error('HTTP ' + r.status);
-              return r.text();
-            })
-            .then(function (txt) {
-              var adapted = convertToAntigravity(comp, txt);
-              RAW_CACHE[comp.id] = adapted;
-              comp.fileContent = adapted;
-              onReady(true);
-            })
-            .catch(function () {
-              comp.fileContent = ensureFallbackContent(comp);
-              onReady(false);
-            });
-        }
-
-        function loadFullSearchIndex() {
-          if (fullSearchLoaded || fullSearchLoading) return;
-          fullSearchLoading = true;
-          fetch(BASE + '/catalog/search-index.json')
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (data) {
-              if (data && Array.isArray(data.items)) {
-                data.items.forEach(function (item) {
-                  if (!CATALOG_MAP[item.id]) {
-                    CATALOG.push(item);
-                    CATALOG_MAP[item.id] = item;
-                  } else {
-                    CATALOG_MAP[item.id].rawUrl = CATALOG_MAP[item.id].rawUrl || item.rawUrl;
-                    CATALOG_MAP[item.id].githubUrl = CATALOG_MAP[item.id].githubUrl || item.githubUrl;
-                  }
-                });
-                fullSearchLoaded = true;
-                var sm = document.getElementById('search-modal');
-                if (sm && !sm.classList.contains('hidden')) renderSearchResults();
-              }
-            })
-            .catch(function () {})
-            .finally(function () { fullSearchLoading = false; });
-        }
-
-        try {
-          var savedStack = JSON.parse(localStorage.getItem(STACK_KEY) || '[]');
-          if (Array.isArray(savedStack)) {
-            state.stack = savedStack.filter(function (id) { return !!CATALOG_MAP[id]; });
-          }
-        } catch (e) {}
-
-        function saveStack() {
-          try { localStorage.setItem(STACK_KEY, JSON.stringify(state.stack)); } catch (e) {}
-          updateStackBadges();
-        }
-
-        function showToast(msg) {
-          var toast = document.getElementById('toast');
-          if (!toast) return;
-          toast.textContent = msg;
-          toast.classList.remove('hidden');
-          clearTimeout(window.__agyToastTimer);
-          window.__agyToastTimer = setTimeout(function () {
-            toast.classList.add('hidden');
-          }, 2400);
-        }
-
-        function copyText(text, successMsg) {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              showToast(successMsg || 'Copied to clipboard');
-            }).catch(function () {
-              fallbackCopy(text, successMsg);
-            });
-          } else {
-            fallbackCopy(text, successMsg);
-          }
-        }
-
-        function fallbackCopy(text, successMsg) {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          showToast(successMsg || 'Copied to clipboard');
-        }
-
-        function downloadFile(filename, content) {
-          var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('Downloaded ' + filename);
-        }
-
-        function buildSingleInstall(comp, scope, shell) {
-          var target = scope === 'workspace' ? comp.workspacePath : comp.globalPath;
-          var content = ensureFallbackContent(comp);
-          if (shell === 'powershell') {
-            var psTarget = target.replace(/^~\//, '$HOME/').replace(/\//g, '\\');
-            var safe = content.replace(/'@/g, "' @");
-            return [
-              '$target = "' + psTarget + '"',
-              '$dir = Split-Path -Parent $target',
-              'New-Item -ItemType Directory -Force -Path $dir | Out-Null',
-              "@'",
-              safe,
-              "'@ | Set-Content -Path $target -Encoding UTF8",
-              'Write-Host "Installed ' + comp.slug + ' for Antigravity -> $target" -ForegroundColor Green'
-            ].join('\n');
-          }
-          var shTarget = target.replace(/^~\//, '$HOME/');
-          return [
-            'mkdir -p "$(dirname "' + shTarget + '")"',
-            'cat << \'ANTIGRAVITY_EOF\' > "' + shTarget + '"',
-            content,
-            'ANTIGRAVITY_EOF',
-            'echo "Installed ' + comp.slug + ' for Antigravity -> ' + shTarget + '"'
-          ].join('\n');
-        }
-
-        function buildStackInstallScript(ids, scope, shell) {
-          var items = ids.map(function (id) { return CATALOG_MAP[id]; }).filter(Boolean);
-          if (!items.length) return '';
-          var header = shell === 'powershell'
-            ? '# Antigravity Stack Installer (' + items.length + ' components, scope: ' + scope + ')\n$ErrorActionPreference = "Stop"\n'
-            : '#!/usr/bin/env bash\nset -euo pipefail\n# Antigravity Stack Installer (' + items.length + ' components, scope: ' + scope + ')\n';
-          return header + '\n' + items.map(function (c) {
-            return buildSingleInstall(c, scope, shell);
-          }).join('\n\n');
-        }
-
-        // Theme toggle
-        function syncThemeIcons() {
-          var isDark = document.documentElement.classList.contains('dark');
-          var sun = document.getElementById('theme-icon-sun');
-          var moon = document.getElementById('theme-icon-moon');
-          if (sun && moon) {
-            sun.classList.toggle('hidden', isDark);
-            moon.classList.toggle('hidden', !isDark);
-          }
-        }
-        syncThemeIcons();
-
-        var themeBtn = document.getElementById('theme-toggle');
-        if (themeBtn) {
-          themeBtn.addEventListener('click', function () {
-            var isDark = document.documentElement.classList.contains('dark');
-            var next = isDark ? 'light' : 'dark';
-            document.documentElement.classList.remove('light', 'dark');
-            document.documentElement.classList.add(next);
-            try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-            syncThemeIcons();
-          });
-        }
-
-        // Sidebar collapse & mobile toggle
-        var sidebar = document.getElementById('sidebar');
-        var overlay = document.getElementById('sidebar-overlay');
-        var sidebarToggle = document.getElementById('sidebar-toggle');
-        var mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        var mobileCloseBtn = document.getElementById('mobile-sidebar-close');
-
-        function setMobileSidebar(open) {
-          if (!sidebar || !overlay) return;
-          sidebar.dataset.mobileOpen = open ? 'true' : 'false';
-          sidebar.classList.toggle('-translate-x-full', !open);
-          sidebar.classList.toggle('translate-x-0', open);
-          overlay.classList.toggle('hidden', !open);
-        }
-
-        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', function () { setMobileSidebar(true); });
-        if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', function () { setMobileSidebar(false); });
-        if (overlay) overlay.addEventListener('click', function () { setMobileSidebar(false); });
-
-        if (sidebarToggle && sidebar) {
-          var applySidebarToggleA11y = function (isCollapsed) {
-            sidebarToggle.setAttribute('aria-label', isCollapsed ? 'Expand sidebar' : 'Collapse sidebar');
-            sidebarToggle.title = isCollapsed ? 'Expand sidebar' : 'Collapse sidebar';
-          };
-          var savedCol = localStorage.getItem(SIDEBAR_KEY) === 'true';
-          if (savedCol && window.innerWidth >= 768) {
-            sidebar.dataset.collapsed = 'true';
-            document.body.classList.add('sidebar-is-collapsed');
-            applySidebarToggleA11y(true);
-          }
-          sidebarToggle.addEventListener('click', function () {
-            var collapsed = sidebar.dataset.collapsed === 'true';
-            var next = !collapsed;
-            sidebar.dataset.collapsed = next ? 'true' : 'false';
-            document.body.classList.toggle('sidebar-is-collapsed', next);
-            applySidebarToggleA11y(next);
-            try { localStorage.setItem(SIDEBAR_KEY, String(next)); } catch (e) {}
-          });
-        }
-
-        // Stack badges & floating upward-growing dock
-        function updateStackBadges() {
-          var count = state.stack.length;
-          var fabCount = document.getElementById('fab-stack-count');
-          var panelCount = document.getElementById('stack-panel-count');
-          if (fabCount) fabCount.textContent = String(count);
-          if (panelCount) panelCount.textContent = String(count);
-          document.querySelectorAll('[data-stack-add]').forEach(function (btn) {
-            var id = btn.getAttribute('data-stack-add');
-            var inStack = state.stack.indexOf(id) !== -1;
-            btn.setAttribute('data-in-stack', inStack ? 'true' : 'false');
-            btn.title = inStack ? 'Remove from Stack' : 'Add to Antigravity Stack';
-          });
-          if (state.activeComp) {
-            var toggleBtn = document.getElementById('cm-stack-toggle');
-            if (toggleBtn) {
-              var has = state.stack.indexOf(state.activeComp.id) !== -1;
-              toggleBtn.textContent = has ? '✓ In Stack (Remove)' : '+ Add to Stack';
-            }
-          }
-          var dockEl = document.getElementById('my-components-dock');
-          if (dockEl && dockEl.dataset.open === 'true') {
-            renderStackDrawer();
-          }
-        }
-
-        function renderStackDrawer() {
-          var list = document.getElementById('stack-items-list');
-          if (!list) return;
-          if (!state.stack.length) {
-            list.innerHTML = '<div class="text-center py-5 px-3"><p class="font-ui-mono text-[12.5px] font-semibold text-[var(--color-text-primary)] mb-1">No components selected yet</p><p class="text-[11.5px] text-[var(--color-text-tertiary)]">Click any component or "+ Add Page to Stack" to generate a single Antigravity install script.</p></div>';
-            return;
-          }
-          list.innerHTML = state.stack.map(function (id) {
-            var c = CATALOG_MAP[id];
-            if (!c) return '';
-            var target = state.stackScope === 'workspace' ? c.workspacePath : c.globalPath;
-            return '<div class="flex items-start justify-between gap-2 p-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)]">' +
-              '<button type="button" data-open-comp="' + c.id + '" class="text-left min-w-0 flex-1 cursor-pointer">' +
-              '<div class="font-ui-mono text-[12px] font-bold text-[var(--color-text-primary)] truncate hover:text-[var(--color-accent)]">' + c.name + '</div>' +
-              '<div class="font-ui-mono text-[10.5px] text-[var(--color-text-tertiary)] truncate">' + target + '</div>' +
-              '</button>' +
-              '<button type="button" data-remove-stack="' + c.id + '" class="px-1.5 py-0.5 rounded text-[11px] font-ui-mono text-[var(--color-text-tertiary)] hover:text-red-500 cursor-pointer" aria-label="Remove ' + c.name + '">✕</button>' +
-              '</div>';
-          }).join('');
-        }
-
-        function setStackOpen(open) {
-          var dock = document.getElementById('my-components-dock');
-          var wrap = document.getElementById('stack-drawer-wrap');
-          var fab = document.getElementById('open-stack-fab');
-          if (open) renderStackDrawer();
-          if (dock) dock.dataset.open = open ? 'true' : 'false';
-          if (wrap) wrap.setAttribute('aria-hidden', open ? 'false' : 'true');
-          if (fab) {
-            fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-            fab.setAttribute('aria-label', open ? 'Minimize My Components' : 'Open My Components');
-          }
-        }
-
-        function openStackDrawer() {
-          setStackOpen(true);
-        }
-
-        function closeStackDrawer() {
-          setStackOpen(false);
-        }
-
-        function toggleStackDrawer() {
-          var dock = document.getElementById('my-components-dock');
-          var isOpen = dock && dock.dataset.open === 'true';
-          setStackOpen(!isOpen);
-        }
-
-        // Component Inspector Modal
-        function renderComponentModal() {
-          var comp = state.activeComp;
-          if (!comp) return;
-          document.getElementById('cm-type-badge').textContent = comp.type;
-          document.getElementById('cm-cat-badge').textContent = comp.category;
-          document.getElementById('cm-title').textContent = comp.name;
-          document.getElementById('cm-desc').textContent = comp.description;
-          var target = state.cmScope === 'workspace' ? comp.workspacePath : comp.globalPath;
-          document.getElementById('cm-target-path').textContent = target;
-
-          var codeBox = document.getElementById('cm-code-box');
-          var shellSwitcher = document.getElementById('cm-shell-switcher');
-          var copyBtn = document.getElementById('cm-copy-btn');
-
-          if (state.cmView === 'install') {
-            codeBox.textContent = buildSingleInstall(comp, state.cmScope, state.cmShell);
-            shellSwitcher.classList.remove('hidden');
-            copyBtn.textContent = 'Copy Install Command';
-          } else {
-            codeBox.textContent = comp.fileContent;
-            shellSwitcher.classList.add('hidden');
-            copyBtn.textContent = 'Copy ' + comp.antigravityKind;
-          }
-
-          document.querySelectorAll('.cm-scope-btn').forEach(function (b) {
-            var active = b.getAttribute('data-cm-scope') === state.cmScope;
-            b.className = 'cm-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer ' +
-              (active ? 'bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs' : 'text-[var(--color-text-tertiary)]');
-          });
-          document.querySelectorAll('.cm-view-btn').forEach(function (b) {
-            var active = b.getAttribute('data-cm-view') === state.cmView;
-            b.className = 'cm-view-btn px-2.5 py-1 rounded-md font-medium cursor-pointer ' +
-              (active ? 'bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs' : 'text-[var(--color-text-tertiary)]');
-          });
-          document.querySelectorAll('.cm-shell-btn').forEach(function (b) {
-            var active = b.getAttribute('data-cm-shell') === state.cmShell;
-            b.className = 'cm-shell-btn px-2 py-0.5 rounded border font-semibold cursor-pointer ' +
-              (active ? 'border-[var(--color-accent)] bg-[var(--color-accent-light)] text-[var(--color-accent)]' : 'border-[var(--color-border)] text-[var(--color-text-tertiary)]');
-          });
-          updateStackBadges();
-        }
-
-        function openComponentModal(id, externalComp) {
-          var comp = CATALOG_MAP[id] || externalComp;
-          if (!comp) return;
-          if (!CATALOG_MAP[comp.id]) {
-            CATALOG.push(comp);
-            CATALOG_MAP[comp.id] = comp;
-          }
-          state.activeComp = comp;
-          var ghLink = document.getElementById('cm-github-link');
-          if (ghLink) ghLink.href = comp.githubUrl || 'https://github.com/julian-schulte/antigravity-templates';
-          var statusEl = document.getElementById('cm-sync-status');
-          if (statusEl) statusEl.textContent = RAW_CACHE[comp.id] ? 'Live from GitHub' : 'Loading from GitHub...';
-          renderComponentModal();
-          document.getElementById('component-modal').classList.remove('hidden');
-          fetchLiveComponentFile(comp, function (fromGithub) {
-            if (state.activeComp && state.activeComp.id === comp.id) {
-              if (statusEl) statusEl.textContent = fromGithub ? 'Live from julian-schulte/antigravity-templates' : 'Cached Antigravity template';
-              renderComponentModal();
-            }
-          });
-        }
-
-        function closeComponentModal() {
-          document.getElementById('component-modal').classList.add('hidden');
-        }
-
-        // Global Search Modal
-        function renderSearchResults() {
-          var input = document.getElementById('global-search-input');
-          var box = document.getElementById('global-search-results');
-          var countEl = document.getElementById('search-results-count');
-          if (!box) return;
-          var q = (input ? input.value : '').trim().toLowerCase();
-          var matches = CATALOG.filter(function (c) {
-            if (state.searchFilter !== 'all' && c.type !== state.searchFilter) return false;
-            if (!q) return true;
-            return (
-              c.name.toLowerCase().indexOf(q) !== -1 ||
-              c.slug.toLowerCase().indexOf(q) !== -1 ||
-              c.category.toLowerCase().indexOf(q) !== -1 ||
-              c.description.toLowerCase().indexOf(q) !== -1
-            );
-          }).slice(0, 30);
-
-          if (countEl) countEl.textContent = matches.length + ' results';
-          if (!matches.length) {
-            box.innerHTML = '<div class="py-8 text-center font-ui-mono text-[12.5px] text-[var(--color-text-tertiary)]">No matching Antigravity components found.</div>';
-            return;
-          }
-          box.innerHTML = matches.map(function (c) {
-            return '<button type="button" data-search-pick="' + c.id + '" class="w-full text-left flex items-start justify-between gap-3 px-3 py-2.5 rounded-lg hover:bg-[var(--color-surface-2)] transition-colors cursor-pointer">' +
-              '<div class="min-w-0">' +
-              '<div class="flex items-center gap-2">' +
-              '<span class="font-ui-mono text-[13px] font-bold text-[var(--color-text-primary)] truncate">' + c.name + '</span>' +
-              '<span class="font-ui-mono text-[10.5px] px-1.5 py-0.5 rounded bg-[var(--color-surface-3)] text-[var(--color-text-secondary)]">' + c.type + '</span>' +
-              '</div>' +
-              '<p class="text-[12px] text-[var(--color-text-secondary)] line-clamp-1 mt-0.5">' + c.description + '</p>' +
-              '</div>' +
-              '<span class="font-ui-mono text-[11px] text-[var(--color-accent)] shrink-0 mt-0.5">' + c.antigravityKind + '</span>' +
-              '</button>';
-          }).join('');
-        }
-
-        function openSearchModal() {
-          var m = document.getElementById('search-modal');
-          if (!m) return;
-          m.classList.remove('hidden');
-          loadFullSearchIndex();
-          renderSearchResults();
-          var inp = document.getElementById('global-search-input');
-          if (inp) setTimeout(function () { inp.focus(); }, 20);
-        }
-
-        function closeSearchModal() {
-          var m = document.getElementById('search-modal');
-          if (m) m.classList.add('hidden');
-        }
-
-        function openGuideModal() {
-          var g = document.getElementById('guide-modal');
-          if (g) g.classList.remove('hidden');
-        }
-
-        function closeGuideModal() {
-          var g = document.getElementById('guide-modal');
-          if (g) g.classList.add('hidden');
-        }
-
-        // Event bindings
-        var searchTrigger = document.getElementById('searchTrigger');
-        if (searchTrigger) searchTrigger.addEventListener('click', openSearchModal);
-        var closeSearchBtn = document.getElementById('close-search-modal');
-        if (closeSearchBtn) closeSearchBtn.addEventListener('click', closeSearchModal);
-
-        var globalInput = document.getElementById('global-search-input');
-        if (globalInput) globalInput.addEventListener('input', renderSearchResults);
-
-        var closeCompBtn = document.getElementById('close-component-modal');
-        if (closeCompBtn) closeCompBtn.addEventListener('click', closeComponentModal);
-
-        var openStackFab = document.getElementById('open-stack-fab');
-        if (openStackFab) openStackFab.addEventListener('click', toggleStackDrawer);
-
-        var openGuide1 = document.getElementById('open-guide-sidebar-btn');
-        var openGuide2 = document.getElementById('header-guide-btn');
-        var openGuide3 = document.getElementById('footer-guide-btn');
-        [openGuide1, openGuide2, openGuide3].forEach(function (b) {
-          if (b) b.addEventListener('click', openGuideModal);
-        });
-        var closeGuideBtn = document.getElementById('close-guide-modal');
-        if (closeGuideBtn) closeGuideBtn.addEventListener('click', closeGuideModal);
-
-        // Component modal actions
-        document.getElementById('cm-copy-btn').addEventListener('click', function () {
-          if (!state.activeComp) return;
-          var txt = state.cmView === 'install'
-            ? buildSingleInstall(state.activeComp, state.cmScope, state.cmShell)
-            : state.activeComp.fileContent;
-          copyText(txt, state.cmView === 'install' ? 'Copied Antigravity install command' : 'Copied ' + state.activeComp.antigravityKind);
-        });
-
-        document.getElementById('cm-download-btn').addEventListener('click', function () {
-          if (!state.activeComp) return;
-          var fname = state.activeComp.antigravityKind === 'SKILL.md'
-            ? state.activeComp.slug + '-SKILL.md'
-            : state.activeComp.slug + '-' + state.activeComp.antigravityKind;
-          downloadFile(fname, state.activeComp.fileContent);
-        });
-
-        document.getElementById('cm-stack-toggle').addEventListener('click', function () {
-          if (!state.activeComp) return;
-          var id = state.activeComp.id;
-          var idx = state.stack.indexOf(id);
-          if (idx === -1) {
-            state.stack.push(id);
-            showToast('Added ' + state.activeComp.name + ' to Antigravity Stack');
-          } else {
-            state.stack.splice(idx, 1);
-            showToast('Removed ' + state.activeComp.name + ' from Stack');
-          }
-          saveStack();
-        });
-
-        // Stack drawer actions
-        document.getElementById('copy-stack-script-btn').addEventListener('click', function () {
-          if (!state.stack.length) { showToast('Add components to your stack first'); return; }
-          var script = buildStackInstallScript(state.stack, state.stackScope, state.stackShell);
-          copyText(script, 'Copied combined Antigravity installer (' + state.stack.length + ' items)');
-        });
-
-        document.getElementById('download-stack-script-btn').addEventListener('click', function () {
-          if (!state.stack.length) { showToast('Add components to your stack first'); return; }
-          var script = buildStackInstallScript(state.stack, state.stackScope, state.stackShell);
-          var ext = state.stackShell === 'powershell' ? 'ps1' : 'sh';
-          downloadFile('install-antigravity-stack.' + ext, script);
-        });
-
-        document.getElementById('clear-stack-btn').addEventListener('click', function () {
-          state.stack = [];
-          saveStack();
-          renderStackDrawer();
-          showToast('Cleared stack');
-        });
-
-        // Global delegated click handler
-        document.addEventListener('click', function (e) {
-          var target = e.target;
-          if (!(target instanceof Element)) return;
-
-          var searchPick = target.closest('[data-search-pick]');
-          if (searchPick) {
-            var pid = searchPick.getAttribute('data-search-pick');
-            closeSearchModal();
-            openComponentModal(pid);
-            return;
-          }
-
-          var sf = target.closest('[data-search-filter]');
-          if (sf) {
-            state.searchFilter = sf.getAttribute('data-search-filter') || 'all';
-            document.querySelectorAll('[data-search-filter]').forEach(function (b) {
-              var on = b.getAttribute('data-search-filter') === state.searchFilter;
-              b.className = 'px-2.5 py-1 rounded-md font-ui-mono text-[11.5px] font-medium capitalize shrink-0 cursor-pointer border transition-colors ' +
-                (on ? 'bg-[var(--color-surface-2)] border-[var(--color-border-strong)] text-[var(--color-text-primary)]' : 'border-transparent text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]');
-            });
-            renderSearchResults();
-            return;
-          }
-
-          var cmScopeBtn = target.closest('[data-cm-scope]');
-          if (cmScopeBtn) {
-            state.cmScope = cmScopeBtn.getAttribute('data-cm-scope');
-            renderComponentModal();
-            return;
-          }
-
-          var cmViewBtn = target.closest('[data-cm-view]');
-          if (cmViewBtn) {
-            state.cmView = cmViewBtn.getAttribute('data-cm-view');
-            renderComponentModal();
-            return;
-          }
-
-          var cmShellBtn = target.closest('[data-cm-shell]');
-          if (cmShellBtn) {
-            state.cmShell = cmShellBtn.getAttribute('data-cm-shell');
-            renderComponentModal();
-            return;
-          }
-
-          var stackScopeBtn = target.closest('[data-stack-scope]');
-          if (stackScopeBtn) {
-            state.stackScope = stackScopeBtn.getAttribute('data-stack-scope');
-            document.querySelectorAll('.stack-scope-btn').forEach(function (b) {
-              var on = b.getAttribute('data-stack-scope') === state.stackScope;
-              b.className = 'stack-scope-btn px-2 py-1 rounded cursor-pointer ' +
-                (on ? 'bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold' : 'text-[var(--color-text-tertiary)]');
-            });
-            renderStackDrawer();
-            return;
-          }
-
-          var stackShellBtn = target.closest('[data-stack-shell]');
-          if (stackShellBtn) {
-            state.stackShell = stackShellBtn.getAttribute('data-stack-shell');
-            document.querySelectorAll('.stack-shell-btn').forEach(function (b) {
-              var on = b.getAttribute('data-stack-shell') === state.stackShell;
-              b.className = 'stack-shell-btn px-2 py-1 rounded cursor-pointer ' +
-                (on ? 'bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold' : 'text-[var(--color-text-tertiary)]');
-            });
-            return;
-          }
-
-          var removeBtn = target.closest('[data-remove-stack]');
-          if (removeBtn) {
-            var rid = removeBtn.getAttribute('data-remove-stack');
-            state.stack = state.stack.filter(function (x) { return x !== rid; });
-            saveStack();
-            renderStackDrawer();
-            return;
-          }
-
-          var quickCopy = target.closest('[data-quick-copy]');
-          if (quickCopy) {
-            e.preventDefault();
-            e.stopPropagation();
-            var qid = quickCopy.getAttribute('data-quick-copy');
-            var qcomp = CATALOG_MAP[qid];
-            if (qcomp) {
-              copyText(buildSingleInstall(qcomp, 'workspace', 'powershell'), 'Copied PowerShell install for ' + qcomp.slug);
-            }
-            return;
-          }
-
-          var addStack = target.closest('[data-stack-add]');
-          if (addStack) {
-            e.preventDefault();
-            e.stopPropagation();
-            var sid = addStack.getAttribute('data-stack-add');
-            var sidx = state.stack.indexOf(sid);
-            if (sidx === -1) {
-              state.stack.push(sid);
-              showToast('Added to Antigravity Stack');
-            } else {
-              state.stack.splice(sidx, 1);
-              showToast('Removed from Stack');
-            }
-            saveStack();
-            return;
-          }
-
-          var copyCollection = target.closest('[data-collection-copy]');
-          if (copyCollection) {
-            var idsRaw = copyCollection.getAttribute('data-collection-copy') || '';
-            var colIds = idsRaw.split(',').filter(Boolean);
-            var script = buildStackInstallScript(colIds, 'workspace', 'powershell');
-            copyText(script, 'Copied Antigravity bundle install script (' + colIds.length + ' components)');
-            var labelEl = copyCollection.querySelector('.home-copy-label');
-            if (labelEl) {
-              labelEl.textContent = 'Copied!';
-              setTimeout(function () { labelEl.textContent = 'Copy'; }, 1600);
-            }
-            return;
-          }
-
-          var openComp = target.closest('[data-open-comp]');
-          if (openComp) {
-            e.preventDefault();
-            var oid = openComp.getAttribute('data-open-comp');
-            closeStackDrawer();
-            openComponentModal(oid);
-            return;
-          }
-
-          // Close modals on backdrop click
-          if (target.id === 'search-modal') closeSearchModal();
-          if (target.id === 'component-modal') closeComponentModal();
-          if (target.id === 'guide-modal') closeGuideModal();
-        });
-
-        // Adapt search shortcut badge to OS (CTRL + K on Windows/non-Mac, ⌘K on macOS)
-        (function () {
-          var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
-          var isMac = /mac|iphone|ipad|ipod/i.test(platform);
-          if (!isMac) {
-            document.querySelectorAll('[data-search-shortcut]').forEach(function (el) {
-              el.textContent = 'CTRL + K';
-            });
-          }
-        })();
-
-        // Keyboard shortcuts: Cmd/Ctrl+K and Escape
-        document.addEventListener('keydown', function (e) {
-          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
-            openSearchModal();
-          } else if (e.key === 'Escape') {
-            closeSearchModal();
-            closeComponentModal();
-            closeStackDrawer();
-            closeGuideModal();
-            setMobileSidebar(false);
-          }
-        });
-
-        // Expose helpers for page-level scripts (like "+ Add Page to Stack" and full JSON shard loading)
-        window.__agyTemplates = {
-          basePrefix: BASE,
-          registerComponents: function (list) {
-            if (!Array.isArray(list)) return;
-            list.forEach(function (item) {
-              if (!CATALOG_MAP[item.id]) {
-                CATALOG.push(item);
-                CATALOG_MAP[item.id] = item;
-              }
-            });
-          },
-          addManyToStack: function (ids) {
-            var added = 0;
-            ids.forEach(function (id) {
-              if (CATALOG_MAP[id] && state.stack.indexOf(id) === -1) {
-                state.stack.push(id);
-                added++;
-              }
-            });
-            saveStack();
-            showToast(added > 0 ? 'Added ' + added + ' components to Antigravity Stack' : 'All visible components already in Stack');
-            openStackDrawer();
-          },
-          openComponent: openComponentModal,
-        };
-
-        updateStackBadges();
-
-        // Global ryzone.de Page-Load & Scroll-Reveal Engine (heroRise + IntersectionObserver .reveal + sticky header depth)
-        (function () {
-          var mainScroller = document.getElementById('main-content');
-          var siteHeader = document.getElementById('site-header');
-          if (mainScroller && siteHeader) {
-            var syncHeaderScroll = function () {
-              siteHeader.classList.toggle('is-scrolled', mainScroller.scrollTop > 8);
-            };
-            mainScroller.addEventListener('scroll', syncHeaderScroll, { passive: true });
-            syncHeaderScroll();
-          }
-
-          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          var revealTargets = Array.prototype.slice.call(
-            document.querySelectorAll('#main-content section, #main-content footer, #catalog-cards-grid > [data-comp-card]')
-          );
-
-          if (!revealTargets.length) return;
-          if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-            revealTargets.forEach(function (el) { el.setAttribute('data-visible', 'true'); });
-            return;
-          }
-
-          var rootRect = mainScroller ? mainScroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
-          var observer = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.setAttribute('data-visible', 'true');
-                  observer.unobserve(entry.target);
-                }
-              });
-            },
-            {
-              root: mainScroller || null,
-              threshold: 0.06,
-              rootMargin: '0px 0px -32px 0px',
-            }
-          );
-
-          var visibleIdx = 0;
-          revealTargets.forEach(function (el) {
-            el.classList.add('reveal');
-            var r = el.getBoundingClientRect();
-            var inInitialView = r.top < rootRect.bottom - 20;
-            if (inInitialView) {
-              el.style.setProperty('--reveal-delay', Math.min(visibleIdx * 55, 220) + 'ms');
-              el.setAttribute('data-reveal-ready', 'true');
-              visibleIdx++;
-              requestAnimationFrame(function () {
-                requestAnimationFrame(function () {
-                  el.setAttribute('data-visible', 'true');
-                });
-              });
-            } else {
-              el.setAttribute('data-reveal-ready', 'true');
-              observer.observe(el);
-            }
-          });
-        })();
-      })();
-    </script>
+    <script src="../scripts/dashboard.ts"></script>
   </body>
 </html>
