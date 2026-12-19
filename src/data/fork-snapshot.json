@@ -8,29 +8,29 @@
     "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
     "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
     "targetSite": "ryzone.de",
-    "syncedAt": "2026-12-17T14:46:14.287Z",
-    "sourceCommitSha": "f03154597224a79e3f1cc19b83858800702f60d2",
-    "sourceCommitShort": "f031545",
-    "sourceCommitDate": "2026-12-17T04:31:12Z",
+    "syncedAt": "2026-12-19T05:51:36.346Z",
+    "sourceCommitSha": "a9c0cda8aae4fde060f2dfd715767341eda1188f",
+    "sourceCommitShort": "a9c0cda",
+    "sourceCommitDate": "2026-12-18T17:26:07Z",
     "repoStats": {
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
-      "watchers": 1,
+      "watchers": 2,
       "openIssues": 0,
-      "pushedAt": "2026-12-17T06:45:50Z"
+      "pushedAt": "2026-12-19T00:42:30Z"
     },
     "cronSchedule": "0 2 * * * (Europe/Berlin)",
-    "totalComponents": 2167,
+    "totalComponents": 2172,
     "totalUniqueCategories": 107,
     "counts": {
-      "skills": 1033,
+      "skills": 1034,
       "agents": 424,
       "commands": 288,
       "settings": 90,
       "hooks": 66,
-      "mcps": 197,
+      "mcps": 200,
       "mods": 54,
-      "plugins": 15
+      "plugins": 16
     },
     "endpoints": {
       "manifest": "/catalog/manifest.json",
@@ -2882,23 +2882,6 @@
         "fileContent": "{\n  \"name\": \"git-sidebar\",\n  \"displayName\": \"Git Sidebar\",\n  \"description\": \"A lazygit-style side pane: every worktree of the repository and its local branches as rows you click. A worktree row moves the session there with /cd; a branch row shows its last commits and offers switch (clean tree only) or open worktree. Docked floor to ceiling beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/git-sidebar/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/git-sidebar\"\n  }\n}"
       },
       {
-        "id": "mods/productivity/jev-skill-typeahead",
-        "slug": "jev-skill-typeahead",
-        "name": "Jev Skill Typeahead",
-        "type": "mods",
-        "category": "productivity",
-        "description": "Shows, while you type, the skills and subagents Gemini will probably call for your prompt: reads the draft on every edit and lists them in the band above the prompt, ranked by keyword match (English or Spanish). When you pause, Jev (TypeSafe's decision model) decides which one will be called and the band marks it. Slash commands are left out, since you run those yourself. Without a Jev key it stays on the instant local match.",
-        "downloads": 0,
-        "author": "antigravity-templates",
-        "repoPath": "cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
-        "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/jev-skill-typeahead/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/jev-skill-typeahead/plugin.json",
-        "fileContent": "{\n  \"name\": \"jev-skill-typeahead\",\n  \"displayName\": \"Jev Skill Typeahead\",\n  \"description\": \"Shows, while you type, the skills and subagents Gemini will probably call for your prompt: reads the draft on every edit and lists them in the band above the prompt, ranked by keyword match (English or Spanish). When you pause, Jev (TypeSafe's decision model) decides which one will be called and the band marks it. Slash commands are left out, since you run those yourself. Without a Jev key it stays on the instant local match.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/jev-skill-typeahead\"\n  }\n}"
-      },
-      {
         "id": "mods/security/human-gate",
         "slug": "human-gate",
         "name": "Human Gate",
@@ -2914,6 +2897,23 @@
         "workspacePath": ".agents/plugins/human-gate/plugin.json",
         "globalPath": "~/.gemini/config/plugins/human-gate/plugin.json",
         "fileContent": "{\n  \"name\": \"human-gate\",\n  \"displayName\": \"Human Gate\",\n  \"description\": \"Holds irreversible tool calls (deploy, publish, push to main, money, outbound messages, destructive SQL) for a person, so auto mode and allow rules cannot approve them, and lets read-only calls through without a prompt.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/human-gate/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/human-gate\"\n  }\n}"
+      },
+      {
+        "id": "mods/productivity/jev-skill-typeahead",
+        "slug": "jev-skill-typeahead",
+        "name": "Jev Skill Typeahead",
+        "type": "mods",
+        "category": "productivity",
+        "description": "Shows, while you type, the skills and subagents Gemini will probably call for your prompt: reads the draft on every edit and lists them in the band above the prompt, ranked by keyword match (English or Spanish). When you pause, Jev (TypeSafe's decision model) decides which one will be called and the band marks it. Slash commands are left out, since you run those yourself. Without a Jev key it stays on the instant local match.",
+        "downloads": 0,
+        "author": "antigravity-templates",
+        "repoPath": "cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
+        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/jev-skill-typeahead/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/jev-skill-typeahead/plugin.json",
+        "fileContent": "{\n  \"name\": \"jev-skill-typeahead\",\n  \"displayName\": \"Jev Skill Typeahead\",\n  \"description\": \"Shows, while you type, the skills and subagents Gemini will probably call for your prompt: reads the draft on every edit and lists them in the band above the prompt, ranked by keyword match (English or Spanish). When you pause, Jev (TypeSafe's decision model) decides which one will be called and the band marks it. Slash commands are left out, since you run those yourself. Without a Jev key it stays on the instant local match.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/jev-skill-typeahead\"\n  }\n}"
       },
       {
         "id": "mods/ui/live-preview",
@@ -3314,7 +3314,7 @@
         "name": "Hushout",
         "type": "plugins",
         "category": "security",
-        "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Gemini sees it. Warns when a failed tool call exposed a secret.",
+        "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Gemini sees it, blocks prompts that contain secrets or attach secret files, asks before redaction markers are written to files, and warns when a failed tool call exposed a secret. Local-only, no network.",
         "downloads": 0,
         "author": "Nivethan Karalasingam",
         "repoPath": "cli-tool/components/plugins/security/hushout/source.json",
@@ -3323,7 +3323,7 @@
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/hushout/plugin.json",
         "globalPath": "~/.gemini/config/plugins/hushout/plugin.json",
-        "fileContent": "{\n  \"name\": \"hushout\",\n  \"displayName\": \"Hushout\",\n  \"description\": \"Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Gemini sees it. Warns when a failed tool call exposed a secret.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/security/hushout/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/hushout\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"hushout\",\n  \"displayName\": \"Hushout\",\n  \"description\": \"Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Gemini sees it, blocks prompts that contain secrets or attach secret files, asks before redaction markers are written to files, and warns when a failed tool call exposed a secret. Local-only, no network.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/security/hushout/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/hushout\"\n  }\n}"
       },
       {
         "id": "plugins/productivity/nextshift",
@@ -3341,6 +3341,23 @@
         "workspacePath": ".agents/plugins/nextshift/plugin.json",
         "globalPath": "~/.gemini/config/plugins/nextshift/plugin.json",
         "fileContent": "{\n  \"name\": \"nextshift\",\n  \"displayName\": \"Nextshift\",\n  \"description\": \"Hand over between Antigravity sessions like a shift change: a small state file in your repo, a resume briefing at session start, and checkpoints before limits, compaction or exit.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/nextshift/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/nextshift\"\n  }\n}"
+      },
+      {
+        "id": "plugins/design/openclips",
+        "slug": "openclips",
+        "name": "Openclips",
+        "type": "plugins",
+        "category": "design",
+        "description": "Produce brand-consistent videos, short-form reels, thumbnails, static posts, and carousels in any language via the 9-tool OpenClips MCP server with exact upfront cost estimates and OpenClips Memory self-improvement.",
+        "downloads": 0,
+        "author": "OpenClips",
+        "repoPath": "cli-tool/components/plugins/design/openclips/source.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/design/openclips/source.json",
+        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/design/openclips/source.json",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/openclips/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/openclips/plugin.json",
+        "fileContent": "{\n  \"name\": \"openclips\",\n  \"displayName\": \"Openclips\",\n  \"description\": \"Produce brand-consistent videos, short-form reels, thumbnails, static posts, and carousels in any language via the 9-tool OpenClips MCP server with exact upfront cost estimates and OpenClips Memory self-improvement.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/design/openclips/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/openclips\"\n  }\n}"
       },
       {
         "id": "plugins/finance/senpi-agent",
