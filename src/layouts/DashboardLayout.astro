@@ -65,6 +65,9 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         var html = document.documentElement;
         html.classList.remove('light', 'dark');
         html.classList.add(theme);
+        if (localStorage.getItem('agy-templates-sidebar-collapsed') === 'true' && window.innerWidth >= 768) {
+          html.classList.add('sidebar-is-collapsed');
+        }
       })();
     </script>
     <style is:inline>
@@ -74,18 +77,15 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         z-index: 300;
         display: grid;
         place-items: center;
-        background: radial-gradient(ellipse 70% 60% at 50% 45%, #161a16 0%, #0d0e0d 100%);
+        background: radial-gradient(ellipse 70% 60% at 50% 45%, #151915 0%, #101110 100%);
         opacity: 1;
-        transition:
-          opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
-          transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1);
       }
       html.light #boot-loader {
-        background: radial-gradient(ellipse 70% 60% at 50% 45%, #f6faf6 0%, #eaf0ea 100%);
+        background: radial-gradient(ellipse 70% 60% at 50% 45%, #ffffff 0%, #f6f8f6 100%);
       }
       #boot-loader.is-exiting {
         opacity: 0;
-        transform: scale(1.03);
         pointer-events: none;
       }
       .boot-loader-grid {

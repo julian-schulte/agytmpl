@@ -50,10 +50,8 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
 
   const dismiss = (immediate: boolean) => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const inner = bootLoader.querySelector<HTMLElement>('.boot-loader-inner');
-    const innerOpacity = inner ? parseFloat(window.getComputedStyle(inner).opacity) : 0;
 
-    if (immediate || prefersReduced || innerOpacity < 0.05) {
+    if (immediate || prefersReduced) {
       bootLoader.remove();
       return;
     }
@@ -69,7 +67,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       if (ev.target === bootLoader && ev.propertyName === 'opacity') remove();
     });
     bootLoader.classList.add('is-exiting');
-    window.setTimeout(remove, 360);
+    window.setTimeout(remove, 340);
   };
 
   if (previewMode === 'skeleton') {
@@ -413,12 +411,21 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
     if (savedCol && window.innerWidth >= 768) {
       sidebar.dataset.collapsed = 'true';
       document.body.classList.add('sidebar-is-collapsed');
+      document.documentElement.classList.add('sidebar-is-collapsed');
       applySidebarToggleA11y(true);
+    } else {
+      document.documentElement.classList.remove('sidebar-is-collapsed');
     }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.documentElement.classList.add('is-ready');
+      });
+    });
     sidebarToggle.addEventListener('click', () => {
       const next = sidebar.dataset.collapsed !== 'true';
       sidebar.dataset.collapsed = next ? 'true' : 'false';
       document.body.classList.toggle('sidebar-is-collapsed', next);
+      document.documentElement.classList.toggle('sidebar-is-collapsed', next);
       applySidebarToggleA11y(next);
       try {
         localStorage.setItem(SIDEBAR_KEY, String(next));

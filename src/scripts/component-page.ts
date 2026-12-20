@@ -342,71 +342,58 @@ function renderDiagonalBackdrop(comp: ClientCatalogItem) {
     delayMs: number;
     offset: number;
   }> = [
-    { kind: 'display', dir: 'fwd', speed: 0.14, baseShift: '-12%', delayMs: 0, offset: 0 },
-    { kind: 'code', dir: 'rev', speed: -0.2, baseShift: '-18%', delayMs: 60, offset: 0 },
-    { kind: 'display', dir: 'rev', speed: -0.12, baseShift: '-16%', delayMs: 120, offset: 2 },
-    { kind: 'code', dir: 'fwd', speed: 0.22, baseShift: '-14%', delayMs: 180, offset: 4 },
-    { kind: 'display', dir: 'fwd', speed: 0.15, baseShift: '-10%', delayMs: 240, offset: 4 },
-    { kind: 'code', dir: 'rev', speed: -0.18, baseShift: '-20%', delayMs: 300, offset: 8 },
+    { kind: 'display', dir: 'fwd', speed: 0.14, baseShift: '-160px', delayMs: 0, offset: 0 },
+    { kind: 'code', dir: 'rev', speed: -0.2, baseShift: '-240px', delayMs: 60, offset: 0 },
+    { kind: 'display', dir: 'rev', speed: -0.12, baseShift: '-200px', delayMs: 120, offset: 2 },
+    { kind: 'code', dir: 'fwd', speed: 0.22, baseShift: '-280px', delayMs: 180, offset: 4 },
+    { kind: 'display', dir: 'fwd', speed: 0.15, baseShift: '-140px', delayMs: 240, offset: 4 },
+    { kind: 'code', dir: 'rev', speed: -0.18, baseShift: '-220px', delayMs: 300, offset: 8 },
   ];
 
-  const existingMovers = plane.querySelectorAll<HTMLElement>('.agy-skill-bg-mover');
-  const alreadyInitialized = existingMovers.length === laneSpecs.length;
+  // Render the diagonal backdrop exactly ONCE so it never shifts or snaps mid-load
+  if (plane.dataset.rendered === 'true') return;
+  plane.dataset.rendered = 'true';
 
-  const updateLaneContents = () => {
-    laneSpecs.forEach((lane, idx) => {
-      let segment = '';
-      if (lane.kind === 'display') {
-        const items: string[] = [];
-        for (let i = 0; i < 6; i++) {
-          const tok = displayTokens[(lane.offset + i) % displayTokens.length];
-          items.push(`<span>${escapeHtml(tok)}</span><span class="agy-bg-sep">//</span>`);
-        }
-        segment = items.join('');
-      } else {
-        const items: string[] = [];
-        for (let i = 0; i < 5; i++) {
-          const line = codeLines[(lane.offset + i) % codeLines.length];
-          items.push(
-            `<span><span class="agy-bg-dim">&gt; </span>${escapeHtml(line)}</span><span class="agy-bg-dim">///</span>`,
-          );
-        }
-        segment = items.join('');
+  laneSpecs.forEach((lane) => {
+    let segment = '';
+    if (lane.kind === 'display') {
+      const items: string[] = [];
+      for (let i = 0; i < 6; i++) {
+        const tok = displayTokens[(lane.offset + i) % displayTokens.length];
+        items.push(`<span>${escapeHtml(tok)}</span><span class="agy-bg-sep">//</span>`);
       }
-
-      const trackHtml =
-        `<div class="agy-skill-bg-track">${segment}</div>` +
-        `<div class="agy-skill-bg-track" aria-hidden="true">${segment}</div>`;
-
-      if (alreadyInitialized) {
-        existingMovers[idx].innerHTML = trackHtml;
-        return;
+      segment = items.join('');
+    } else {
+      const items: string[] = [];
+      for (let i = 0; i < 5; i++) {
+        const line = codeLines[(lane.offset + i) % codeLines.length];
+        items.push(
+          `<span><span class="agy-bg-dim">&gt; </span>${escapeHtml(line)}</span><span class="agy-bg-dim">///</span>`,
+        );
       }
+      segment = items.join('');
+    }
 
-      const cls = lane.kind === 'display' ? 'agy-skill-bg-display' : 'agy-skill-bg-code';
-      const laneEl = document.createElement('div');
-      laneEl.className = `agy-skill-bg-lane ${cls}`;
-      laneEl.dataset.dir = lane.dir;
-      laneEl.style.setProperty('--lane-delay', `${lane.delayMs}ms`);
+    const trackHtml =
+      `<div class="agy-skill-bg-track">${segment}</div>` +
+      `<div class="agy-skill-bg-track" aria-hidden="true">${segment}</div>`;
 
-      const moverEl = document.createElement('div');
-      moverEl.className = 'agy-skill-bg-mover';
-      moverEl.dataset.speed = String(lane.speed);
-      moverEl.style.setProperty('--base-shift', lane.baseShift);
-      moverEl.innerHTML = trackHtml;
+    const cls = lane.kind === 'display' ? 'agy-skill-bg-display' : 'agy-skill-bg-code';
+    const laneEl = document.createElement('div');
+    laneEl.className = `agy-skill-bg-lane ${cls}`;
+    laneEl.dataset.dir = lane.dir;
+    laneEl.style.setProperty('--lane-delay', `${lane.delayMs}ms`);
 
-      laneEl.appendChild(moverEl);
-      plane.appendChild(laneEl);
-    });
-  };
+    const moverEl = document.createElement('div');
+    moverEl.className = 'agy-skill-bg-mover';
+    moverEl.dataset.speed = String(lane.speed);
+    moverEl.style.setProperty('--base-shift', lane.baseShift);
+    moverEl.innerHTML = trackHtml;
 
-  if (alreadyInitialized) {
-    // Avoid mutating backdrop DOM mid-entrance transition
-    window.setTimeout(updateLaneContents, 950);
-    return;
-  }
+    laneEl.appendChild(moverEl);
+    plane.appendChild(laneEl);
+  });
 
-  updateLaneContents();
   // Double-rAF guarantees initial frame is committed before smooth intro transition begins
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {
@@ -766,7 +753,6 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     window.__agyTemplates?.registerComponents([comp]);
 
     renderHeader(comp);
-    renderDiagonalBackdrop(comp);
     renderSummaryAndHeroMeta(comp);
     renderInstallBox(comp);
     renderReadView(comp);
@@ -784,6 +770,11 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     const licenseFetch = fetchRepoLicense(comp);
     const gitAuthorFetch = needsGitAuthor ? fetchGitCommitAuthor(comp) : Promise.resolve(null);
 
+    // Wait briefly for live SKILL.md so diagonal backdrop renders ONCE with real code (zero post-load jump)
+    const backdropFallbackTimer = window.setTimeout(() => {
+      renderDiagonalBackdrop(comp);
+    }, 260);
+
     const [rawResult, aiSummary, repoLicense, commitAuthor] = await Promise.all([
       rawFetch,
       aiSummaryFetch,
@@ -791,6 +782,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
       gitAuthorFetch,
     ]);
 
+    window.clearTimeout(backdropFallbackTimer);
     preGeneratedSummary = aiSummary;
     gitCommitAuthor = commitAuthor;
     gitAuthorResolved = true;
@@ -803,12 +795,13 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
       comp.fileContent = rawResult.content;
       fallbackNotice?.classList.add('hidden');
       fallbackNotice?.classList.remove('flex');
-      renderDiagonalBackdrop(comp);
       renderInstallBox(comp);
     } else {
       fallbackNotice?.classList.remove('hidden');
       fallbackNotice?.classList.add('flex');
     }
+
+    renderDiagonalBackdrop(comp);
 
     if (rawResult.content || aiSummary) {
       renderSummaryAndHeroMeta(comp);
