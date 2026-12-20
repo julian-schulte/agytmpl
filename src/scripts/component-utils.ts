@@ -81,7 +81,11 @@ export function getComponentUrl(type: string, slug: string, basePrefix = ''): st
 export function getCanonicalShareUrl(type: string, slug: string, basePrefix = ''): string {
   const cleanType = encodeURIComponent(type);
   const cleanSlug = encodeURIComponent(slug);
-  if (typeof window === 'undefined' || basePrefix.replace(/\/+$/, '')) {
+  const cleanBase = basePrefix.replace(/\/+$/, '');
+  if (typeof window !== 'undefined' && window.location.hostname.toLowerCase() === 'staging.ryzone.de') {
+    return `${window.location.origin}${cleanBase}/${cleanType}/${cleanSlug}`;
+  }
+  if (typeof window === 'undefined' || cleanBase) {
     return `https://agytmpl.ryzone.de/${cleanType}/${cleanSlug}`;
   }
   return `${window.location.origin}/${cleanType}/${cleanSlug}`;
