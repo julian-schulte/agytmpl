@@ -703,10 +703,72 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     authorLink.classList.add('inline-flex');
   }
 
+  function updateComponentSeoMeta(comp: ClientCatalogItem) {
+    const displayName = formatAcronyms(comp.name);
+    const typeLabel = typeLabelMap[comp.type] || comp.type;
+    const pageTitle = `${displayName} — ${typeLabel} — AGY TEMPLATES`;
+    const canonical = `https://agytmpl.ryzone.de/${encodeURIComponent(comp.type)}/${encodeURIComponent(comp.slug)}`;
+    const cleanDesc = (comp.description || `Install ${displayName} for Antigravity & Gemini.`)
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 160);
+
+    document.title = pageTitle;
+
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.content = content;
+    };
+
+    setMeta('meta[name="description"]', 'name', 'description', cleanDesc);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', cleanDesc);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonical);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', cleanDesc);
+
+    let canonicalEl = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.rel = 'canonical';
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.href = canonical;
+
+    const ldId = 'comp-jsonld';
+    let ldEl = document.getElementById(ldId) as HTMLScriptElement | null;
+    if (!ldEl) {
+      ldEl = document.createElement('script');
+      ldEl.id = ldId;
+      ldEl.type = 'application/ld+json';
+      document.head.appendChild(ldEl);
+    }
+    ldEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareSourceCode',
+      name: displayName,
+      description: cleanDesc,
+      url: canonical,
+      codeRepository: sanitizeGithubUrl(comp.githubUrl),
+      programmingLanguage: comp.antigravityKind,
+      keywords: [comp.category, comp.type, comp.antigravityKind, 'Antigravity', 'Gemini'],
+      isPartOf: {
+        '@type': 'DataCatalog',
+        name: 'AGY TEMPLATES',
+        url: 'https://agytmpl.ryzone.de',
+      },
+    });
+  }
+
   function renderHeader(comp: ClientCatalogItem) {
     const displayName = formatAcronyms(comp.name);
     const typeLabel = typeLabelMap[comp.type] || comp.type;
-    document.title = `${displayName} — ${typeLabel} — AGY TEMPLATES`;
+    updateComponentSeoMeta(comp);
     syncSidebarHighlight(comp.type);
 
     const backLink = document.getElementById('comp-back-link') as HTMLAnchorElement | null;

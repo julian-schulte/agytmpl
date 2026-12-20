@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "agy-templates-bot"
           git config user.email "bot@ryzone.de"
-          git add public/catalog public/openapi.json src/data/fork-snapshot.json
+          git add public/catalog public/openapi.json public/llms.txt public/llms-full.txt public/sitemap.xml src/data/fork-snapshot.json
           git diff --cached --quiet || git commit -m "chore(sync): update Antigravity catalog (${{ steps.sync.outputs.commit_sha }})"
           git push
 

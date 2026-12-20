@@ -46,6 +46,65 @@ function formatEnglishTimestamp(iso: string): string {
 const lastUpdatedLabel = formatEnglishTimestamp(CATALOG_MANIFEST.syncedAt);
 const lastCommitShort = (CATALOG_MANIFEST as { sourceCommitShort?: string }).sourceCommitShort || '';
 const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoStats?.stars ?? 0;
+
+const rawRoutePath = Astro.url.pathname.replace(basePrefix, '') || '/';
+const cleanRoutePath = rawRoutePath === '/' ? '/' : rawRoutePath.replace(/\/+$/, '');
+const canonicalUrl = `${SITE_CONFIG.siteUrl}${cleanRoutePath}`;
+
+const structuredData = noindex
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE_CONFIG.siteUrl}/#website`,
+          name: SITE_CONFIG.brandName,
+          alternateName: 'Antigravity Templates',
+          url: SITE_CONFIG.siteUrl,
+          description: `Open registry of ${CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} Antigravity & Gemini skills, agents, commands, hooks, MCP servers, settings, mods, and plugins.`,
+          inLanguage: 'en',
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+              '@type': 'EntryPoint',
+              urlTemplate: `${SITE_CONFIG.siteUrl}/skills?q={search_term_string}`,
+            },
+            'query-input': 'required name=search_term_string',
+          },
+        },
+        {
+          '@type': 'DataCatalog',
+          '@id': `${SITE_CONFIG.siteUrl}/#catalog`,
+          name: 'AGY TEMPLATES — Antigravity & Gemini Component Registry',
+          url: SITE_CONFIG.siteUrl,
+          license: 'https://opensource.org/licenses/MIT',
+          isAccessibleForFree: true,
+          keywords: [
+            'Antigravity',
+            'Google Antigravity',
+            'Gemini',
+            'SKILL.md',
+            'AI agent skills',
+            'MCP servers',
+            'Antigravity hooks',
+            'Antigravity templates',
+          ],
+          dataset: [
+            {
+              '@type': 'Dataset',
+              name: 'Antigravity Skills Catalog',
+              url: `${SITE_CONFIG.siteUrl}/skills`,
+              distribution: {
+                '@type': 'DataDownload',
+                encodingFormat: 'application/json',
+                contentUrl: `${SITE_CONFIG.siteUrl}/catalog/skills.json`,
+              },
+            },
+          ],
+        },
+      ],
+    };
 ---
 
 <!doctype html>
@@ -55,7 +114,26 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
+    <meta name="theme-color" content="#101110" />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow, noarchive" />
+    ) : (
+      <>
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <link rel="alternate" type="text/plain" title="LLMs.txt" href={withBase('/llms.txt')} />
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
     <script is:inline>

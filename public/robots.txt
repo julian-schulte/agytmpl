@@ -1,5 +1,8 @@
 User-agent: *
+Allow: /
 Disallow: /imprint
 Disallow: /imprint/
 Disallow: /privacy
 Disallow: /privacy/
+
+Sitemap: https://agytmpl.ryzone.de/sitemap.xml
