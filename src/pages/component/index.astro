@@ -29,18 +29,6 @@ import { SITE_CONFIG, withBase } from '../../config/site';
         </a>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <a
-            id="comp-open-agy-btn"
-            href="antigravity://open"
-            class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg ry-btn-primary font-semibold transition-colors cursor-pointer shadow-[0_0_20px_var(--ry-green-glow)]"
-            title="Opens the Antigravity desktop app with a pre-filled install prompt (requires Antigravity installed)"
-          >
-            <svg width="15" height="15" viewBox="0 0 180 180" fill="currentColor" aria-hidden="true" class="shrink-0">
-              <path d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z" />
-            </svg>
-            <span>Open in Antigravity</span>
-          </a>
-
           <button
             type="button"
             id="comp-share-btn"
@@ -265,14 +253,38 @@ import { SITE_CONFIG, withBase } from '../../config/site';
             </p>
           </div>
 
-          <!-- Scope Switcher -->
-          <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
-            <button type="button" data-cp-scope="workspace" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
-              Workspace (.agents/)
-            </button>
-            <button type="button" data-cp-scope="global" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
-              Global (~/.gemini/config/)
-            </button>
+          <!-- Scope Switcher + Official "Open in Antigravity" Press Button -->
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <a
+              id="comp-open-agy-btn"
+              href="antigravity://open"
+              class="inline-flex items-center rounded-[6px] transition-transform duration-150 hover:-translate-y-[1px] hover:brightness-110 shrink-0"
+              title="Open in Antigravity with a pre-filled install prompt (requires Antigravity installed)"
+            >
+              <img
+                src={withBase('/brand/open_dark_32.svg')}
+                alt="Open in Antigravity"
+                width="168"
+                height="32"
+                class="agy-open-btn-dark h-8 w-auto block"
+              />
+              <img
+                src={withBase('/brand/open_light_32.svg')}
+                alt="Open in Antigravity"
+                width="168"
+                height="32"
+                class="agy-open-btn-light h-8 w-auto"
+              />
+            </a>
+
+            <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
+              <button type="button" data-cp-scope="workspace" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
+                Workspace (.agents/)
+              </button>
+              <button type="button" data-cp-scope="global" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
+                Global (~/.gemini/config/)
+              </button>
+            </div>
           </div>
         </div>
 

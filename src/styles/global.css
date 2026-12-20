@@ -890,6 +890,18 @@ html.light .skel::after {
   transition: transform 340ms var(--ease-expo);
 }
 
+.agy-open-btn-light {
+  display: none;
+}
+
+html.light .agy-open-btn-dark {
+  display: none;
+}
+
+html.light .agy-open-btn-light {
+  display: block;
+}
+
 .agy-summary-card[data-open="true"] .agy-summary-chevron {
   transform: rotate(180deg);
 }
