@@ -53,31 +53,112 @@ function extractFrontmatterAuthor(rawContent?: string): string {
   return nested ? nested[1].trim() : '';
 }
 
-function resolveAuthorInfo(comp: ClientCatalogItem, rawContent?: string): { name: string; url: string } {
-  const rawName = (extractFrontmatterAuthor(rawContent) || comp.author || '').trim();
-  const displayName = rawName || 'antigravity-templates';
-  const normalized = displayName.toLowerCase();
+interface AuthorInfo {
+  name: string;
+  url: string;
+}
+
+const GENERIC_AUTHORS = new Set(['', 'antigravity-templates', 'claude-code-templates']);
+
+function getExplicitAuthorName(comp: ClientCatalogItem, rawContent?: string): string {
+  const fmAuthor = extractFrontmatterAuthor(rawContent);
+  if (fmAuthor && !GENERIC_AUTHORS.has(fmAuthor.toLowerCase())) return fmAuthor;
+  const catAuthor = (comp.author || '').trim();
+  if (catAuthor && !GENERIC_AUTHORS.has(catAuthor.toLowerCase())) return catAuthor;
+  return '';
+}
+
+function buildAuthorInfo(displayName: string, fallbackGithubUrl?: string): AuthorInfo {
+  const cleanName = displayName.trim() || 'antigravity-templates';
+  const normalized = cleanName.toLowerCase();
 
   if (KNOWN_GITHUB_AUTHORS[normalized]) {
-    return { name: displayName, url: KNOWN_GITHUB_AUTHORS[normalized] };
+    return { name: cleanName, url: KNOWN_GITHUB_AUTHORS[normalized] };
   }
 
-  const explicitUrl = displayName.match(/https:\/\/github\.com\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)?/i);
+  const explicitUrl = cleanName.match(/https:\/\/github\.com\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)?/i);
   if (explicitUrl) {
-    return { name: displayName, url: sanitizeGithubUrl(explicitUrl[0]) };
+    return { name: cleanName, url: sanitizeGithubUrl(explicitUrl[0]) };
   }
 
-  const repoRef = displayName.match(/\(([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\)/);
+  const repoRef = cleanName.match(/\(([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\)/);
   if (repoRef) {
-    return { name: displayName, url: sanitizeGithubUrl(`https://github.com/${repoRef[1]}`) };
+    return { name: cleanName, url: sanitizeGithubUrl(`https://github.com/${repoRef[1]}`) };
   }
 
-  const strippedHandle = displayName.replace(/^@/, '');
+  const strippedHandle = cleanName.replace(/^@/, '');
   if (/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(strippedHandle)) {
-    return { name: displayName, url: `https://github.com/${encodeURIComponent(strippedHandle)}` };
+    return { name: cleanName, url: `https://github.com/${encodeURIComponent(strippedHandle)}` };
   }
 
-  return { name: displayName, url: sanitizeGithubUrl(comp.githubUrl) };
+  return { name: cleanName, url: sanitizeGithubUrl(fallbackGithubUrl) };
+}
+
+function extractRepoPathFromRawUrl(rawUrl?: string): string | null {
+  if (!isAllowedRawUrl(rawUrl)) return null;
+  const m = rawUrl.match(/^https:\/\/raw\.githubusercontent\.com\/julian-schulte\/antigravity-templates\/[^/]+\/(.+)$/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+async function fetchGitCommitAuthor(comp: ClientCatalogItem): Promise<AuthorInfo | null> {
+  const repoPath = extractRepoPathFromRawUrl(comp.rawUrl);
+  if (!repoPath) return null;
+
+  const cacheKey = `agy-git-author:${repoPath}`;
+  try {
+    const cached = sessionStorage.getItem(cacheKey);
+    if (cached) {
+      const parsed = JSON.parse(cached) as AuthorInfo;
+      if (parsed?.name && parsed?.url) return parsed;
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  try {
+    const apiUrl =
+      'https://api.github.com/repos/julian-schulte/antigravity-templates/commits?path=' +
+      encodeURIComponent(repoPath) +
+      '&per_page=10';
+    const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) return null;
+
+    const commits = (await res.json()) as Array<{
+      author?: { login?: string; html_url?: string } | null;
+      commit?: { author?: { name?: string } };
+    }>;
+    if (!Array.isArray(commits) || !commits.length) return null;
+
+    // Prefer the earliest non-bot GitHub user commit that added the file
+    const humanCommits = commits.filter(
+      (c) => c.author?.login && !/\[bot\]$/i.test(c.author.login),
+    );
+    const chosen =
+      (humanCommits.length ? humanCommits[humanCommits.length - 1] : null) ||
+      commits[commits.length - 1];
+
+    const login = chosen?.author?.login?.trim();
+    const fallbackName = chosen?.commit?.author?.name?.trim();
+    const resolved: AuthorInfo | null = login
+      ? {
+          name: login,
+          url: sanitizeGithubUrl(chosen.author?.html_url || `https://github.com/${encodeURIComponent(login)}`),
+        }
+      : fallbackName
+        ? buildAuthorInfo(fallbackName, comp.githubUrl)
+        : null;
+
+    if (resolved) {
+      try {
+        sessionStorage.setItem(cacheKey, JSON.stringify(resolved));
+      } catch {
+        // ignore storage quota
+      }
+    }
+    return resolved;
+  } catch {
+    return null;
+  }
 }
 
 async function fetchRepoLicense(comp: ClientCatalogItem): Promise<RepoLicense | null> {
@@ -166,6 +247,8 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
   let activeShell: ShellKind = detectDefaultShell();
   let activeReadMode: ReadMode = 'rendered';
   let activeLicense: RepoLicense | null = null;
+  let gitCommitAuthor: AuthorInfo | null = null;
+  let gitAuthorResolved = false;
 
   const typeLabelMap: Record<string, string> = {
     skills: 'Skills',
@@ -398,7 +481,23 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     const authorLink = document.getElementById('comp-author-link') as HTMLAnchorElement | null;
     const authorName = document.getElementById('comp-author-name');
     if (!authorLink || !authorName) return;
-    const info = resolveAuthorInfo(comp, comp.fileContent);
+
+    const explicit = getExplicitAuthorName(comp, comp.fileContent);
+    let info: AuthorInfo | null = null;
+    if (explicit) {
+      info = buildAuthorInfo(explicit, comp.githubUrl);
+    } else if (gitCommitAuthor) {
+      info = gitCommitAuthor;
+    } else if (gitAuthorResolved) {
+      info = buildAuthorInfo(comp.author || 'antigravity-templates', comp.githubUrl);
+    }
+
+    if (!info) {
+      authorLink.classList.add('hidden');
+      authorLink.classList.remove('inline-flex');
+      return;
+    }
+
     authorLink.href = info.url;
     authorLink.title = `${info.name} on GitHub`;
     authorName.textContent = info.name;
@@ -464,7 +563,9 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     loadingEl?.classList.add('hidden');
     bodyEl?.classList.remove('hidden');
 
-    // Fetch full live Markdown / JSON and optional sibling license file from GitHub in parallel
+    // Fetch live Markdown / JSON, optional sibling license, and Git commit author (when needed) in parallel
+    const needsGitAuthor = !getExplicitAuthorName(comp, comp.fileContent);
+
     const rawFetch = isAllowedRawUrl(comp.rawUrl)
       ? fetch(comp.rawUrl)
           .then((res) => (res.ok ? res.text() : null))
@@ -472,15 +573,24 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
       : Promise.resolve(null);
 
     const licenseFetch = fetchRepoLicense(comp);
+    const gitAuthorFetch = needsGitAuthor ? fetchGitCommitAuthor(comp) : Promise.resolve(null);
 
-    const [rawTxt, repoLicense] = await Promise.all([rawFetch, licenseFetch]);
+    const [rawTxt, repoLicense, commitAuthor] = await Promise.all([
+      rawFetch,
+      licenseFetch,
+      gitAuthorFetch,
+    ]);
+
+    gitCommitAuthor = commitAuthor;
+    gitAuthorResolved = true;
 
     if (rawTxt) {
       comp.fileContent = convertToAntigravity(comp, rawTxt);
-      renderAuthorBadge(comp);
       renderSummaryAndHeroMeta(comp);
       renderInstallBox(comp);
     }
+
+    renderAuthorBadge(comp);
 
     if (repoLicense) {
       activeLicense = repoLicense;
