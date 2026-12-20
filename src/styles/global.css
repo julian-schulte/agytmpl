@@ -1395,15 +1395,31 @@ html.light .agy-open-btn-light {
   display: flex;
   width: max-content;
   white-space: nowrap;
-  will-change: transform;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 1.55s var(--ease-expo) var(--lane-delay, 0ms),
+    opacity 1.25s var(--ease-expo) var(--lane-delay, 0ms);
 }
 
 .agy-skill-bg-lane[data-dir="fwd"] {
-  animation: agyBgDriftFwd var(--lane-dur, 72s) linear infinite;
+  transform: translate3d(-96px, 0, 0);
 }
 
 .agy-skill-bg-lane[data-dir="rev"] {
-  animation: agyBgDriftRev var(--lane-dur, 84s) linear infinite;
+  transform: translate3d(96px, 0, 0);
+}
+
+.agy-skill-bg[data-ready="true"] .agy-skill-bg-lane {
+  opacity: var(--lane-opacity, 0.08);
+  transform: translate3d(0, 0, 0);
+}
+
+.agy-skill-bg-mover {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(calc(var(--base-shift, -14%) + var(--scroll-x, 0px)), 0, 0);
 }
 
 .agy-skill-bg-track {
@@ -1414,6 +1430,7 @@ html.light .agy-open-btn-light {
 }
 
 .agy-skill-bg-display {
+  --lane-opacity: 0.072;
   font-family: var(--font-display);
   font-size: clamp(68px, 8.6vw, 132px);
   font-weight: 700;
@@ -1421,7 +1438,6 @@ html.light .agy-open-btn-light {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ry-green);
-  opacity: 0.072;
   filter: blur(2.6px);
   text-shadow: 0 0 38px rgba(0, 254, 0, 0.42);
 }
@@ -1432,13 +1448,13 @@ html.light .agy-open-btn-light {
 }
 
 .agy-skill-bg-code {
+  --lane-opacity: 0.115;
   font-family: var(--font-mono);
   font-size: clamp(14px, 1.35vw, 19px);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.04em;
   color: var(--ry-green);
-  opacity: 0.115;
   filter: blur(0.85px);
   text-shadow: 0 0 18px rgba(0, 254, 0, 0.36);
 }
@@ -1448,12 +1464,12 @@ html.light .agy-open-btn-light {
 }
 
 html.light .agy-skill-bg-display {
-  opacity: 0.06;
+  --lane-opacity: 0.06;
   text-shadow: none;
 }
 
 html.light .agy-skill-bg-code {
-  opacity: 0.09;
+  --lane-opacity: 0.09;
   text-shadow: none;
 }
 
@@ -1481,27 +1497,13 @@ html.light .agy-skill-bg-vignette {
   mix-blend-mode: overlay;
 }
 
-@keyframes agyBgDriftFwd {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes agyBgDriftRev {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .agy-skill-bg-lane[data-dir="fwd"],
-  .agy-skill-bg-lane[data-dir="rev"] {
-    animation: none !important;
+  .agy-skill-bg-lane {
+    opacity: var(--lane-opacity, 0.08) !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .agy-skill-bg-mover {
+    transform: translate3d(var(--base-shift, -14%), 0, 0) !important;
   }
 }

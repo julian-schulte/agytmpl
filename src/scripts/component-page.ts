@@ -287,58 +287,128 @@ function extractBackdropLines(comp: ClientCatalogItem): {
   return { displayTokens, codeLines };
 }
 
+let backdropScrollBound = false;
+let backdropTargetScroll = 0;
+let backdropCurrentScroll = 0;
+let backdropRafId = 0;
+
+function bindBackdropScrollParallax() {
+  if (backdropScrollBound) return;
+  backdropScrollBound = true;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+  const scroller = document.getElementById('main-content');
+  const readScroll = () => (scroller ? scroller.scrollTop : window.scrollY || 0);
+
+  const step = () => {
+    const diff = backdropTargetScroll - backdropCurrentScroll;
+    if (Math.abs(diff) < 0.25) {
+      backdropCurrentScroll = backdropTargetScroll;
+      backdropRafId = 0;
+    } else {
+      backdropCurrentScroll += diff * 0.12;
+      backdropRafId = window.requestAnimationFrame(step);
+    }
+
+    document.querySelectorAll<HTMLElement>('.agy-skill-bg-mover').forEach((el) => {
+      const speed = Number(el.dataset.speed || 0);
+      const shift = Math.max(-520, Math.min(520, backdropCurrentScroll * speed));
+      el.style.setProperty('--scroll-x', `${shift.toFixed(2)}px`);
+    });
+  };
+
+  const onScroll = () => {
+    backdropTargetScroll = readScroll();
+    if (!backdropRafId) {
+      backdropRafId = window.requestAnimationFrame(step);
+    }
+  };
+
+  scroller?.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
 function renderDiagonalBackdrop(comp: ClientCatalogItem) {
   const stage = document.getElementById('comp-bg-stage');
   const plane = document.getElementById('comp-bg-plane');
   if (!stage || !plane) return;
 
   const { displayTokens, codeLines } = extractBackdropLines(comp);
-  const laneSpecs: Array<{ kind: 'display' | 'code'; dir: 'fwd' | 'rev'; dur: number; offset: number }> = [
-    { kind: 'display', dir: 'fwd', dur: 88, offset: 0 },
-    { kind: 'code', dir: 'rev', dur: 64, offset: 0 },
-    { kind: 'display', dir: 'rev', dur: 96, offset: 2 },
-    { kind: 'code', dir: 'fwd', dur: 58, offset: 4 },
-    { kind: 'display', dir: 'fwd', dur: 82, offset: 4 },
-    { kind: 'code', dir: 'rev', dur: 68, offset: 8 },
-    { kind: 'display', dir: 'rev', dur: 92, offset: 1 },
-    { kind: 'code', dir: 'fwd', dur: 62, offset: 12 },
+  const laneSpecs: Array<{
+    kind: 'display' | 'code';
+    dir: 'fwd' | 'rev';
+    speed: number;
+    baseShift: string;
+    delayMs: number;
+    offset: number;
+  }> = [
+    { kind: 'display', dir: 'fwd', speed: 0.14, baseShift: '-12%', delayMs: 0, offset: 0 },
+    { kind: 'code', dir: 'rev', speed: -0.2, baseShift: '-18%', delayMs: 55, offset: 0 },
+    { kind: 'display', dir: 'rev', speed: -0.11, baseShift: '-16%', delayMs: 110, offset: 2 },
+    { kind: 'code', dir: 'fwd', speed: 0.24, baseShift: '-14%', delayMs: 165, offset: 4 },
+    { kind: 'display', dir: 'fwd', speed: 0.16, baseShift: '-10%', delayMs: 220, offset: 4 },
+    { kind: 'code', dir: 'rev', speed: -0.18, baseShift: '-20%', delayMs: 275, offset: 8 },
+    { kind: 'display', dir: 'rev', speed: -0.13, baseShift: '-15%', delayMs: 330, offset: 1 },
+    { kind: 'code', dir: 'fwd', speed: 0.21, baseShift: '-12%', delayMs: 385, offset: 12 },
   ];
 
-  const html = laneSpecs
-    .map((lane) => {
-      let segment = '';
-      if (lane.kind === 'display') {
-        const items: string[] = [];
-        for (let i = 0; i < 6; i++) {
-          const tok = displayTokens[(lane.offset + i) % displayTokens.length];
-          items.push(
-            `<span>${escapeHtml(tok)}</span><span class="agy-bg-sep">//</span>`,
-          );
-        }
-        segment = items.join('');
-      } else {
-        const items: string[] = [];
-        for (let i = 0; i < 5; i++) {
-          const line = codeLines[(lane.offset + i) % codeLines.length];
-          items.push(
-            `<span><span class="agy-bg-dim">&gt; </span>${escapeHtml(line)}</span><span class="agy-bg-dim">///</span>`,
-          );
-        }
-        segment = items.join('');
+  const existingMovers = plane.querySelectorAll<HTMLElement>('.agy-skill-bg-mover');
+  const alreadyInitialized = existingMovers.length === laneSpecs.length;
+
+  laneSpecs.forEach((lane, idx) => {
+    let segment = '';
+    if (lane.kind === 'display') {
+      const items: string[] = [];
+      for (let i = 0; i < 6; i++) {
+        const tok = displayTokens[(lane.offset + i) % displayTokens.length];
+        items.push(`<span>${escapeHtml(tok)}</span><span class="agy-bg-sep">//</span>`);
       }
+      segment = items.join('');
+    } else {
+      const items: string[] = [];
+      for (let i = 0; i < 5; i++) {
+        const line = codeLines[(lane.offset + i) % codeLines.length];
+        items.push(
+          `<span><span class="agy-bg-dim">&gt; </span>${escapeHtml(line)}</span><span class="agy-bg-dim">///</span>`,
+        );
+      }
+      segment = items.join('');
+    }
 
-      const cls = lane.kind === 'display' ? 'agy-skill-bg-display' : 'agy-skill-bg-code';
-      return (
-        `<div class="agy-skill-bg-lane ${cls}" data-dir="${lane.dir}" style="--lane-dur:${lane.dur}s">` +
-        `<div class="agy-skill-bg-track">${segment}</div>` +
-        `<div class="agy-skill-bg-track" aria-hidden="true">${segment}</div>` +
-        `</div>`
-      );
-    })
-    .join('');
+    const trackHtml =
+      `<div class="agy-skill-bg-track">${segment}</div>` +
+      `<div class="agy-skill-bg-track" aria-hidden="true">${segment}</div>`;
 
-  plane.innerHTML = html;
-  stage.dataset.ready = 'true';
+    if (alreadyInitialized) {
+      // Seamless text swap once live SKILL.md arrives without re-running entrance animation
+      existingMovers[idx].innerHTML = trackHtml;
+      return;
+    }
+
+    const cls = lane.kind === 'display' ? 'agy-skill-bg-display' : 'agy-skill-bg-code';
+    const laneEl = document.createElement('div');
+    laneEl.className = `agy-skill-bg-lane ${cls}`;
+    laneEl.dataset.dir = lane.dir;
+    laneEl.style.setProperty('--lane-delay', `${lane.delayMs}ms`);
+
+    const moverEl = document.createElement('div');
+    moverEl.className = 'agy-skill-bg-mover';
+    moverEl.dataset.speed = String(lane.speed);
+    moverEl.style.setProperty('--base-shift', lane.baseShift);
+    moverEl.innerHTML = trackHtml;
+
+    laneEl.appendChild(moverEl);
+    plane.appendChild(laneEl);
+  });
+
+  if (!alreadyInitialized) {
+    // Trigger one-time staggered entrance animation on next paint
+    window.requestAnimationFrame(() => {
+      stage.dataset.ready = 'true';
+    });
+  }
+
+  bindBackdropScrollParallax();
 }
 
 function renderWAnswerHtml(answer: WQuestionAnswer): string {
