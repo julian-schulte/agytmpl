@@ -6,6 +6,7 @@ export interface ClientCatalogItem {
   category: string;
   description: string;
   author?: string;
+  license?: string;
   downloads?: number;
   antigravityKind: string;
   workspacePath: string;
@@ -98,6 +99,64 @@ export function isAllowedRawUrl(url?: string): url is string {
   } catch {
     return false;
   }
+}
+
+export function deriveDashboardCacheFallbackUrl(rawUrl?: string): string | null {
+  if (!isAllowedRawUrl(rawUrl)) return null;
+  const m = rawUrl.match(
+    /^(https:\/\/raw\.githubusercontent\.com\/julian-schulte\/antigravity-templates\/[^/]+)\/cli-tool\/components\/([^/]+)\/(.+)$/,
+  );
+  if (!m) return null;
+  const [, prefix, type, rest] = m;
+  const cleanRest = rest
+    .replace(/\/(?:SKILL|README)\.md$/i, '')
+    .replace(/\/source\.json$/i, '')
+    .replace(/\.(?:md|json)$/i, '');
+  if (!cleanRest) return null;
+  const candidate = `${prefix}/dashboard/public/component-content/${type}/${cleanRest}.json`;
+  return isAllowedRawUrl(candidate) ? candidate : null;
+}
+
+export function extractRawPayload(rawUrl: string, rawText: string): string {
+  if (!rawText) return '';
+  if (rawUrl.includes('/dashboard/public/component-content/')) {
+    try {
+      const parsed = JSON.parse(rawText) as { content?: unknown };
+      if (parsed && typeof parsed.content === 'string' && parsed.content.trim()) {
+        return parsed.content;
+      }
+    } catch {
+      // fall back to raw text
+    }
+  }
+  return rawText;
+}
+
+export async function fetchComponentRawContent(
+  comp: ClientCatalogItem,
+): Promise<{ content: string | null; usedFallback: boolean }> {
+  const candidates: string[] = [];
+  if (isAllowedRawUrl(comp.rawUrl)) candidates.push(comp.rawUrl);
+  const fallbackUrl = deriveDashboardCacheFallbackUrl(comp.rawUrl);
+  if (fallbackUrl && !candidates.includes(fallbackUrl)) candidates.push(fallbackUrl);
+
+  for (let i = 0; i < candidates.length; i++) {
+    const url = candidates[i];
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const text = extractRawPayload(url, await res.text());
+      if (text && text.trim()) {
+        return {
+          content: convertToAntigravity(comp, text),
+          usedFallback: i > 0,
+        };
+      }
+    } catch {
+      // try next candidate
+    }
+  }
+  return { content: null, usedFallback: false };
 }
 
 export function sanitizeGithubUrl(url?: string): string {

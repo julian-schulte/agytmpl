@@ -19,6 +19,7 @@ const SOURCE_BRANCH = process.env.SOURCE_BRANCH || 'main';
 const RAW_BASE = `https://raw.githubusercontent.com/${SOURCE_REPO}/${SOURCE_BRANCH}`;
 const GITHUB_BASE = `https://github.com/${SOURCE_REPO}/blob/${SOURCE_BRANCH}`;
 const IF_CHANGED = process.argv.includes('--if-changed');
+const STRICT_GATE = process.argv.includes('--strict');
 
 const TYPES = ['skills', 'agents', 'commands', 'settings', 'hooks', 'mcps', 'mods', 'plugins'];
 
@@ -112,6 +113,50 @@ function resolveRawRelativePath(type, rawPath) {
       : `cli-tool/components/plugins/${clean}/source.json`;
   }
   return `cli-tool/components/${type}/${clean}`;
+}
+
+function resolveDashboardCachePath(type, rawPath) {
+  const clean = String(rawPath || '')
+    .replace(/^\/+/, '')
+    .replace(/\/(?:SKILL|README)\.md$/i, '')
+    .replace(/\/source\.json$/i, '')
+    .replace(/\.(?:md|json)$/i, '');
+  if (!clean) return null;
+  return `dashboard/public/component-content/${type}/${clean}.json`;
+}
+
+function resolveGithubUrl(stdPath, entry) {
+  const externalCandidate = entry?.source?.url || entry?.repo || '';
+  if (typeof externalCandidate === 'string' && /^https:\/\/github\.com\//i.test(externalCandidate.trim())) {
+    return externalCandidate.trim();
+  }
+  if (entry?.source?.repo && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(entry.source.repo)) {
+    return `https://github.com/${entry.source.repo}`;
+  }
+  return `${GITHUB_BASE}/${stdPath}`;
+}
+
+async function fetchRepoFileTree() {
+  const headers = { 'User-Agent': 'agy-templates-ryzone-sync' };
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${SOURCE_REPO}/git/trees/${SOURCE_BRANCH}?recursive=1`,
+      { headers },
+    );
+    if (!res.ok) {
+      console.warn(`[sync] Could not fetch git tree (HTTP ${res.status}); falling back to metadata-only resolution.`);
+      return null;
+    }
+    const data = await res.json();
+    if (!Array.isArray(data.tree)) return null;
+    return new Set(data.tree.map((node) => node.path));
+  } catch (err) {
+    console.warn('[sync] Could not fetch git tree:', err?.message || err);
+    return null;
+  }
 }
 
 function resolveAntigravityTargets(type, slug) {
@@ -307,11 +352,17 @@ async function main() {
 
   const url = `${RAW_BASE}/docs/components.json`;
   console.log(`[sync] Fetching ${url} ...`);
-  const res = await fetch(url, { headers: { 'User-Agent': 'agy-templates-ryzone-sync' } });
+  const [res, repoFiles] = await Promise.all([
+    fetch(url, { headers: { 'User-Agent': 'agy-templates-ryzone-sync' } }),
+    fetchRepoFileTree(),
+  ]);
   if (!res.ok) {
     throw new Error(`Failed to fetch components.json: HTTP ${res.status}`);
   }
   const raw = await res.json();
+  if (repoFiles) {
+    console.log(`[sync] Loaded repository tree (${repoFiles.size} paths) for live rawUrl validation.`);
+  }
 
   fs.mkdirSync(outPublicDir, { recursive: true });
 
@@ -321,6 +372,9 @@ async function main() {
   const topByType = {};
   const searchIndex = [];
   let totalComponents = 0;
+  let verifiedRawUrls = 0;
+  let externalResolved = 0;
+  const unresolvedPaths = [];
 
   for (const type of TYPES) {
     const sourceList = Array.isArray(raw[type]) ? [...raw[type]] : [];
@@ -345,12 +399,37 @@ async function main() {
       }
       seenIds.add(id);
 
-      const repoPath = resolveRawRelativePath(type, entry.path || `${category}/${slug}`);
+      const rawEntryPath = entry.path || `${category}/${slug}`;
+      const stdPath = resolveRawRelativePath(type, rawEntryPath);
+      const cachePath = resolveDashboardCachePath(type, rawEntryPath);
+      const isExternal = Boolean(entry.source && (entry.source.repo || entry.source.url));
+
+      let repoPath = stdPath;
+      if (repoFiles) {
+        if (!isExternal && repoFiles.has(stdPath)) {
+          repoPath = stdPath;
+          verifiedRawUrls++;
+        } else if (cachePath && repoFiles.has(cachePath)) {
+          repoPath = cachePath;
+          verifiedRawUrls++;
+          externalResolved++;
+        } else if (repoFiles.has(stdPath)) {
+          repoPath = stdPath;
+          verifiedRawUrls++;
+        } else {
+          unresolvedPaths.push({ type, slug, expected: stdPath, cachePath });
+        }
+      } else if (isExternal && cachePath) {
+        repoPath = cachePath;
+        externalResolved++;
+      }
+
       const targets = resolveAntigravityTargets(type, slug);
       const description =
         replaceClaudeWithAntigravity(entry.description) ||
         'Pre-built component adapted for Antigravity and Gemini workspaces.';
       const downloads = Number.isFinite(Number(entry.downloads)) ? Number(entry.downloads) : 0;
+      const license = String(entry.license || entry.source?.license || '').trim();
 
       const item = {
         id,
@@ -361,9 +440,10 @@ async function main() {
         description,
         downloads: 0,
         author: replaceClaudeWithAntigravity(entry.author || ''),
+        ...(license ? { license } : {}),
         repoPath,
         rawUrl: `${RAW_BASE}/${repoPath}`,
-        githubUrl: `${GITHUB_BASE}/${repoPath}`,
+        githubUrl: resolveGithubUrl(stdPath, entry),
         ...targets,
       };
       globalCategoryCounts[category] = (globalCategoryCounts[category] || 0) + 1;
@@ -450,6 +530,12 @@ async function main() {
     totalComponents,
     totalUniqueCategories,
     counts,
+    quality: {
+      treeValidated: Boolean(repoFiles),
+      verifiedRawUrls,
+      externalResolved,
+      unresolvedRawUrls: unresolvedPaths.length,
+    },
     endpoints: {
       manifest: '/catalog/manifest.json',
       searchIndex: '/catalog/search-index.json',
@@ -511,6 +597,23 @@ async function main() {
   console.log(
     `[sync] Synced ${totalComponents} Antigravity/Gemini components from ${SOURCE_REPO} (${manifest.sourceCommitShort || 'head'}) at ${syncedAt}`
   );
+  if (repoFiles) {
+    console.log(
+      `[sync] Quality gate: ${verifiedRawUrls}/${totalComponents} rawUrls verified (${externalResolved} external skills resolved via content cache, ${unresolvedPaths.length} unresolved).`
+    );
+    if (unresolvedPaths.length > 0) {
+      console.warn(
+        `[sync] WARNING: ${unresolvedPaths.length} component(s) have unresolved rawUrls:`,
+        unresolvedPaths.slice(0, 15).map((u) => `${u.type}/${u.slug} -> ${u.expected}`)
+      );
+      const failureRatio = unresolvedPaths.length / Math.max(totalComponents, 1);
+      if (STRICT_GATE || failureRatio > 0.05) {
+        throw new Error(
+          `Quality gate failed: ${unresolvedPaths.length}/${totalComponents} component rawUrls could not be verified against ${SOURCE_REPO}.`
+        );
+      }
+    }
+  }
 }
 
 main().catch((err) => {

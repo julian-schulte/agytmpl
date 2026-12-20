@@ -8,29 +8,35 @@
     "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
     "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
     "targetSite": "ryzone.de",
-    "syncedAt": "2026-12-17T14:46:14.287Z",
-    "sourceCommitSha": "f03154597224a79e3f1cc19b83858800702f60d2",
-    "sourceCommitShort": "f031545",
-    "sourceCommitDate": "2026-12-17T04:31:12Z",
+    "syncedAt": "2026-12-20T17:07:10.775Z",
+    "sourceCommitSha": "e91df4fb103ca249186403051f702418ac5f130b",
+    "sourceCommitShort": "e91df4f",
+    "sourceCommitDate": "2026-12-20T15:02:36Z",
     "repoStats": {
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
-      "watchers": 1,
+      "watchers": 2,
       "openIssues": 0,
-      "pushedAt": "2026-12-17T06:45:50Z"
+      "pushedAt": "2026-12-20T16:16:44Z"
     },
     "cronSchedule": "0 2 * * * (Europe/Berlin)",
-    "totalComponents": 2167,
+    "totalComponents": 2175,
     "totalUniqueCategories": 107,
     "counts": {
-      "skills": 1033,
+      "skills": 1036,
       "agents": 424,
       "commands": 288,
       "settings": 90,
       "hooks": 66,
-      "mcps": 197,
+      "mcps": 200,
       "mods": 54,
-      "plugins": 15
+      "plugins": 17
+    },
+    "quality": {
+      "treeValidated": true,
+      "verifiedRawUrls": 2175,
+      "externalResolved": 136,
+      "unresolvedRawUrls": 0
     },
     "endpoints": {
       "manifest": "/catalog/manifest.json",
@@ -226,7 +232,7 @@
     {
       "slug": "productivity",
       "name": "Productivity",
-      "count": 105
+      "count": 106
     },
     {
       "slug": "security",
@@ -260,6 +266,7 @@
         "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
         "downloads": 0,
         "author": "",
+        "license": "Complete terms in LICENSE.txt",
         "repoPath": "cli-tool/components/skills/creative-design/frontend-design/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/creative-design/frontend-design/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/creative-design/frontend-design/SKILL.md",
@@ -277,6 +284,7 @@
         "description": "You MUST use this when asked to review code: a pull request, a branch, a commit, staged or uncommitted changes, or \"check this before I merge\". Scopes the review to the diff, reads the surrounding code, hunts for real bugs (correctness, security, data loss, concurrency, broken callers, missing tests), verifies every finding against the code before reporting it, and returns a short severity-ranked list with a concrete failure scenario for each. Use it for any language; not for writing new code or for style-only cleanups.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/skills/development/code-reviewer/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/code-reviewer/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/code-reviewer/SKILL.md",
@@ -294,6 +302,7 @@
         "description": "You MUST use this whenever you build, change or review user interface code, including small UI tweaks and when the user is in a hurry: pages, components, forms, lists, tables, modals, navigation, layout or styling in React, Next.js, Vue, Svelte, Astro or plain HTML/CSS/Tailwind. Reuse the project's own components and tokens, design every state (loading, empty, error, long content), make it work with a keyboard and a screen reader and at phone width, then open it in a real browser and check it before saying it is done.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/skills/development/senior-frontend/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/senior-frontend/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/senior-frontend/SKILL.md",
@@ -396,6 +405,7 @@
         "description": "Comprehensive React and Next.js performance optimization guide with 40+ rules for eliminating waterfalls, optimizing bundles, and improving rendering. Use when optimizing React apps, reviewing performance, or refactoring components.",
         "downloads": 0,
         "author": "Vercel Engineering",
+        "license": "MIT",
         "repoPath": "cli-tool/components/skills/web-development/react-best-practices/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/web-development/react-best-practices/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/web-development/react-best-practices/SKILL.md",
@@ -447,6 +457,7 @@
         "description": "You MUST use this before any creative or build work: creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a website, a talk, a business). Finds out what the user actually wants and why, one question at a time, compares 2-3 approaches and gets a design doc approved before anything is built. Use it even if they never say brainstorm or design; skip it only for fully specified one-line tasks.",
         "downloads": 0,
         "author": "Jesse Vincent (obra/superpowers), adapted by antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/skills/development/brainstorming/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/brainstorming/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/brainstorming/SKILL.md",
@@ -464,6 +475,7 @@
         "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
         "downloads": 0,
         "author": "",
+        "license": "Complete terms in LICENSE.txt",
         "repoPath": "cli-tool/components/skills/creative-design/canvas-design/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/creative-design/canvas-design/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/creative-design/canvas-design/SKILL.md",
@@ -481,6 +493,7 @@
         "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
         "downloads": 0,
         "author": "",
+        "license": "Complete terms in LICENSE.txt",
         "repoPath": "cli-tool/components/skills/development/webapp-testing/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/webapp-testing/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/webapp-testing/SKILL.md",
@@ -583,6 +596,7 @@
         "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
         "downloads": 0,
         "author": "",
+        "license": "Proprietary. LICENSE.txt has complete terms",
         "repoPath": "cli-tool/components/skills/document-processing/docx/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/document-processing/docx/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/document-processing/docx/SKILL.md",
@@ -651,6 +665,7 @@
         "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
         "downloads": 0,
         "author": "",
+        "license": "Complete terms in LICENSE.txt",
         "repoPath": "cli-tool/components/skills/development/mcp-builder/SKILL.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/mcp-builder/SKILL.md",
         "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/mcp-builder/SKILL.md",
@@ -2720,13 +2735,14 @@
         "description": "Prompt-cache meter above the Antigravity prompt: how many tokens each request read from, wrote to and sent past the cache, a live countdown to the cache's expiry, and what to do about it (keep going, compact or clear). The TTL follows Antigravity's own rules for your account (1 hour on a Gemini subscription, 5 minutes on an API key, cloud provider or usage credits, plus the TTL variables and setting) and corrects itself from request timing. When Antigravity will compact an idle conversation by itself, it counts down to that too. /cache opens a per-turn table.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/observability/prompt-cache-control/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/observability/prompt-cache-control/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/observability/prompt-cache-control/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/prompt-cache-control/plugin.json",
         "globalPath": "~/.gemini/config/plugins/prompt-cache-control/plugin.json",
-        "fileContent": "{\n  \"name\": \"prompt-cache-control\",\n  \"displayName\": \"Prompt Cache Control\",\n  \"description\": \"Prompt-cache meter above the Antigravity prompt: how many tokens each request read from, wrote to and sent past the cache, a live countdown to the cache's expiry, and what to do about it (keep going, compact or clear). The TTL follows Antigravity's own rules for your account (1 hour on a Gemini subscription, 5 minutes on an API key, cloud provider or usage credits, plus the TTL variables and setting) and corrects itself from request timing. When Antigravity will compact an idle conversation by itself, it counts down to that too. /cache opens a per-turn table.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/observability/prompt-cache-control/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/prompt-cache-control\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"prompt-cache-control\",\n  \"displayName\": \"Prompt Cache Control\",\n  \"description\": \"Prompt-cache meter above the Antigravity prompt: how many tokens each request read from, wrote to and sent past the cache, a live countdown to the cache's expiry, and what to do about it (keep going, compact or clear). The TTL follows Antigravity's own rules for your account (1 hour on a Gemini subscription, 5 minutes on an API key, cloud provider or usage credits, plus the TTL variables and setting) and corrects itself from request timing. When Antigravity will compact an idle conversation by itself, it counts down to that too. /cache opens a per-turn table.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/prompt-cache-control\"\n  }\n}"
       },
       {
         "id": "mods/productivity/jev-model-router",
@@ -2737,13 +2753,14 @@
         "description": "Picks the model and the reasoning effort for each task with TypeSafe's Jev, a System One decision model reached either through TypeSafe's own API or the Vercel AI Gateway. Routes subagent models at agent.spawn and the main loop's effort and model at turn.step, in both directions, falling back to the engine's built-in classifier when no key is set.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/productivity/jev-model-router/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/jev-model-router/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-model-router/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/jev-model-router/plugin.json",
         "globalPath": "~/.gemini/config/plugins/jev-model-router/plugin.json",
-        "fileContent": "{\n  \"name\": \"jev-model-router\",\n  \"displayName\": \"Jev Model Router\",\n  \"description\": \"Picks the model and the reasoning effort for each task with TypeSafe's Jev, a System One decision model reached either through TypeSafe's own API or the Vercel AI Gateway. Routes subagent models at agent.spawn and the main loop's effort and model at turn.step, in both directions, falling back to the engine's built-in classifier when no key is set.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-model-router/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/jev-model-router\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"jev-model-router\",\n  \"displayName\": \"Jev Model Router\",\n  \"description\": \"Picks the model and the reasoning effort for each task with TypeSafe's Jev, a System One decision model reached either through TypeSafe's own API or the Vercel AI Gateway. Routes subagent models at agent.spawn and the main loop's effort and model at turn.step, in both directions, falling back to the engine's built-in classifier when no key is set.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/jev-model-router\"\n  }\n}"
       },
       {
         "id": "mods/productivity/jev-skill-suggestion",
@@ -2754,13 +2771,14 @@
         "description": "Keeps the skill listing out of the context window and lets TypeSafe's Jev, a System One decision model, pick at most one skill per prompt from the skills' descriptions, the way TypeSafe's skill-suggestion cookbook does: one request ranks every skill and asks whether the prompt needs a skill at all, a second re-reads the top three with their SKILL.md and can reject them all. The winner's SKILL.md is attached to the prompt, so the skills can be hidden from the model altogether (/jev-skill-suggestion:setup makes them user-invocable-only and /context counts them at 0). Falls back to the engine's built-in classifier when no key is set.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/productivity/jev-skill-suggestion/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/jev-skill-suggestion/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-skill-suggestion/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/jev-skill-suggestion/plugin.json",
         "globalPath": "~/.gemini/config/plugins/jev-skill-suggestion/plugin.json",
-        "fileContent": "{\n  \"name\": \"jev-skill-suggestion\",\n  \"displayName\": \"Jev Skill Suggestion\",\n  \"description\": \"Keeps the skill listing out of the context window and lets TypeSafe's Jev, a System One decision model, pick at most one skill per prompt from the skills' descriptions, the way TypeSafe's skill-suggestion cookbook does: one request ranks every skill and asks whether the prompt needs a skill at all, a second re-reads the top three with their SKILL.md and can reject them all. The winner's SKILL.md is attached to the prompt, so the skills can be hidden from the model altogether (/jev-skill-suggestion:setup makes them user-invocable-only and /context counts them at 0). Falls back to the engine's built-in classifier when no key is set.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-skill-suggestion/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/jev-skill-suggestion\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"jev-skill-suggestion\",\n  \"displayName\": \"Jev Skill Suggestion\",\n  \"description\": \"Keeps the skill listing out of the context window and lets TypeSafe's Jev, a System One decision model, pick at most one skill per prompt from the skills' descriptions, the way TypeSafe's skill-suggestion cookbook does: one request ranks every skill and asks whether the prompt needs a skill at all, a second re-reads the top three with their SKILL.md and can reject them all. The winner's SKILL.md is attached to the prompt, so the skills can be hidden from the model altogether (/jev-skill-suggestion:setup makes them user-invocable-only and /context counts them at 0). Falls back to the engine's built-in classifier when no key is set.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/jev-skill-suggestion\"\n  }\n}"
       },
       {
         "id": "mods/ui/stack-viewer",
@@ -2771,13 +2789,14 @@
         "description": "A side pane that maps every component your session runs and where it is installed from: skills, subagents, commands, hooks, MCP servers, plugins and mods, settings, memory and output styles. Pick a type in the sidebar to see its scopes as a tree in precedence order (Enterprise, CLI flag, Local, Project, User, Plugin, Built-in) with what each one holds, and which components are active, shadowed by a higher scope, or off. Each MCP server opens to a tree of its tools (description, tokens or deferred), the skills it serves and its prompts.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/ui/stack-viewer/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/ui/stack-viewer/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/stack-viewer/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/stack-viewer/plugin.json",
         "globalPath": "~/.gemini/config/plugins/stack-viewer/plugin.json",
-        "fileContent": "{\n  \"name\": \"stack-viewer\",\n  \"displayName\": \"Stack Viewer\",\n  \"description\": \"A side pane that maps every component your session runs and where it is installed from: skills, subagents, commands, hooks, MCP servers, plugins and mods, settings, memory and output styles. Pick a type in the sidebar to see its scopes as a tree in precedence order (Enterprise, CLI flag, Local, Project, User, Plugin, Built-in) with what each one holds, and which components are active, shadowed by a higher scope, or off. Each MCP server opens to a tree of its tools (description, tokens or deferred), the skills it serves and its prompts.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/stack-viewer/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/stack-viewer\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"stack-viewer\",\n  \"displayName\": \"Stack Viewer\",\n  \"description\": \"A side pane that maps every component your session runs and where it is installed from: skills, subagents, commands, hooks, MCP servers, plugins and mods, settings, memory and output styles. Pick a type in the sidebar to see its scopes as a tree in precedence order (Enterprise, CLI flag, Local, Project, User, Plugin, Built-in) with what each one holds, and which components are active, shadowed by a higher scope, or off. Each MCP server opens to a tree of its tools (description, tokens or deferred), the skills it serves and its prompts.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/stack-viewer\"\n  }\n}"
       },
       {
         "id": "mods/ui/agent-flow",
@@ -2788,13 +2807,14 @@
         "description": "A side pane that draws the session's agent flow live: the main loop's context window, every subagent it spawns as a tree, and for each one the context handed down (its prompt, or the whole parent context for a fork), what it did with it (steps, tools, context size) and the answer it handed back up. Docked beside the transcript in the fullscreen layout, above the prompt otherwise.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/ui/agent-flow/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/ui/agent-flow/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/agent-flow/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/agent-flow/plugin.json",
         "globalPath": "~/.gemini/config/plugins/agent-flow/plugin.json",
-        "fileContent": "{\n  \"name\": \"agent-flow\",\n  \"displayName\": \"Agent Flow\",\n  \"description\": \"A side pane that draws the session's agent flow live: the main loop's context window, every subagent it spawns as a tree, and for each one the context handed down (its prompt, or the whole parent context for a fork), what it did with it (steps, tools, context size) and the answer it handed back up. Docked beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/agent-flow/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/agent-flow\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"agent-flow\",\n  \"displayName\": \"Agent Flow\",\n  \"description\": \"A side pane that draws the session's agent flow live: the main loop's context window, every subagent it spawns as a tree, and for each one the context handed down (its prompt, or the whole parent context for a fork), what it did with it (steps, tools, context size) and the answer it handed back up. Docked beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/agent-flow\"\n  }\n}"
       },
       {
         "id": "mods/ui/turn-inspector",
@@ -2805,13 +2825,14 @@
         "description": "A side pane that shows the session turn by turn, like Google Gemini context-window diagram: every model request with its input (system and tools, earlier turns, the new user message or tool results) stacked above its output (thinking, text, tool use), real token totals from the API, and a bar of how full the context window gets. Expand any turn to see its blocks.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/ui/turn-inspector/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/ui/turn-inspector/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/turn-inspector/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/turn-inspector/plugin.json",
         "globalPath": "~/.gemini/config/plugins/turn-inspector/plugin.json",
-        "fileContent": "{\n  \"name\": \"turn-inspector\",\n  \"displayName\": \"Turn Inspector\",\n  \"description\": \"A side pane that shows the session turn by turn, like Google Gemini context-window diagram: every model request with its input (system and tools, earlier turns, the new user message or tool results) stacked above its output (thinking, text, tool use), real token totals from the API, and a bar of how full the context window gets. Expand any turn to see its blocks.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/turn-inspector/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/turn-inspector\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"turn-inspector\",\n  \"displayName\": \"Turn Inspector\",\n  \"description\": \"A side pane that shows the session turn by turn, like Google Gemini context-window diagram: every model request with its input (system and tools, earlier turns, the new user message or tool results) stacked above its output (thinking, text, tool use), real token totals from the API, and a bar of how full the context window gets. Expand any turn to see its blocks.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/turn-inspector\"\n  }\n}"
       },
       {
         "id": "mods/productivity/ultra-config",
@@ -2822,30 +2843,14 @@
         "description": "Five setting profiles in a side pane (Token saver, Fast flow, Max quality, Guarded, Autopilot): press one to see exactly what it sets, then Activate; every activation can be undone. /config rows are written the way the menu writes them; effort, subagent model, env caps and deny rules go to ~/.gemini/config/settings.json after a backup copy.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/productivity/ultra-config/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/ultra-config/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/ultra-config/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/ultra-config/plugin.json",
         "globalPath": "~/.gemini/config/plugins/ultra-config/plugin.json",
-        "fileContent": "{\n  \"name\": \"ultra-config\",\n  \"displayName\": \"Ultra Config\",\n  \"description\": \"Five setting profiles in a side pane (Token saver, Fast flow, Max quality, Guarded, Autopilot): press one to see exactly what it sets, then Activate; every activation can be undone. /config rows are written the way the menu writes them; effort, subagent model, env caps and deny rules go to ~/.gemini/config/settings.json after a backup copy.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/ultra-config/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/ultra-config\"\n  }\n}"
-      },
-      {
-        "id": "mods/games/pet",
-        "slug": "pet",
-        "name": "Pet",
-        "type": "mods",
-        "category": "games",
-        "description": "A virtual pet above the Antigravity prompt that grows as Gemini works: passing tests, commits and edits grant XP and mood, failing tests cost mood, idling drains it; egg → baby → kid → adult → legend. Zero tokens. Split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal.",
-        "downloads": 0,
-        "author": "Seza Akgün",
-        "repoPath": "cli-tool/components/mods/games/pet/README.md",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/pet/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/pet/README.md",
-        "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/pet/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/pet/plugin.json",
-        "fileContent": "{\n  \"name\": \"pet\",\n  \"displayName\": \"Pet\",\n  \"description\": \"A virtual pet above the Antigravity prompt that grows as Gemini works: passing tests, commits and edits grant XP and mood, failing tests cost mood, idling drains it; egg → baby → kid → adult → legend. Zero tokens. Split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/pet/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/pet\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"ultra-config\",\n  \"displayName\": \"Ultra Config\",\n  \"description\": \"Five setting profiles in a side pane (Token saver, Fast flow, Max quality, Guarded, Autopilot): press one to see exactly what it sets, then Activate; every activation can be undone. /config rows are written the way the menu writes them; effort, subagent model, env caps and deny rules go to ~/.gemini/config/settings.json after a backup copy.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/ultra-config\"\n  }\n}"
       },
       {
         "id": "mods/security/secret-redactor",
@@ -2856,13 +2861,32 @@
         "description": "Redacts API keys, tokens, JWTs, private keys and connection strings from every tool result before the model reads them, notes the redaction through context, and refuses to echo a redacted placeholder back into a Bash command. A tool.call hook in the after placement.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/security/secret-redactor/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/security/secret-redactor/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/secret-redactor/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/secret-redactor/plugin.json",
         "globalPath": "~/.gemini/config/plugins/secret-redactor/plugin.json",
-        "fileContent": "{\n  \"name\": \"secret-redactor\",\n  \"displayName\": \"Secret Redactor\",\n  \"description\": \"Redacts API keys, tokens, JWTs, private keys and connection strings from every tool result before the model reads them, notes the redaction through context, and refuses to echo a redacted placeholder back into a Bash command. A tool.call hook in the after placement.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/secret-redactor/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/secret-redactor\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"secret-redactor\",\n  \"displayName\": \"Secret Redactor\",\n  \"description\": \"Redacts API keys, tokens, JWTs, private keys and connection strings from every tool result before the model reads them, notes the redaction through context, and refuses to echo a redacted placeholder back into a Bash command. A tool.call hook in the after placement.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/secret-redactor\"\n  }\n}"
+      },
+      {
+        "id": "mods/games/pet",
+        "slug": "pet",
+        "name": "Pet",
+        "type": "mods",
+        "category": "games",
+        "description": "A virtual pet above the Antigravity prompt that grows as Gemini works: passing tests, commits and edits grant XP and mood, failing tests cost mood, idling drains it; egg → baby → kid → adult → legend. Zero tokens. Split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal.",
+        "downloads": 0,
+        "author": "Seza Akgün",
+        "license": "MIT",
+        "repoPath": "cli-tool/components/mods/games/pet/README.md",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/pet/README.md",
+        "githubUrl": "https://github.com/sezaakgun/cc-arcade",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/pet/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/pet/plugin.json",
+        "fileContent": "{\n  \"name\": \"pet\",\n  \"displayName\": \"Pet\",\n  \"description\": \"A virtual pet above the Antigravity prompt that grows as Gemini works: passing tests, commits and edits grant XP and mood, failing tests cost mood, idling drains it; egg → baby → kid → adult → legend. Zero tokens. Split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/pet\"\n  }\n}"
       },
       {
         "id": "mods/ui/git-sidebar",
@@ -2873,30 +2897,14 @@
         "description": "A lazygit-style side pane: every worktree of the repository and its local branches as rows you click. A worktree row moves the session there with /cd; a branch row shows its last commits and offers switch (clean tree only) or open worktree. Docked floor to ceiling beside the transcript in the fullscreen layout, above the prompt otherwise.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/ui/git-sidebar/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/ui/git-sidebar/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/git-sidebar/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/git-sidebar/plugin.json",
         "globalPath": "~/.gemini/config/plugins/git-sidebar/plugin.json",
-        "fileContent": "{\n  \"name\": \"git-sidebar\",\n  \"displayName\": \"Git Sidebar\",\n  \"description\": \"A lazygit-style side pane: every worktree of the repository and its local branches as rows you click. A worktree row moves the session there with /cd; a branch row shows its last commits and offers switch (clean tree only) or open worktree. Docked floor to ceiling beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/git-sidebar/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/git-sidebar\"\n  }\n}"
-      },
-      {
-        "id": "mods/productivity/jev-skill-typeahead",
-        "slug": "jev-skill-typeahead",
-        "name": "Jev Skill Typeahead",
-        "type": "mods",
-        "category": "productivity",
-        "description": "Shows, while you type, the skills and subagents Gemini will probably call for your prompt: reads the draft on every edit and lists them in the band above the prompt, ranked by keyword match (English or Spanish). When you pause, Jev (TypeSafe's decision model) decides which one will be called and the band marks it. Slash commands are left out, since you run those yourself. Without a Jev key it stays on the instant local match.",
-        "downloads": 0,
-        "author": "antigravity-templates",
-        "repoPath": "cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
-        "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/jev-skill-typeahead/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/jev-skill-typeahead/plugin.json",
-        "fileContent": "{\n  \"name\": \"jev-skill-typeahead\",\n  \"displayName\": \"Jev Skill Typeahead\",\n  \"description\": \"Shows, while you type, the skills and subagents Gemini will probably call for your prompt: reads the draft on every edit and lists them in the band above the prompt, ranked by keyword match (English or Spanish). When you pause, Jev (TypeSafe's decision model) decides which one will be called and the band marks it. Slash commands are left out, since you run those yourself. Without a Jev key it stays on the instant local match.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/jev-skill-typeahead\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"git-sidebar\",\n  \"displayName\": \"Git Sidebar\",\n  \"description\": \"A lazygit-style side pane: every worktree of the repository and its local branches as rows you click. A worktree row moves the session there with /cd; a branch row shows its last commits and offers switch (clean tree only) or open worktree. Docked floor to ceiling beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/git-sidebar\"\n  }\n}"
       },
       {
         "id": "mods/security/human-gate",
@@ -2907,13 +2915,32 @@
         "description": "Holds irreversible tool calls (deploy, publish, push to main, money, outbound messages, destructive SQL) for a person, so auto mode and allow rules cannot approve them, and lets read-only calls through without a prompt.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/security/human-gate/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/security/human-gate/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/human-gate/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/human-gate/plugin.json",
         "globalPath": "~/.gemini/config/plugins/human-gate/plugin.json",
-        "fileContent": "{\n  \"name\": \"human-gate\",\n  \"displayName\": \"Human Gate\",\n  \"description\": \"Holds irreversible tool calls (deploy, publish, push to main, money, outbound messages, destructive SQL) for a person, so auto mode and allow rules cannot approve them, and lets read-only calls through without a prompt.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/human-gate/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/human-gate\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"human-gate\",\n  \"displayName\": \"Human Gate\",\n  \"description\": \"Holds irreversible tool calls (deploy, publish, push to main, money, outbound messages, destructive SQL) for a person, so auto mode and allow rules cannot approve them, and lets read-only calls through without a prompt.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/human-gate\"\n  }\n}"
+      },
+      {
+        "id": "mods/productivity/jev-skill-typeahead",
+        "slug": "jev-skill-typeahead",
+        "name": "Jev Skill Typeahead",
+        "type": "mods",
+        "category": "productivity",
+        "description": "Shows, while you type, the skills and subagents Gemini will probably call for your prompt: reads the draft on every edit and lists them in the band above the prompt, ranked by keyword match (English or Spanish). When you pause, Jev (TypeSafe's decision model) decides which one will be called and the band marks it. Slash commands are left out, since you run those yourself. Without a Jev key it stays on the instant local match.",
+        "downloads": 0,
+        "author": "antigravity-templates",
+        "license": "MIT",
+        "repoPath": "cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/jev-skill-typeahead/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/jev-skill-typeahead/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/jev-skill-typeahead/plugin.json",
+        "fileContent": "{\n  \"name\": \"jev-skill-typeahead\",\n  \"displayName\": \"Jev Skill Typeahead\",\n  \"description\": \"Shows, while you type, the skills and subagents Gemini will probably call for your prompt: reads the draft on every edit and lists them in the band above the prompt, ranked by keyword match (English or Spanish). When you pause, Jev (TypeSafe's decision model) decides which one will be called and the band marks it. Slash commands are left out, since you run those yourself. Without a Jev key it stays on the instant local match.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/jev-skill-typeahead\"\n  }\n}"
       },
       {
         "id": "mods/ui/live-preview",
@@ -2924,13 +2951,14 @@
         "description": "A pane with a real screenshot of your dev server, taken again after every turn in which Gemini edits a frontend file, with a phone-sized view and a button that adds the capture to your prompt.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/ui/live-preview/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/ui/live-preview/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/live-preview/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/live-preview/plugin.json",
         "globalPath": "~/.gemini/config/plugins/live-preview/plugin.json",
-        "fileContent": "{\n  \"name\": \"live-preview\",\n  \"displayName\": \"Live Preview\",\n  \"description\": \"A pane with a real screenshot of your dev server, taken again after every turn in which Gemini edits a frontend file, with a phone-sized view and a button that adds the capture to your prompt.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/live-preview/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/live-preview\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"live-preview\",\n  \"displayName\": \"Live Preview\",\n  \"description\": \"A pane with a real screenshot of your dev server, taken again after every turn in which Gemini edits a frontend file, with a phone-sized view and a button that adds the capture to your prompt.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/live-preview\"\n  }\n}"
       },
       {
         "id": "mods/productivity/session-time-machine",
@@ -2941,13 +2969,14 @@
         "description": "/timemachine draws the session as a timeline of prompts, tool calls and turn ends from its own transcript. Press a point and give a new instruction: the mod writes a copy of the transcript cut there under a new session id and gives you the `Gemini --resume` command that continues it, so you can try the other approach without losing this one. Hooks session.start, command.run, turn.complete and ui.render on Pane.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/productivity/session-time-machine/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/session-time-machine/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/session-time-machine/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/session-time-machine/plugin.json",
         "globalPath": "~/.gemini/config/plugins/session-time-machine/plugin.json",
-        "fileContent": "{\n  \"name\": \"session-time-machine\",\n  \"displayName\": \"Session Time Machine\",\n  \"description\": \"/timemachine draws the session as a timeline of prompts, tool calls and turn ends from its own transcript. Press a point and give a new instruction: the mod writes a copy of the transcript cut there under a new session id and gives you the `Gemini --resume` command that continues it, so you can try the other approach without losing this one. Hooks session.start, command.run, turn.complete and ui.render on Pane.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/session-time-machine/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/session-time-machine\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"session-time-machine\",\n  \"displayName\": \"Session Time Machine\",\n  \"description\": \"/timemachine draws the session as a timeline of prompts, tool calls and turn ends from its own transcript. Press a point and give a new instruction: the mod writes a copy of the transcript cut there under a new session id and gives you the `Gemini --resume` command that continues it, so you can try the other approach without losing this one. Hooks session.start, command.run, turn.complete and ui.render on Pane.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/session-time-machine\"\n  }\n}"
       },
       {
         "id": "mods/games/doom",
@@ -2958,13 +2987,14 @@
         "description": "Doom above the Antigravity prompt: a corridor shooter: imps, a shotgun, and the floor below. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.",
         "downloads": 0,
         "author": "Seza Akgün",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/games/doom/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/doom/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/doom/README.md",
+        "githubUrl": "https://github.com/sezaakgun/cc-arcade",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/doom/plugin.json",
         "globalPath": "~/.gemini/config/plugins/doom/plugin.json",
-        "fileContent": "{\n  \"name\": \"doom\",\n  \"displayName\": \"Doom\",\n  \"description\": \"Doom above the Antigravity prompt: a corridor shooter: imps, a shotgun, and the floor below. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/doom/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/doom\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"doom\",\n  \"displayName\": \"Doom\",\n  \"description\": \"Doom above the Antigravity prompt: a corridor shooter: imps, a shotgun, and the floor below. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/doom\"\n  }\n}"
       },
       {
         "id": "mods/ui/tool-timing-badge",
@@ -2975,13 +3005,14 @@
         "description": "Times every tool call and wraps the engine's ToolUse rendering with a colored duration badge from the surface's own element table, on the terminal, Desktop and mobile. Hooks tool.call and ui.render using JSX.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/ui/tool-timing-badge/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/ui/tool-timing-badge/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/tool-timing-badge/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/tool-timing-badge/plugin.json",
         "globalPath": "~/.gemini/config/plugins/tool-timing-badge/plugin.json",
-        "fileContent": "{\n  \"name\": \"tool-timing-badge\",\n  \"displayName\": \"Tool Timing Badge\",\n  \"description\": \"Times every tool call and wraps the engine's ToolUse rendering with a colored duration badge from the surface's own element table, on the terminal, Desktop and mobile. Hooks tool.call and ui.render using JSX.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/ui/tool-timing-badge/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/tool-timing-badge\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"tool-timing-badge\",\n  \"displayName\": \"Tool Timing Badge\",\n  \"description\": \"Times every tool call and wraps the engine's ToolUse rendering with a colored duration badge from the surface's own element table, on the terminal, Desktop and mobile. Hooks tool.call and ui.render using JSX.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/tool-timing-badge\"\n  }\n}"
       },
       {
         "id": "mods/productivity/aitmpl",
@@ -2992,13 +3023,14 @@
         "description": "/aitmpl opens a side pane for the aitmpl.com catalog: search box, the site's Browse menu with an icon, colour and count per type, an Installed section (agents, commands, skills and mods found in .agents/ and ~/.gemini/config/), a Popular/Results list with download counts, and view/install on every row. Install runs the fixed CLI argv ($.process.run, validated path, no shell). The catalog is read live through $.http.fetch; browsing costs no tokens.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/productivity/aitmpl/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/aitmpl/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/aitmpl/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/aitmpl/plugin.json",
         "globalPath": "~/.gemini/config/plugins/aitmpl/plugin.json",
-        "fileContent": "{\n  \"name\": \"aitmpl\",\n  \"displayName\": \"Aitmpl\",\n  \"description\": \"/aitmpl opens a side pane for the aitmpl.com catalog: search box, the site's Browse menu with an icon, colour and count per type, an Installed section (agents, commands, skills and mods found in .agents/ and ~/.gemini/config/), a Popular/Results list with download counts, and view/install on every row. Install runs the fixed CLI argv ($.process.run, validated path, no shell). The catalog is read live through $.http.fetch; browsing costs no tokens.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/aitmpl/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/aitmpl\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"aitmpl\",\n  \"displayName\": \"Aitmpl\",\n  \"description\": \"/aitmpl opens a side pane for the aitmpl.com catalog: search box, the site's Browse menu with an icon, colour and count per type, an Installed section (agents, commands, skills and mods found in .agents/ and ~/.gemini/config/), a Popular/Results list with download counts, and view/install on every row. Install runs the fixed CLI argv ($.process.run, validated path, no shell). The catalog is read live through $.http.fetch; browsing costs no tokens.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/aitmpl\"\n  }\n}"
       },
       {
         "id": "mods/security/block-destructive-commands",
@@ -3009,13 +3041,14 @@
         "description": "Denies Bash commands that match destructive patterns (recursive rm on roots, force push, hard reset, destructive SQL, disk formatting) before they run. A tool.call hook with a Bash matcher that returns { deny } without calling next.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/security/block-destructive-commands/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/security/block-destructive-commands/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/block-destructive-commands/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/block-destructive-commands/plugin.json",
         "globalPath": "~/.gemini/config/plugins/block-destructive-commands/plugin.json",
-        "fileContent": "{\n  \"name\": \"block-destructive-commands\",\n  \"displayName\": \"Block Destructive Commands\",\n  \"description\": \"Denies Bash commands that match destructive patterns (recursive rm on roots, force push, hard reset, destructive SQL, disk formatting) before they run. A tool.call hook with a Bash matcher that returns { deny } without calling next.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/block-destructive-commands/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/block-destructive-commands\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"block-destructive-commands\",\n  \"displayName\": \"Block Destructive Commands\",\n  \"description\": \"Denies Bash commands that match destructive patterns (recursive rm on roots, force push, hard reset, destructive SQL, disk formatting) before they run. A tool.call hook with a Bash matcher that returns { deny } without calling next.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/block-destructive-commands\"\n  }\n}"
       },
       {
         "id": "mods/productivity/webfetch-cache",
@@ -3026,13 +3059,14 @@
         "description": "Short-circuits repeated WebFetch calls for the same URL and prompt within a session, answering { result } from cache without a network round trip. A tool.call hook with TTL and size limits.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/productivity/webfetch-cache/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/webfetch-cache/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/webfetch-cache/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/webfetch-cache/plugin.json",
         "globalPath": "~/.gemini/config/plugins/webfetch-cache/plugin.json",
-        "fileContent": "{\n  \"name\": \"webfetch-cache\",\n  \"displayName\": \"Webfetch Cache\",\n  \"description\": \"Short-circuits repeated WebFetch calls for the same URL and prompt within a session, answering { result } from cache without a network round trip. A tool.call hook with TTL and size limits.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/productivity/webfetch-cache/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/webfetch-cache\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"webfetch-cache\",\n  \"displayName\": \"Webfetch Cache\",\n  \"description\": \"Short-circuits repeated WebFetch calls for the same URL and prompt within a session, answering { result } from cache without a network round trip. A tool.call hook with TTL and size limits.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/webfetch-cache\"\n  }\n}"
       },
       {
         "id": "mods/games/chess",
@@ -3043,13 +3077,14 @@
         "description": "Play chess against Gemini (or Jev, when a Jev key is set) in a side pane while you work. Click a piece and a square, or type a move; Gemini answers through a fork of the session, Jev through TypeSafe's decision API, and the pane shows the tokens each move cost as the API reported them, and the running total. Docked beside the transcript in the fullscreen layout, above the prompt otherwise.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/games/chess/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/chess/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/chess/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/chess/plugin.json",
         "globalPath": "~/.gemini/config/plugins/chess/plugin.json",
-        "fileContent": "{\n  \"name\": \"chess\",\n  \"displayName\": \"Chess\",\n  \"description\": \"Play chess against Gemini (or Jev, when a Jev key is set) in a side pane while you work. Click a piece and a square, or type a move; Gemini answers through a fork of the session, Jev through TypeSafe's decision API, and the pane shows the tokens each move cost as the API reported them, and the running total. Docked beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/chess/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/chess\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"chess\",\n  \"displayName\": \"Chess\",\n  \"description\": \"Play chess against Gemini (or Jev, when a Jev key is set) in a side pane while you work. Click a piece and a square, or type a move; Gemini answers through a fork of the session, Jev through TypeSafe's decision API, and the pane shows the tokens each move cost as the API reported them, and the running total. Docked beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/chess\"\n  }\n}"
       },
       {
         "id": "mods/games/2048",
@@ -3060,13 +3095,14 @@
         "description": "2048 above the Antigravity prompt: slide and merge tiles up to 2048. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.",
         "downloads": 0,
         "author": "Seza Akgün",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/games/2048/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/2048/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/2048/README.md",
+        "githubUrl": "https://github.com/sezaakgun/cc-arcade",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/2048/plugin.json",
         "globalPath": "~/.gemini/config/plugins/2048/plugin.json",
-        "fileContent": "{\n  \"name\": \"2048\",\n  \"displayName\": \"2048\",\n  \"description\": \"2048 above the Antigravity prompt: slide and merge tiles up to 2048. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/2048/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/2048\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"2048\",\n  \"displayName\": \"2048\",\n  \"description\": \"2048 above the Antigravity prompt: slide and merge tiles up to 2048. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/2048\"\n  }\n}"
       },
       {
         "id": "mods/games/snake",
@@ -3077,13 +3113,14 @@
         "description": "Snake above the Antigravity prompt: eat, grow, and keep off the walls and yourself. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.",
         "downloads": 0,
         "author": "Seza Akgün",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/games/snake/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/snake/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/snake/README.md",
+        "githubUrl": "https://github.com/sezaakgun/cc-arcade",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/snake/plugin.json",
         "globalPath": "~/.gemini/config/plugins/snake/plugin.json",
-        "fileContent": "{\n  \"name\": \"snake\",\n  \"displayName\": \"Snake\",\n  \"description\": \"Snake above the Antigravity prompt: eat, grow, and keep off the walls and yourself. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/games/snake/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/snake\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"snake\",\n  \"displayName\": \"Snake\",\n  \"description\": \"Snake above the Antigravity prompt: eat, grow, and keep off the walls and yourself. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/snake\"\n  }\n}"
       },
       {
         "id": "mods/observability/universal-audit-log",
@@ -3094,13 +3131,14 @@
         "description": "One hook on * that records every event on $ (tool calls, prompts, turns, other plugins' fs/http/process calls) as JSON lines with origin plugin and tier, duration and outcome, including denials. Buffered and flushed to a JSONL file through $.fs at the end of every turn.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/observability/universal-audit-log/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/observability/universal-audit-log/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/observability/universal-audit-log/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/universal-audit-log/plugin.json",
         "globalPath": "~/.gemini/config/plugins/universal-audit-log/plugin.json",
-        "fileContent": "{\n  \"name\": \"universal-audit-log\",\n  \"displayName\": \"Universal Audit Log\",\n  \"description\": \"One hook on * that records every event on $ (tool calls, prompts, turns, other plugins' fs/http/process calls) as JSON lines with origin plugin and tier, duration and outcome, including denials. Buffered and flushed to a JSONL file through $.fs at the end of every turn.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/observability/universal-audit-log/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/universal-audit-log\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"universal-audit-log\",\n  \"displayName\": \"Universal Audit Log\",\n  \"description\": \"One hook on * that records every event on $ (tool calls, prompts, turns, other plugins' fs/http/process calls) as JSON lines with origin plugin and tier, duration and outcome, including denials. Buffered and flushed to a JSONL file through $.fs at the end of every turn.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/universal-audit-log\"\n  }\n}"
       },
       {
         "id": "mods/security/protected-paths-guard",
@@ -3111,13 +3149,14 @@
         "description": "Denies Edit, Write and NotebookEdit calls on sensitive paths (.env files, lockfiles, CI workflows, git internals, private keys) with a glob allowlist override. A tool.call hook with an array matcher.",
         "downloads": 0,
         "author": "antigravity-templates",
+        "license": "MIT",
         "repoPath": "cli-tool/components/mods/security/protected-paths-guard/README.md",
         "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/security/protected-paths-guard/README.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/protected-paths-guard/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/protected-paths-guard/plugin.json",
         "globalPath": "~/.gemini/config/plugins/protected-paths-guard/plugin.json",
-        "fileContent": "{\n  \"name\": \"protected-paths-guard\",\n  \"displayName\": \"Protected Paths Guard\",\n  \"description\": \"Denies Edit, Write and NotebookEdit calls on sensitive paths (.env files, lockfiles, CI workflows, git internals, private keys) with a glob allowlist override. A tool.call hook with an array matcher.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mods/security/protected-paths-guard/README.md\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/protected-paths-guard\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"protected-paths-guard\",\n  \"displayName\": \"Protected Paths Guard\",\n  \"description\": \"Denies Edit, Write and NotebookEdit calls on sensitive paths (.env files, lockfiles, CI workflows, git internals, private keys) with a glob allowlist override. A tool.call hook with an array matcher.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/protected-paths-guard\"\n  }\n}"
       }
     ],
     "plugins": [
@@ -3130,13 +3169,14 @@
         "description": "Design workflows for Google Stitch — convert code to designs, generate screens from text/images, manage design systems, extract static HTML, and upload assets.",
         "downloads": 0,
         "author": "google-labs-code",
-        "repoPath": "cli-tool/components/plugins/design/stitch-design/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/design/stitch-design/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/design/stitch-design/source.json",
+        "license": "Apache-2.0",
+        "repoPath": "dashboard/public/component-content/plugins/design/stitch-design.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/design/stitch-design.json",
+        "githubUrl": "https://github.com/google-labs-code/stitch-skills/tree/0337446dadde6f8c94210444e2aa9d546126480f/plugins/stitch-design",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/stitch-design/plugin.json",
         "globalPath": "~/.gemini/config/plugins/stitch-design/plugin.json",
-        "fileContent": "{\n  \"name\": \"stitch-design\",\n  \"displayName\": \"Stitch Design\",\n  \"description\": \"Design workflows for Google Stitch — convert code to designs, generate screens from text/images, manage design systems, extract static HTML, and upload assets.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/design/stitch-design/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/stitch-design\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"stitch-design\",\n  \"displayName\": \"Stitch Design\",\n  \"description\": \"Design workflows for Google Stitch — convert code to designs, generate screens from text/images, manage design systems, extract static HTML, and upload assets.\",\n  \"repository\": \"https://github.com/google-labs-code/stitch-skills/tree/0337446dadde6f8c94210444e2aa9d546126480f/plugins/stitch-design\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/stitch-design\"\n  }\n}"
       },
       {
         "id": "plugins/design/stitch-build",
@@ -3147,13 +3187,14 @@
         "description": "Code generation and build tools for Google Stitch — convert designs to React components, generate walkthrough videos with Remotion, and integrate shadcn/ui.",
         "downloads": 0,
         "author": "google-labs-code",
-        "repoPath": "cli-tool/components/plugins/design/stitch-build/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/design/stitch-build/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/design/stitch-build/source.json",
+        "license": "Apache-2.0",
+        "repoPath": "dashboard/public/component-content/plugins/design/stitch-build.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/design/stitch-build.json",
+        "githubUrl": "https://github.com/google-labs-code/stitch-skills/tree/0337446dadde6f8c94210444e2aa9d546126480f/plugins/stitch-build",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/stitch-build/plugin.json",
         "globalPath": "~/.gemini/config/plugins/stitch-build/plugin.json",
-        "fileContent": "{\n  \"name\": \"stitch-build\",\n  \"displayName\": \"Stitch Build\",\n  \"description\": \"Code generation and build tools for Google Stitch — convert designs to React components, generate walkthrough videos with Remotion, and integrate shadcn/ui.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/design/stitch-build/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/stitch-build\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"stitch-build\",\n  \"displayName\": \"Stitch Build\",\n  \"description\": \"Code generation and build tools for Google Stitch — convert designs to React components, generate walkthrough videos with Remotion, and integrate shadcn/ui.\",\n  \"repository\": \"https://github.com/google-labs-code/stitch-skills/tree/0337446dadde6f8c94210444e2aa9d546126480f/plugins/stitch-build\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/stitch-build\"\n  }\n}"
       },
       {
         "id": "plugins/productivity/subagents-pane",
@@ -3164,13 +3205,14 @@
         "description": "See what your agents, skills and plans are doing: a live pane with a list and a graph across all Antigravity sessions",
         "downloads": 0,
         "author": "qaokss",
-        "repoPath": "cli-tool/components/plugins/productivity/subagents-pane/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/productivity/subagents-pane/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/subagents-pane/source.json",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/productivity/subagents-pane.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/subagents-pane.json",
+        "githubUrl": "https://github.com/qaokss/claude-agents-view/tree/2093e5af5918762d5a655130c6a1e04a2e018c2d",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/subagents-pane/plugin.json",
         "globalPath": "~/.gemini/config/plugins/subagents-pane/plugin.json",
-        "fileContent": "{\n  \"name\": \"subagents-pane\",\n  \"displayName\": \"Subagents Pane\",\n  \"description\": \"See what your agents, skills and plans are doing: a live pane with a list and a graph across all Antigravity sessions\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/subagents-pane/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/subagents-pane\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"subagents-pane\",\n  \"displayName\": \"Subagents Pane\",\n  \"description\": \"See what your agents, skills and plans are doing: a live pane with a list and a graph across all Antigravity sessions\",\n  \"repository\": \"https://github.com/qaokss/claude-agents-view/tree/2093e5af5918762d5a655130c6a1e04a2e018c2d\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/subagents-pane\"\n  }\n}"
       },
       {
         "id": "plugins/productivity/champion-kit",
@@ -3181,13 +3223,14 @@
         "description": "Help Antigravity champions run hackathons and office hours, find patterns worth sharing, help teammates climb the steps of AI adoption, and write a maturity report.",
         "downloads": 0,
         "author": "Google Gemini",
-        "repoPath": "cli-tool/components/plugins/productivity/champion-kit/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/productivity/champion-kit/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/champion-kit/source.json",
+        "license": "Apache-2.0",
+        "repoPath": "dashboard/public/component-content/plugins/productivity/champion-kit.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/champion-kit.json",
+        "githubUrl": "https://github.com/anthropics/claude-plugins-official/tree/0412be76f50ab4f4f8abff3753efa9269fbbca5b/plugins/champion-kit",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/champion-kit/plugin.json",
         "globalPath": "~/.gemini/config/plugins/champion-kit/plugin.json",
-        "fileContent": "{\n  \"name\": \"champion-kit\",\n  \"displayName\": \"Champion Kit\",\n  \"description\": \"Help Antigravity champions run hackathons and office hours, find patterns worth sharing, help teammates climb the steps of AI adoption, and write a maturity report.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/champion-kit/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/champion-kit\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"champion-kit\",\n  \"displayName\": \"Champion Kit\",\n  \"description\": \"Help Antigravity champions run hackathons and office hours, find patterns worth sharing, help teammates climb the steps of AI adoption, and write a maturity report.\",\n  \"repository\": \"https://github.com/anthropics/claude-plugins-official/tree/0412be76f50ab4f4f8abff3753efa9269fbbca5b/plugins/champion-kit\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/champion-kit\"\n  }\n}"
       },
       {
         "id": "plugins/documentation/egm",
@@ -3198,13 +3241,14 @@
         "description": "Draft specs, review designs, and check implementation drift.",
         "downloads": 0,
         "author": "Google",
-        "repoPath": "cli-tool/components/plugins/documentation/egm/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/documentation/egm/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/documentation/egm/source.json",
+        "license": "Apache-2.0",
+        "repoPath": "dashboard/public/component-content/plugins/documentation/egm.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/documentation/egm.json",
+        "githubUrl": "https://github.com/google/elephant-goldfish-model/tree/b3a35956759bf7f024af2ff061b2e0b44b438e4c/distributions/claude",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/egm/plugin.json",
         "globalPath": "~/.gemini/config/plugins/egm/plugin.json",
-        "fileContent": "{\n  \"name\": \"egm\",\n  \"displayName\": \"Egm\",\n  \"description\": \"Draft specs, review designs, and check implementation drift.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/documentation/egm/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/egm\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"egm\",\n  \"displayName\": \"Egm\",\n  \"description\": \"Draft specs, review designs, and check implementation drift.\",\n  \"repository\": \"https://github.com/google/elephant-goldfish-model/tree/b3a35956759bf7f024af2ff061b2e0b44b438e4c/distributions/claude\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/egm\"\n  }\n}"
       },
       {
         "id": "plugins/documentation/pdftomarkdown",
@@ -3215,13 +3259,14 @@
         "description": "Lets Gemini read any PDF — scanned documents, tables, multi-column layouts, CJK — by converting it to markdown with npx pdftomarkdown.",
         "downloads": 0,
         "author": "pdftomarkdown.dev",
-        "repoPath": "cli-tool/components/plugins/documentation/pdftomarkdown/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/documentation/pdftomarkdown/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/documentation/pdftomarkdown/source.json",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/documentation/pdftomarkdown.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/documentation/pdftomarkdown.json",
+        "githubUrl": "https://github.com/ThiloReintjes/pdftomarkdown-skill/tree/58b66263d6b744dc5b9a391e8fdfd02a95bb4979",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/pdftomarkdown/plugin.json",
         "globalPath": "~/.gemini/config/plugins/pdftomarkdown/plugin.json",
-        "fileContent": "{\n  \"name\": \"pdftomarkdown\",\n  \"displayName\": \"Pdftomarkdown\",\n  \"description\": \"Lets Gemini read any PDF — scanned documents, tables, multi-column layouts, CJK — by converting it to markdown with npx pdftomarkdown.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/documentation/pdftomarkdown/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/pdftomarkdown\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"pdftomarkdown\",\n  \"displayName\": \"Pdftomarkdown\",\n  \"description\": \"Lets Gemini read any PDF — scanned documents, tables, multi-column layouts, CJK — by converting it to markdown with npx pdftomarkdown.\",\n  \"repository\": \"https://github.com/ThiloReintjes/pdftomarkdown-skill/tree/58b66263d6b744dc5b9a391e8fdfd02a95bb4979\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/pdftomarkdown\"\n  }\n}"
       },
       {
         "id": "plugins/design/stitch-utilities",
@@ -3232,13 +3277,14 @@
         "description": "Design utilities and assistants for Google Stitch — generate DESIGN.md specs, enhance prompts, build multi-page sites with stitch-loop, and enforce premium design standards.",
         "downloads": 0,
         "author": "google-labs-code",
-        "repoPath": "cli-tool/components/plugins/design/stitch-utilities/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/design/stitch-utilities/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/design/stitch-utilities/source.json",
+        "license": "Apache-2.0",
+        "repoPath": "dashboard/public/component-content/plugins/design/stitch-utilities.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/design/stitch-utilities.json",
+        "githubUrl": "https://github.com/google-labs-code/stitch-skills/tree/0337446dadde6f8c94210444e2aa9d546126480f/plugins/stitch-utilities",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/stitch-utilities/plugin.json",
         "globalPath": "~/.gemini/config/plugins/stitch-utilities/plugin.json",
-        "fileContent": "{\n  \"name\": \"stitch-utilities\",\n  \"displayName\": \"Stitch Utilities\",\n  \"description\": \"Design utilities and assistants for Google Stitch — generate DESIGN.md specs, enhance prompts, build multi-page sites with stitch-loop, and enforce premium design standards.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/design/stitch-utilities/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/stitch-utilities\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"stitch-utilities\",\n  \"displayName\": \"Stitch Utilities\",\n  \"description\": \"Design utilities and assistants for Google Stitch — generate DESIGN.md specs, enhance prompts, build multi-page sites with stitch-loop, and enforce premium design standards.\",\n  \"repository\": \"https://github.com/google-labs-code/stitch-skills/tree/0337446dadde6f8c94210444e2aa9d546126480f/plugins/stitch-utilities\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/stitch-utilities\"\n  }\n}"
       },
       {
         "id": "plugins/quality-gates/ratchet",
@@ -3249,13 +3295,14 @@
         "description": "A code-size budget that only goes down: keeps coding agents from bloating your repo. Wires up a Stop hook that runs `ratchet check` and a /ratchet:setup command that installs and configures ratchet in the current repo.",
         "downloads": 0,
         "author": "Krishan Subudhi",
-        "repoPath": "cli-tool/components/plugins/quality-gates/ratchet/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/quality-gates/ratchet/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/quality-gates/ratchet/source.json",
+        "license": "Apache-2.0",
+        "repoPath": "dashboard/public/component-content/plugins/quality-gates/ratchet.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/quality-gates/ratchet.json",
+        "githubUrl": "https://github.com/krishansubudhi/ratchet/tree/2d7dd0cca363731135982b933414ceaef7015fa3/plugin",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/ratchet/plugin.json",
         "globalPath": "~/.gemini/config/plugins/ratchet/plugin.json",
-        "fileContent": "{\n  \"name\": \"ratchet\",\n  \"displayName\": \"Ratchet\",\n  \"description\": \"A code-size budget that only goes down: keeps coding agents from bloating your repo. Wires up a Stop hook that runs `ratchet check` and a /ratchet:setup command that installs and configures ratchet in the current repo.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/quality-gates/ratchet/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/ratchet\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"ratchet\",\n  \"displayName\": \"Ratchet\",\n  \"description\": \"A code-size budget that only goes down: keeps coding agents from bloating your repo. Wires up a Stop hook that runs `ratchet check` and a /ratchet:setup command that installs and configures ratchet in the current repo.\",\n  \"repository\": \"https://github.com/krishansubudhi/ratchet/tree/2d7dd0cca363731135982b933414ceaef7015fa3/plugin\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/ratchet\"\n  }\n}"
       },
       {
         "id": "plugins/productivity/household-quality-advisor",
@@ -3266,13 +3313,14 @@
         "description": "先问关键的一件事，再按品质分档给出日用品型号、参考品质分和性价比，几分钟出单。Turn any LLM into a savvy buyer for everyday household goods.",
         "downloads": 0,
         "author": "zhujb60-eng",
-        "repoPath": "cli-tool/components/plugins/productivity/household-quality-advisor/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/productivity/household-quality-advisor/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/household-quality-advisor/source.json",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/productivity/household-quality-advisor.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/household-quality-advisor.json",
+        "githubUrl": "https://github.com/zhujb60-eng/household-quality-advisor/tree/8790669d3026ed950f1562741977fc14d89f20eb",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/household-quality-advisor/plugin.json",
         "globalPath": "~/.gemini/config/plugins/household-quality-advisor/plugin.json",
-        "fileContent": "{\n  \"name\": \"household-quality-advisor\",\n  \"displayName\": \"Household Quality Advisor\",\n  \"description\": \"先问关键的一件事，再按品质分档给出日用品型号、参考品质分和性价比，几分钟出单。Turn any LLM into a savvy buyer for everyday household goods.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/household-quality-advisor/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/household-quality-advisor\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"household-quality-advisor\",\n  \"displayName\": \"Household Quality Advisor\",\n  \"description\": \"先问关键的一件事，再按品质分档给出日用品型号、参考品质分和性价比，几分钟出单。Turn any LLM into a savvy buyer for everyday household goods.\",\n  \"repository\": \"https://github.com/zhujb60-eng/household-quality-advisor/tree/8790669d3026ed950f1562741977fc14d89f20eb\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/household-quality-advisor\"\n  }\n}"
       },
       {
         "id": "plugins/productivity/o-plus-plus",
@@ -3283,13 +3331,32 @@
         "description": "Private Spaces, versioned knowledge and reusable skills, Community methods, and optional scoped agents.",
         "downloads": 0,
         "author": "Syntropi",
-        "repoPath": "cli-tool/components/plugins/productivity/o-plus-plus/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/productivity/o-plus-plus/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/o-plus-plus/source.json",
+        "license": "Apache-2.0",
+        "repoPath": "dashboard/public/component-content/plugins/productivity/o-plus-plus.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/o-plus-plus.json",
+        "githubUrl": "https://github.com/Syntropi-ai/o-plus-plus-mcp/tree/4b8305b02f4e51f4d22c1decb0c18a267786b77d/claude",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/o-plus-plus/plugin.json",
         "globalPath": "~/.gemini/config/plugins/o-plus-plus/plugin.json",
-        "fileContent": "{\n  \"name\": \"o-plus-plus\",\n  \"displayName\": \"O Plus Plus\",\n  \"description\": \"Private Spaces, versioned knowledge and reusable skills, Community methods, and optional scoped agents.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/o-plus-plus/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/o-plus-plus\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"o-plus-plus\",\n  \"displayName\": \"O Plus Plus\",\n  \"description\": \"Private Spaces, versioned knowledge and reusable skills, Community methods, and optional scoped agents.\",\n  \"repository\": \"https://github.com/Syntropi-ai/o-plus-plus-mcp/tree/4b8305b02f4e51f4d22c1decb0c18a267786b77d/claude\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/o-plus-plus\"\n  }\n}"
+      },
+      {
+        "id": "plugins/design/openclips",
+        "slug": "openclips",
+        "name": "Openclips",
+        "type": "plugins",
+        "category": "design",
+        "description": "Produce brand-consistent videos, short-form reels, thumbnails, static posts, and carousels in any language via the 9-tool OpenClips MCP server with exact upfront cost estimates and OpenClips Memory self-improvement.",
+        "downloads": 0,
+        "author": "OpenClips",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/design/openclips.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/design/openclips.json",
+        "githubUrl": "https://github.com/openclips/skills/tree/22e95c254d68a6f1705e5a21285405be0f42bc59/plugins/openclips",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/openclips/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/openclips/plugin.json",
+        "fileContent": "{\n  \"name\": \"openclips\",\n  \"displayName\": \"Openclips\",\n  \"description\": \"Produce brand-consistent videos, short-form reels, thumbnails, static posts, and carousels in any language via the 9-tool OpenClips MCP server with exact upfront cost estimates and OpenClips Memory self-improvement.\",\n  \"repository\": \"https://github.com/openclips/skills/tree/22e95c254d68a6f1705e5a21285405be0f42bc59/plugins/openclips\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/openclips\"\n  }\n}"
       },
       {
         "id": "plugins/quality-gates/red-first-review",
@@ -3300,13 +3367,32 @@
         "description": "Review a pull request by measuring which of its guards its own test suite actually catches: neutralise each guard one at a time, rerun the suite, report every survivor with a paste-ready test that is proven red for the right reason. Instructions only, no scripts.",
         "downloads": 0,
         "author": "Anton Dziatkovskii",
-        "repoPath": "cli-tool/components/plugins/quality-gates/red-first-review/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/quality-gates/red-first-review/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/quality-gates/red-first-review/source.json",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/quality-gates/red-first-review.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/quality-gates/red-first-review.json",
+        "githubUrl": "https://github.com/tonydzi/agent-plugins/tree/16eb6879955ee414ebdda83b8a8bb55b011b2451/plugins/red-first-review",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/red-first-review/plugin.json",
         "globalPath": "~/.gemini/config/plugins/red-first-review/plugin.json",
-        "fileContent": "{\n  \"name\": \"red-first-review\",\n  \"displayName\": \"Red First Review\",\n  \"description\": \"Review a pull request by measuring which of its guards its own test suite actually catches: neutralise each guard one at a time, rerun the suite, report every survivor with a paste-ready test that is proven red for the right reason. Instructions only, no scripts.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/quality-gates/red-first-review/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/red-first-review\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"red-first-review\",\n  \"displayName\": \"Red First Review\",\n  \"description\": \"Review a pull request by measuring which of its guards its own test suite actually catches: neutralise each guard one at a time, rerun the suite, report every survivor with a paste-ready test that is proven red for the right reason. Instructions only, no scripts.\",\n  \"repository\": \"https://github.com/tonydzi/agent-plugins/tree/16eb6879955ee414ebdda83b8a8bb55b011b2451/plugins/red-first-review\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/red-first-review\"\n  }\n}"
+      },
+      {
+        "id": "plugins/productivity/computer-use-mini",
+        "slug": "computer-use-mini",
+        "name": "Computer Use Mini",
+        "type": "plugins",
+        "category": "productivity",
+        "description": "Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.",
+        "downloads": 0,
+        "author": "Joel Mayer",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/productivity/computer-use-mini.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/computer-use-mini.json",
+        "githubUrl": "https://github.com/joenayer/computer-use-mini/tree/849b4af803dff81a0e6e82f2236d5ec0875d1cb6/plugins/claude-directory",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/computer-use-mini/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/computer-use-mini/plugin.json",
+        "fileContent": "{\n  \"name\": \"computer-use-mini\",\n  \"displayName\": \"Computer Use Mini\",\n  \"description\": \"Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.\",\n  \"repository\": \"https://github.com/joenayer/computer-use-mini/tree/849b4af803dff81a0e6e82f2236d5ec0875d1cb6/plugins/claude-directory\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/computer-use-mini\"\n  }\n}"
       },
       {
         "id": "plugins/security/hushout",
@@ -3314,16 +3400,17 @@
         "name": "Hushout",
         "type": "plugins",
         "category": "security",
-        "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Gemini sees it. Warns when a failed tool call exposed a secret.",
+        "description": "Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Gemini sees it, blocks prompts that contain secrets or attach secret files, asks before redaction markers are written to files, and warns when a failed tool call exposed a secret. Local-only, no network.",
         "downloads": 0,
         "author": "Nivethan Karalasingam",
-        "repoPath": "cli-tool/components/plugins/security/hushout/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/security/hushout/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/security/hushout/source.json",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/security/hushout.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/security/hushout.json",
+        "githubUrl": "https://github.com/Nivethan1/hushout/tree/a86c038e2804c12fddb32678a3af0bcfd0f54656",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/hushout/plugin.json",
         "globalPath": "~/.gemini/config/plugins/hushout/plugin.json",
-        "fileContent": "{\n  \"name\": \"hushout\",\n  \"displayName\": \"Hushout\",\n  \"description\": \"Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Gemini sees it. Warns when a failed tool call exposed a secret.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/security/hushout/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/hushout\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"hushout\",\n  \"displayName\": \"Hushout\",\n  \"description\": \"Redacts secrets (exact values from your local .env files plus common key formats) from successful tool output before Gemini sees it, blocks prompts that contain secrets or attach secret files, asks before redaction markers are written to files, and warns when a failed tool call exposed a secret. Local-only, no network.\",\n  \"repository\": \"https://github.com/Nivethan1/hushout/tree/a86c038e2804c12fddb32678a3af0bcfd0f54656\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/hushout\"\n  }\n}"
       },
       {
         "id": "plugins/productivity/nextshift",
@@ -3334,13 +3421,14 @@
         "description": "Hand over between Antigravity sessions like a shift change: a small state file in your repo, a resume briefing at session start, and checkpoints before limits, compaction or exit.",
         "downloads": 0,
         "author": "Unthinkable (Florian Gresak)",
-        "repoPath": "cli-tool/components/plugins/productivity/nextshift/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/productivity/nextshift/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/nextshift/source.json",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/productivity/nextshift.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/nextshift.json",
+        "githubUrl": "https://github.com/NoxDuo/nextshift/tree/69cfe2005b9c49e7178f58cc4129be0a0e17fc03",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/nextshift/plugin.json",
         "globalPath": "~/.gemini/config/plugins/nextshift/plugin.json",
-        "fileContent": "{\n  \"name\": \"nextshift\",\n  \"displayName\": \"Nextshift\",\n  \"description\": \"Hand over between Antigravity sessions like a shift change: a small state file in your repo, a resume briefing at session start, and checkpoints before limits, compaction or exit.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/productivity/nextshift/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/nextshift\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"nextshift\",\n  \"displayName\": \"Nextshift\",\n  \"description\": \"Hand over between Antigravity sessions like a shift change: a small state file in your repo, a resume briefing at session start, and checkpoints before limits, compaction or exit.\",\n  \"repository\": \"https://github.com/NoxDuo/nextshift/tree/69cfe2005b9c49e7178f58cc4129be0a0e17fc03\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/nextshift\"\n  }\n}"
       },
       {
         "id": "plugins/finance/senpi-agent",
@@ -3351,13 +3439,14 @@
         "description": "Turn your AI assistant into your AI quant researcher for perpetual futures markets. Read the day's market pulse, scan for signals and anomalies, see where smart money is positioned, research and compare Hyperliquid traders, score any wallet with the Quant Desk, browse Senpi's strategy catalog, review your portfolio and trade history, and run simulations, which trade virtual money and use your Senpi credits. Nothing here trades real money, moves funds or takes a strategy live.",
         "downloads": 0,
         "author": "Senpi",
-        "repoPath": "cli-tool/components/plugins/finance/senpi-agent/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/finance/senpi-agent/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/finance/senpi-agent/source.json",
+        "license": "Apache-2.0",
+        "repoPath": "dashboard/public/component-content/plugins/finance/senpi-agent.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/finance/senpi-agent.json",
+        "githubUrl": "https://github.com/Senpi-ai/senpi-plugin/tree/f731efb2780d788bc9a275ca0709039b73b58454",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/senpi-agent/plugin.json",
         "globalPath": "~/.gemini/config/plugins/senpi-agent/plugin.json",
-        "fileContent": "{\n  \"name\": \"senpi-agent\",\n  \"displayName\": \"Senpi Agent\",\n  \"description\": \"Turn your AI assistant into your AI quant researcher for perpetual futures markets. Read the day's market pulse, scan for signals and anomalies, see where smart money is positioned, research and compare Hyperliquid traders, score any wallet with the Quant Desk, browse Senpi's strategy catalog, review your portfolio and trade history, and run simulations, which trade virtual money and use your Senpi credits. Nothing here trades real money, moves funds or takes a strategy live.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/finance/senpi-agent/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/senpi-agent\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"senpi-agent\",\n  \"displayName\": \"Senpi Agent\",\n  \"description\": \"Turn your AI assistant into your AI quant researcher for perpetual futures markets. Read the day's market pulse, scan for signals and anomalies, see where smart money is positioned, research and compare Hyperliquid traders, score any wallet with the Quant Desk, browse Senpi's strategy catalog, review your portfolio and trade history, and run simulations, which trade virtual money and use your Senpi credits. Nothing here trades real money, moves funds or takes a strategy live.\",\n  \"repository\": \"https://github.com/Senpi-ai/senpi-plugin/tree/f731efb2780d788bc9a275ca0709039b73b58454\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/senpi-agent\"\n  }\n}"
       },
       {
         "id": "plugins/sports/soccer-data",
@@ -3368,13 +3457,14 @@
         "description": "Soccer analysis skills on StrikerAPI: game previews, player and team research, and the community's standard metrics, with every number pulled live from the StrikerAPI MCP server.",
         "downloads": 0,
         "author": "SportsDataHQ",
-        "repoPath": "cli-tool/components/plugins/sports/soccer-data/source.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/plugins/sports/soccer-data/source.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/sports/soccer-data/source.json",
+        "license": "MIT",
+        "repoPath": "dashboard/public/component-content/plugins/sports/soccer-data.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/sports/soccer-data.json",
+        "githubUrl": "https://github.com/sports-data-hq/sportsdatahq-skills/tree/9884f9dc315ecf5675e4fd7ed4b315ba268e59fd/plugins/soccer-data",
         "antigravityKind": "plugin.json",
         "workspacePath": ".agents/plugins/soccer-data/plugin.json",
         "globalPath": "~/.gemini/config/plugins/soccer-data/plugin.json",
-        "fileContent": "{\n  \"name\": \"soccer-data\",\n  \"displayName\": \"Soccer Data\",\n  \"description\": \"Soccer analysis skills on StrikerAPI: game previews, player and team research, and the community's standard metrics, with every number pulled live from the StrikerAPI MCP server.\",\n  \"repository\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/plugins/sports/soccer-data/source.json\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/soccer-data\"\n  }\n}"
+        "fileContent": "{\n  \"name\": \"soccer-data\",\n  \"displayName\": \"Soccer Data\",\n  \"description\": \"Soccer analysis skills on StrikerAPI: game previews, player and team research, and the community's standard metrics, with every number pulled live from the StrikerAPI MCP server.\",\n  \"repository\": \"https://github.com/sports-data-hq/sportsdatahq-skills/tree/9884f9dc315ecf5675e4fd7ed4b315ba268e59fd/plugins/soccer-data\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/soccer-data\"\n  }\n}"
       }
     ]
   }

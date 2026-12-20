@@ -2,13 +2,12 @@ import {
   ALLOWED_TYPES,
   buildSingleInstall,
   buildStackInstallFromItems,
-  convertToAntigravity,
   detectDefaultShell,
   ensureFallbackContent,
+  fetchComponentRawContent,
   getComponentUrl,
   getShellFileExt,
   getShellLabel,
-  isAllowedRawUrl,
   type ClientCatalogItem,
   type InstallScope,
   type ShellKind,
@@ -184,23 +183,18 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       comp.fileContent = RAW_CACHE[comp.id];
       return Promise.resolve(true);
     }
-    if (!isAllowedRawUrl(comp.rawUrl)) {
-      comp.fileContent = ensureFallbackContent(comp);
-      return Promise.resolve(false);
-    }
     const pending = RAW_PROMISES[comp.id];
     if (pending) return pending;
 
-    const req = fetch(comp.rawUrl)
-      .then((r) => {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.text();
-      })
-      .then((txt) => {
-        const adapted = convertToAntigravity(comp, txt);
-        RAW_CACHE[comp.id] = adapted;
-        comp.fileContent = adapted;
-        return true;
+    const req = fetchComponentRawContent(comp)
+      .then((res) => {
+        if (res.content) {
+          RAW_CACHE[comp.id] = res.content;
+          comp.fileContent = res.content;
+          return true;
+        }
+        comp.fileContent = ensureFallbackContent(comp);
+        return false;
       })
       .catch(() => {
         comp.fileContent = ensureFallbackContent(comp);

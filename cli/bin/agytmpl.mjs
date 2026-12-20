@@ -239,15 +239,51 @@ async function loadShard(type) {
   return items;
 }
 
-async function fetchLiveFile(comp) {
-  if (comp.rawUrl && String(comp.rawUrl).startsWith(ALLOWED_RAW_PREFIX)) {
+function deriveFallbackRawUrl(rawUrl) {
+  if (!rawUrl || !String(rawUrl).startsWith(ALLOWED_RAW_PREFIX)) return null;
+  const m = String(rawUrl).match(
+    /^(https:\/\/raw\.githubusercontent\.com\/julian-schulte\/antigravity-templates\/[^/]+)\/cli-tool\/components\/([^/]+)\/(.+)$/,
+  );
+  if (!m) return null;
+  const [, prefix, type, rest] = m;
+  const cleanRest = rest
+    .replace(/\/(?:SKILL|README)\.md$/i, '')
+    .replace(/\/source\.json$/i, '')
+    .replace(/\.(?:md|json)$/i, '');
+  return cleanRest ? `${prefix}/dashboard/public/component-content/${type}/${cleanRest}.json` : null;
+}
+
+function extractRawPayload(url, rawText) {
+  if (url.includes('/dashboard/public/component-content/')) {
     try {
-      const res = await fetch(comp.rawUrl);
-      if (res.ok) {
-        return convertToAntigravity(comp, await res.text());
+      const parsed = JSON.parse(rawText);
+      if (parsed && typeof parsed.content === 'string' && parsed.content.trim()) {
+        return parsed.content;
       }
     } catch {
-      // fall through to fallback
+      // fall back to raw text
+    }
+  }
+  return rawText;
+}
+
+async function fetchLiveFile(comp) {
+  const candidates = [];
+  if (comp.rawUrl && String(comp.rawUrl).startsWith(ALLOWED_RAW_PREFIX)) {
+    candidates.push(comp.rawUrl);
+  }
+  const fallback = deriveFallbackRawUrl(comp.rawUrl);
+  if (fallback && !candidates.includes(fallback)) candidates.push(fallback);
+
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const text = extractRawPayload(url, await res.text());
+        if (text && text.trim()) return convertToAntigravity(comp, text);
+      }
+    } catch {
+      // try next candidate
     }
   }
   if (comp.antigravityKind === 'SKILL.md') {

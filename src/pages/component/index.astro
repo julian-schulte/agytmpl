@@ -344,6 +344,22 @@ import { SITE_CONFIG, withBase } from '../../config/site';
           </div>
         </div>
 
+        <div
+          id="comp-fallback-notice"
+          class="hidden px-5 py-3 border-b border-amber-500/35 bg-amber-500/10 text-amber-200 font-ui-mono text-[12px] items-center justify-between gap-3 flex-wrap"
+        >
+          <span>Full live file could not be loaded from GitHub — showing summary fallback.</span>
+          <a
+            id="comp-fallback-gh-link"
+            href={SITE_CONFIG.sourceRepoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline font-semibold text-amber-100 hover:text-[var(--ry-green)]"
+          >
+            Open on GitHub ↗
+          </a>
+        </div>
+
         <div id="comp-rendered-view" class="p-5 sm:p-7"></div>
         <div id="comp-raw-view" class="hidden bg-[var(--color-surface-0)]">
           <pre id="comp-raw-code" class="p-5 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto whitespace-pre"></pre>

@@ -2,9 +2,9 @@ import {
   ALLOWED_TYPES,
   DEFAULT_REPO_URL,
   buildSingleInstall,
-  convertToAntigravity,
   detectDefaultShell,
   ensureFallbackContent,
+  fetchComponentRawContent,
   getCanonicalShareUrl,
   getComponentUrl,
   getShellFileExt,
@@ -563,19 +563,14 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     loadingEl?.classList.add('hidden');
     bodyEl?.classList.remove('hidden');
 
-    // Fetch live Markdown / JSON, optional sibling license, and Git commit author (when needed) in parallel
+    // Fetch live Markdown / JSON (with automatic content-cache fallback), optional sibling license, and Git commit author in parallel
     const needsGitAuthor = !getExplicitAuthorName(comp, comp.fileContent);
 
-    const rawFetch = isAllowedRawUrl(comp.rawUrl)
-      ? fetch(comp.rawUrl)
-          .then((res) => (res.ok ? res.text() : null))
-          .catch(() => null)
-      : Promise.resolve(null);
-
+    const rawFetch = fetchComponentRawContent(comp);
     const licenseFetch = fetchRepoLicense(comp);
     const gitAuthorFetch = needsGitAuthor ? fetchGitCommitAuthor(comp) : Promise.resolve(null);
 
-    const [rawTxt, repoLicense, commitAuthor] = await Promise.all([
+    const [rawResult, repoLicense, commitAuthor] = await Promise.all([
       rawFetch,
       licenseFetch,
       gitAuthorFetch,
@@ -584,10 +579,19 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     gitCommitAuthor = commitAuthor;
     gitAuthorResolved = true;
 
-    if (rawTxt) {
-      comp.fileContent = convertToAntigravity(comp, rawTxt);
+    const fallbackNotice = document.getElementById('comp-fallback-notice');
+    const fallbackGhLink = document.getElementById('comp-fallback-gh-link') as HTMLAnchorElement | null;
+    if (fallbackGhLink) fallbackGhLink.href = sanitizeGithubUrl(comp.githubUrl);
+
+    if (rawResult.content) {
+      comp.fileContent = rawResult.content;
+      fallbackNotice?.classList.add('hidden');
+      fallbackNotice?.classList.remove('flex');
       renderSummaryAndHeroMeta(comp);
       renderInstallBox(comp);
+    } else {
+      fallbackNotice?.classList.remove('hidden');
+      fallbackNotice?.classList.add('flex');
     }
 
     renderAuthorBadge(comp);
@@ -596,7 +600,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
       activeLicense = repoLicense;
     }
 
-    if (rawTxt || repoLicense) {
+    if (rawResult.content || repoLicense) {
       renderReadView(comp);
     }
   }
