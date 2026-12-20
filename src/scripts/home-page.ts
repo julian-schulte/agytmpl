@@ -1,4 +1,10 @@
-import type { ClientCatalogItem } from './dashboard';
+import {
+  detectDefaultShell,
+  getComponentUrl,
+  getShellFileExt,
+  getShellLabel,
+  type ClientCatalogItem,
+} from './component-utils';
 import { escapeHtml, renderTypeIconSvg } from './type-icons';
 
 interface HomeCollection {
@@ -37,13 +43,10 @@ interface HomePayload {
   let homeData: HomePayload | null = null;
 
   function renderFeaturedCard(item: ClientCatalogItem, rankIdx: number): string {
+    const detailHref = getComponentUrl(item.type, item.slug, basePrefix);
     return (
-      '<a href="/' +
-      escapeHtml(item.type) +
-      '#' +
-      escapeHtml(item.slug) +
-      '" data-open-comp="' +
-      escapeHtml(item.id) +
+      '<a href="' +
+      escapeHtml(detailHref) +
       '" class="home-card ry-async-enter group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3">' +
       '<span class="flex items-center gap-2 min-w-0">' +
       '<span class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)] w-4 shrink-0 tabular-nums">' +
@@ -73,13 +76,10 @@ interface HomePayload {
   }
 
   function renderCompactCard(item: ClientCatalogItem, showTypeMeta: boolean): string {
+    const detailHref = getComponentUrl(item.type, item.slug, basePrefix);
     return (
-      '<a href="/' +
-      escapeHtml(item.type) +
-      '#' +
-      escapeHtml(item.slug) +
-      '" data-open-comp="' +
-      escapeHtml(item.id) +
+      '<a href="' +
+      escapeHtml(detailHref) +
       '" class="home-card ry-async-enter group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3">' +
       '<span class="flex items-center gap-2 min-w-0">' +
       '<span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">' +
@@ -105,26 +105,22 @@ interface HomePayload {
     );
   }
 
-  const navPlatform =
-    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ||
-    navigator.platform ||
-    navigator.userAgent ||
-    '';
-  const isWindows = /win/i.test(navPlatform);
-  const bundleExt = isWindows ? '.ps1' : '.sh';
-  const bundleShell = isWindows ? 'PowerShell' : 'Bash';
+  const detectedShell = detectDefaultShell();
+  const isWindows = detectedShell === 'powershell';
+  const bundleExt = '.' + getShellFileExt(detectedShell);
+  const bundleShell = getShellLabel(detectedShell);
 
   function renderCollectionCard(col: HomeCollection): string {
     const pills = col.items
       .map(
         (ci) =>
-          '<li><button type="button" data-open-comp="' +
-          escapeHtml(ci.id) +
+          '<li><a href="' +
+          escapeHtml(getComponentUrl(ci.type, ci.slug, basePrefix)) +
           '" class="inline-flex items-center gap-1 rounded bg-[var(--color-surface-3)] px-1.5 py-0.5 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] cursor-pointer">' +
           renderTypeIconSvg(ci.type, 12) +
           '<span>' +
           escapeHtml(ci.slug) +
-          '</span></button></li>',
+          '</span></a></li>',
       )
       .join('');
 

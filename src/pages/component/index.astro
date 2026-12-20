@@ -1,0 +1,353 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+---
+
+<DashboardLayout
+  title="Component — AGY TEMPLATES"
+  description="Inspect, read, share, and install Antigravity skills, agents, commands, hooks, MCPs, and settings."
+  activeNav="skills"
+>
+  <!-- Hero Band -->
+  <div
+    id="comp-hero-band"
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-7"
+    style="background: linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-5xl mx-auto space-y-4">
+      <!-- Breadcrumb & Back link -->
+      <div class="flex items-center justify-between gap-3 flex-wrap text-[12px] font-ui-mono">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[var(--color-text-tertiary)] min-w-0">
+          <a
+            id="comp-back-link"
+            href="/skills"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] hover:border-[var(--ry-green-border)] transition-colors shrink-0"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span id="comp-back-label">Back to Skills</span>
+          </a>
+          <span aria-hidden="true">/</span>
+          <a href="/" class="hover:text-[var(--ry-green)] transition-colors">Home</a>
+          <span aria-hidden="true">/</span>
+          <a id="comp-crumb-type" href="/skills" class="capitalize hover:text-[var(--ry-green)] transition-colors">skills</a>
+          <span aria-hidden="true">/</span>
+          <span id="comp-crumb-slug" class="text-[var(--color-text-primary)] truncate">loading...</span>
+        </nav>
+
+        <span id="comp-sync-status" class="px-2.5 py-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[11px] text-[var(--color-text-tertiary)]">
+          Loading from GitHub...
+        </span>
+      </div>
+
+      <!-- Identity & Actions -->
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+        <div class="flex items-start gap-4 min-w-0">
+          <div
+            id="comp-type-icon"
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
+            style="background-color: var(--ry-green-subtle); border-color: var(--ry-green-border); color: var(--ry-green);"
+          ></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap mb-1.5 font-ui-mono text-[11px]">
+              <span id="comp-type-badge" class="uppercase font-semibold px-2 py-0.5 rounded bg-[var(--color-accent-light)] text-[var(--color-accent)]">skill</span>
+              <span id="comp-cat-badge" class="px-2 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border border-[var(--color-border)]">category</span>
+              <span id="comp-kind-badge" class="px-2 py-0.5 rounded badge-downloads font-semibold">✓ Antigravity SKILL.md</span>
+            </div>
+            <h1 id="comp-title" class="font-display text-[34px] sm:text-[46px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.95] break-words">
+              Loading component...
+            </h1>
+            <p id="comp-desc" class="text-[13.5px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1.5"></p>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button
+            type="button"
+            id="comp-share-btn"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-ui-mono text-[12px] font-semibold hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Share</span>
+          </button>
+
+          <button
+            type="button"
+            id="comp-copy-link-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] font-ui-mono text-[12px] font-medium transition-colors cursor-pointer"
+            title="Copy direct URL"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>Copy Link</span>
+          </button>
+
+          <button
+            type="button"
+            id="comp-stack-toggle"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-primary)] hover:border-[var(--color-accent)] font-ui-mono text-[12px] font-semibold transition-colors cursor-pointer"
+          >
+            + Add to Stack
+          </button>
+
+          <a
+            id="comp-github-link"
+            href={SITE_CONFIG.sourceRepoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] font-ui-mono text-[12px] transition-colors"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-10 space-y-6">
+    <!-- Loading Skeleton (shown briefly until shard resolves) -->
+    <div id="comp-loading-state" class="space-y-4">
+      <div class="rounded-2xl border ry-glass p-5 space-y-3">
+        <div class="skel h-5 w-44"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="skel h-20 w-full rounded-xl"></div>
+          <div class="skel h-20 w-full rounded-xl"></div>
+          <div class="skel h-20 w-full rounded-xl"></div>
+          <div class="skel h-20 w-full rounded-xl"></div>
+        </div>
+      </div>
+      <div class="rounded-2xl border ry-glass p-5 space-y-3">
+        <div class="skel h-6 w-56"></div>
+        <div class="skel h-28 w-full rounded-xl"></div>
+      </div>
+    </div>
+
+    <!-- Not Found Fallback -->
+    <div id="comp-not-found" class="hidden text-center py-16 px-5 rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-1)] space-y-3">
+      <h2 class="font-display text-[32px] font-bold uppercase text-[var(--color-text-primary)]">Component Not Found</h2>
+      <p class="text-[13.5px] text-[var(--color-text-secondary)] max-w-md mx-auto">
+        The requested Antigravity component could not be located in the current catalog.
+      </p>
+      <div class="pt-2 flex items-center justify-center gap-2.5 flex-wrap">
+        <a href="/skills" class="px-4 py-2 rounded-lg ry-btn-primary font-ui-mono text-[12.5px]">Browse Skills</a>
+        <a href="/" class="px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12.5px] text-[var(--color-text-primary)] hover:border-[var(--color-accent)]">Back to Home</a>
+      </div>
+    </div>
+
+    <!-- Loaded Content Wrapper -->
+    <div id="comp-main-body" class="hidden space-y-6">
+      <!-- 1. AI Summary Card (W-Questions with Icons & Tags) -->
+      <section aria-labelledby="comp-summary-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] flex items-center justify-center shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="comp-summary-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+                AI Summary · W-Questions
+              </h2>
+              <p class="text-[11.5px] font-ui-mono text-[var(--color-text-tertiary)] mt-0.5">
+                Auto-analyzed from live component metadata &amp; instructions
+              </p>
+            </div>
+          </div>
+          <div id="comp-summary-tags" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- What -->
+          <div class="agy-w-tile">
+            <div class="agy-w-head">
+              <span class="agy-w-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </span>
+              <span class="agy-w-label">What does it do?</span>
+            </div>
+            <p id="comp-w-what" class="agy-w-text"></p>
+          </div>
+
+          <!-- When -->
+          <div class="agy-w-tile">
+            <div class="agy-w-head">
+              <span class="agy-w-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+              <span class="agy-w-label">When to use it?</span>
+            </div>
+            <p id="comp-w-when" class="agy-w-text"></p>
+          </div>
+
+          <!-- How -->
+          <div class="agy-w-tile">
+            <div class="agy-w-head">
+              <span class="agy-w-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </span>
+              <span class="agy-w-label">How does it work?</span>
+            </div>
+            <p id="comp-w-how" class="agy-w-text"></p>
+          </div>
+
+          <!-- Where -->
+          <div class="agy-w-tile">
+            <div class="agy-w-head">
+              <span class="agy-w-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+              </span>
+              <span class="agy-w-label">Where is it installed?</span>
+            </div>
+            <p id="comp-w-where" class="agy-w-text font-ui-mono text-[11.5px]"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Install Command Card (macOS, Windows PowerShell, Linux Bash & npx) -->
+      <section aria-labelledby="comp-install-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="comp-install-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Install for Antigravity
+            </h2>
+            <p class="text-[12px] font-ui-mono text-[var(--color-text-tertiary)] mt-1">
+              Target: <code id="comp-target-path" class="px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-primary)] border border-[var(--color-border)]"></code>
+            </p>
+          </div>
+
+          <!-- Scope Switcher -->
+          <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
+            <button type="button" data-cp-scope="workspace" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
+              Workspace (.agents/)
+            </button>
+            <button type="button" data-cp-scope="global" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
+              Global (~/.gemini/config/)
+            </button>
+          </div>
+        </div>
+
+        <!-- Platform / Shell Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="inline-flex flex-wrap items-center gap-1.5 font-ui-mono text-[12px]" role="tablist" aria-label="Install method">
+            <button type="button" data-cp-shell="macos" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+              macOS (Zsh)
+            </button>
+            <button type="button" data-cp-shell="powershell" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+              Windows (PowerShell)
+            </button>
+            <button type="button" data-cp-shell="bash" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+              Linux (Bash)
+            </button>
+            <button type="button" data-cp-shell="npx" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+              npx CLI
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="comp-download-script-btn"
+              class="px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+            >
+              Download Script
+            </button>
+            <button
+              type="button"
+              id="comp-copy-install-btn"
+              class="px-3.5 py-1.5 rounded-lg ry-btn-primary font-ui-mono text-[12px] cursor-pointer"
+            >
+              Copy Install Command
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)] overflow-hidden">
+          <pre id="comp-install-code" class="p-4 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto max-h-[32vh] whitespace-pre"></pre>
+        </div>
+
+        <p id="comp-npx-note" class="hidden text-[12px] text-[var(--color-text-tertiary)] font-ui-mono">
+          Cross-platform Node.js CLI (macOS, Windows &amp; Linux, requires Node 18+). Source available in <code>cli/</code>.
+        </p>
+      </section>
+
+      <!-- 3. Read Mode (Styled Markdown Viewer + Raw Source Toggle) -->
+      <section aria-labelledby="comp-reader-heading" class="rounded-2xl border ry-glass overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-[var(--color-border)] bg-[var(--color-surface-1)]/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-wrap">
+            <h2 id="comp-reader-heading" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Read Mode
+            </h2>
+            <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
+              <button type="button" data-cp-read="rendered" class="cp-read-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
+                Rendered
+              </button>
+              <button type="button" data-cp-read="raw" class="cp-read-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
+                Raw Source
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="comp-copy-file-btn"
+              class="px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+            >
+              Copy File
+            </button>
+            <button
+              type="button"
+              id="comp-download-file-btn"
+              class="px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+            >
+              Download File
+            </button>
+          </div>
+        </div>
+
+        <div id="comp-rendered-view" class="p-5 sm:p-7"></div>
+        <div id="comp-raw-view" class="hidden bg-[var(--color-surface-0)]">
+          <pre id="comp-raw-code" class="p-5 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto whitespace-pre"></pre>
+        </div>
+      </section>
+
+      <!-- 4. Related Components -->
+      <section id="comp-related-section" aria-labelledby="comp-related-heading" class="hidden space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="comp-related-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Related Components
+          </h2>
+          <a id="comp-related-all-link" href="/skills" class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline">
+            View all →
+          </a>
+        </div>
+        <div id="comp-related-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../../scripts/component-page.ts"></script>
+</DashboardLayout>

@@ -1,4 +1,4 @@
-import type { ClientCatalogItem } from './dashboard';
+import { getComponentUrl, type ClientCatalogItem } from './component-utils';
 import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
 
 (function initCatalogPage() {
@@ -36,6 +36,7 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
 
   function buildCardHtml(item: ClientCatalogItem): string {
     const displayName = formatAcronyms(item.name);
+    const detailHref = getComponentUrl(item.type, item.slug, basePrefix);
     return (
       '<div data-comp-card="true" data-open-comp="' +
       escapeHtml(item.id) +
@@ -48,10 +49,8 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
       '<div class="min-w-0 flex-1">' +
       '<div class="flex items-start justify-between gap-2">' +
       '<h3 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug">' +
-      '<a href="#' +
-      escapeHtml(item.slug) +
-      '" data-open-comp="' +
-      escapeHtml(item.id) +
+      '<a href="' +
+      escapeHtml(detailHref) +
       '" class="hover:underline focus-visible:outline-none">' +
       escapeHtml(displayName) +
       '</a>' +

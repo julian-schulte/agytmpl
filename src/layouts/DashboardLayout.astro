@@ -741,140 +741,8 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         </div>
         <div id="global-search-results" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
         <div class="px-4 py-2 border-t border-[var(--color-border)] bg-[var(--color-surface-1)] flex items-center justify-between text-[11.5px] font-ui-mono text-[var(--color-text-tertiary)]">
-          <span>Click any item to inspect its Antigravity file &amp; install command</span>
+          <span>Click any item to open its component page &amp; install commands</span>
           <span id="search-results-count">0 results</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Component Inspector & Antigravity Installer Modal -->
-    <div
-      id="component-modal"
-      class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="cm-title"
-    >
-      <div class="ry-modal-panel w-full max-w-3xl rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-0)] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-        <!-- Header -->
-        <div class="px-5 py-4 border-b border-[var(--color-border)] flex items-start justify-between gap-4 bg-[var(--color-surface-1)]">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap mb-1">
-              <span id="cm-type-badge" class="font-ui-mono text-[11px] font-semibold uppercase px-2 py-0.5 rounded bg-[var(--color-accent-light)] text-[var(--color-accent)]">skill</span>
-              <span id="cm-cat-badge" class="font-ui-mono text-[11px] px-2 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border border-[var(--color-border)]">development</span>
-              <span class="font-ui-mono text-[11px] px-2 py-0.5 rounded badge-downloads">✓ Antigravity Ready</span>
-              <span id="cm-sync-status" class="font-ui-mono text-[11px] px-2 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] border border-[var(--color-border)]">julian-schulte/antigravity-templates</span>
-            </div>
-            <h2 id="cm-title" class="text-[18px] font-bold text-[var(--color-text-primary)] font-ui-mono truncate">Component</h2>
-            <p id="cm-desc" class="text-[13px] text-[var(--color-text-secondary)] mt-1 leading-relaxed"></p>
-          </div>
-          <button
-            type="button"
-            id="close-component-modal"
-            class="p-1.5 rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer shrink-0"
-            aria-label="Close component inspector"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Controls bar -->
-        <div class="px-5 py-3 border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2 bg-[var(--color-surface-0)]">
-          <!-- Scope toggle -->
-          <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
-            <button type="button" data-cm-scope="workspace" class="cm-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
-              Workspace (.agents/)
-            </button>
-            <button type="button" data-cm-scope="global" class="cm-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
-              Global (~/.gemini/config/)
-            </button>
-          </div>
-
-          <!-- View toggle -->
-          <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
-            <button type="button" data-cm-view="install" class="cm-view-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
-              Install Command
-            </button>
-            <button type="button" data-cm-view="file" class="cm-view-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
-              Read File
-            </button>
-          </div>
-        </div>
-
-        <!-- Body -->
-        <div class="flex-1 overflow-y-auto p-5 space-y-4">
-          <div class="flex items-center justify-between gap-2 flex-wrap text-[12px] font-ui-mono">
-            <span class="text-[var(--color-text-tertiary)]">
-              Target path: <code id="cm-target-path" class="px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-primary)] border border-[var(--color-border)]"></code>
-            </span>
-            <div id="cm-shell-switcher" class="inline-flex items-center gap-1">
-              <button type="button" data-cm-shell="powershell" class="cm-shell-btn px-2 py-0.5 rounded border border-[var(--color-accent)] bg-[var(--color-accent-light)] text-[var(--color-accent)] font-semibold cursor-pointer">
-                PowerShell
-              </button>
-              <button type="button" data-cm-shell="bash" class="cm-shell-btn px-2 py-0.5 rounded border border-[var(--color-border)] text-[var(--color-text-tertiary)] cursor-pointer">
-                Bash / Zsh
-              </button>
-            </div>
-          </div>
-
-          <div class="relative rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] overflow-hidden">
-            <pre id="cm-code-box" class="p-4 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto max-h-[38vh] whitespace-pre"></pre>
-          </div>
-
-          <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] p-3 text-[12px] text-[var(--color-text-secondary)]">
-            <strong class="text-[var(--color-text-primary)]">How Antigravity loads this:</strong>
-            <span id="cm-discovery-note">
-              Antigravity automatically discovers skills inside <code>.agents/skills/&lt;name&gt;/SKILL.md</code> (workspace) and <code>~/.gemini/config/skills/&lt;name&gt;/SKILL.md</code> (global) using progressive disclosure.
-            </span>
-          </div>
-        </div>
-
-        <!-- Footer Actions -->
-        <div class="px-5 py-3.5 border-t border-[var(--color-border)] bg-[var(--color-surface-1)] flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              id="cm-stack-toggle"
-              class="px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[12.5px] font-ui-mono font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
-            >
-              + Add to Stack
-            </button>
-            <a
-              id="cm-github-link"
-              href={SITE_CONFIG.sourceRepoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[12px] font-ui-mono text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href="/licenses"
-              class="px-3 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[12px] font-ui-mono text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors"
-              title="View upstream MIT and component licenses"
-            >
-              License
-            </a>
-          </div>
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              id="cm-download-btn"
-              class="px-3.5 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[12.5px] font-ui-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
-            >
-              Download File
-            </button>
-            <button
-              type="button"
-              id="cm-copy-btn"
-              class="px-4 py-2 rounded-lg ry-btn-primary text-[12.5px] font-ui-mono cursor-pointer"
-            >
-              Copy Install Command
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -908,14 +776,16 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
             </div>
           </div>
 
-          <div class="px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-surface-1)]/60 flex items-center justify-between gap-2 text-[11px] font-ui-mono">
-            <div class="inline-flex rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5">
-              <button type="button" data-stack-scope="workspace" class="stack-scope-btn px-2 py-1 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold cursor-pointer">.agents/</button>
-              <button type="button" data-stack-scope="global" class="stack-scope-btn px-2 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">~/.gemini/config/</button>
+          <div class="px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-surface-1)]/60 space-y-2 text-[11px] font-ui-mono">
+            <div class="inline-flex rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 w-full">
+              <button type="button" data-stack-scope="workspace" class="stack-scope-btn flex-1 px-2 py-1 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold cursor-pointer">.agents/</button>
+              <button type="button" data-stack-scope="global" class="stack-scope-btn flex-1 px-2 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">~/.gemini/config/</button>
             </div>
-            <div class="inline-flex rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5">
-              <button type="button" data-stack-shell="powershell" class="stack-shell-btn px-2 py-1 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] font-semibold cursor-pointer">PowerShell</button>
-              <button type="button" data-stack-shell="bash" class="stack-shell-btn px-2 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">Bash</button>
+            <div class="inline-flex rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 w-full">
+              <button type="button" data-stack-shell="macos" class="stack-shell-btn flex-1 px-1.5 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">macOS</button>
+              <button type="button" data-stack-shell="powershell" class="stack-shell-btn flex-1 px-1.5 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">Win</button>
+              <button type="button" data-stack-shell="bash" class="stack-shell-btn flex-1 px-1.5 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">Linux</button>
+              <button type="button" data-stack-shell="npx" class="stack-shell-btn flex-1 px-1.5 py-1 rounded text-[var(--color-text-tertiary)] cursor-pointer">npx</button>
             </div>
           </div>
 
