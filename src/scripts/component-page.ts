@@ -347,7 +347,6 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     const useCasesEl = document.getElementById('comp-w-usecases');
     const requirementsEl = document.getElementById('comp-w-requirements');
     const workflowEl = document.getElementById('comp-w-workflow');
-    const sourceEl = document.getElementById('comp-summary-source');
 
     if (descEl) descEl.textContent = summary.shortDescription;
 
@@ -369,12 +368,6 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     if (useCasesEl) useCasesEl.innerHTML = renderWAnswerHtml(summary.useCases);
     if (requirementsEl) requirementsEl.innerHTML = renderWAnswerHtml(summary.requirements);
     if (workflowEl) workflowEl.innerHTML = renderWAnswerHtml(summary.workflow);
-    if (sourceEl) {
-      sourceEl.innerHTML =
-        summary.source === 'gemini'
-          ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--ry-green)]"></span><span>Pre-generated with Gemini AI</span>'
-          : '<span class="w-1.5 h-1.5 rounded-full bg-[var(--color-text-tertiary)]"></span><span>Smart local analysis</span>';
-    }
   }
 
   function renderInstallBox(comp: ClientCatalogItem) {
