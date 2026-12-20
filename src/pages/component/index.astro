@@ -8,6 +8,15 @@ import { SITE_CONFIG, withBase } from '../../config/site';
   description="Inspect, read, share, and install Antigravity skills, agents, commands, hooks, MCPs, and settings."
   activeNav="skills"
 >
+  <!-- RYZONE Tech-Noir Diagonal Rising Skill-Code Backdrop -->
+  <div id="comp-bg-stage" class="agy-skill-bg" data-ready="false" aria-hidden="true">
+    <div id="comp-bg-plane" class="agy-skill-bg-plane"></div>
+    <div class="agy-skill-bg-vignette"></div>
+    <div class="agy-skill-bg-grain"></div>
+  </div>
+
+  <!-- Foreground Content Wrapper (floats above diagonal backdrop for true frosted-glass refraction) -->
+  <div class="relative z-10">
   <!-- Hero Band -->
   <div
     id="comp-hero-band"
@@ -423,6 +432,7 @@ import { SITE_CONFIG, withBase } from '../../config/site';
         <div id="comp-related-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
       </section>
     </div>
+  </div>
   </div>
 
   <script src="../../scripts/component-page.ts"></script>

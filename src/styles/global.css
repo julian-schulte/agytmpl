@@ -1349,3 +1349,159 @@ html.light .agy-open-btn-light {
 .agy-prose-table tr:last-child td {
   border-bottom: none;
 }
+
+/* ==========================================================================
+   Component Detail Page: RYZONE Diagonal Rising Skill-Code Backdrop
+   ========================================================================== */
+.agy-skill-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-expo);
+}
+
+.agy-skill-bg[data-ready="true"] {
+  opacity: 1;
+}
+
+.agy-skill-bg-plane {
+  position: absolute;
+  inset: -32%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 2.2vh, 30px);
+  transform: rotate(-14deg) translateZ(0);
+  transform-origin: center center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 76% 68% at 54% 46%,
+    rgba(0, 0, 0, 1) 14%,
+    rgba(0, 0, 0, 0.58) 54%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    ellipse 76% 68% at 54% 46%,
+    rgba(0, 0, 0, 1) 14%,
+    rgba(0, 0, 0, 0.58) 54%,
+    transparent 92%
+  );
+}
+
+.agy-skill-bg-lane {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.agy-skill-bg-lane[data-dir="fwd"] {
+  animation: agyBgDriftFwd var(--lane-dur, 72s) linear infinite;
+}
+
+.agy-skill-bg-lane[data-dir="rev"] {
+  animation: agyBgDriftRev var(--lane-dur, 84s) linear infinite;
+}
+
+.agy-skill-bg-track {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+}
+
+.agy-skill-bg-display {
+  font-family: var(--font-display);
+  font-size: clamp(68px, 8.6vw, 132px);
+  font-weight: 700;
+  line-height: 0.84;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ry-green);
+  opacity: 0.072;
+  filter: blur(2.6px);
+  text-shadow: 0 0 38px rgba(0, 254, 0, 0.42);
+}
+
+.agy-skill-bg-display .agy-bg-sep {
+  opacity: 0.45;
+  margin-inline: 0.35rem;
+}
+
+.agy-skill-bg-code {
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 1.35vw, 19px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: var(--ry-green);
+  opacity: 0.115;
+  filter: blur(0.85px);
+  text-shadow: 0 0 18px rgba(0, 254, 0, 0.36);
+}
+
+.agy-skill-bg-code .agy-bg-dim {
+  opacity: 0.52;
+}
+
+html.light .agy-skill-bg-display {
+  opacity: 0.06;
+  text-shadow: none;
+}
+
+html.light .agy-skill-bg-code {
+  opacity: 0.09;
+  text-shadow: none;
+}
+
+.agy-skill-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 58% 36%, rgba(0, 254, 0, 0.045), transparent 68%),
+    radial-gradient(ellipse 92% 88% at 54% 46%, transparent 38%, rgba(16, 17, 16, 0.72) 82%, var(--color-surface-0) 100%),
+    linear-gradient(180deg, var(--color-surface-0) 0%, transparent 14%, transparent 78%, var(--color-surface-0) 100%);
+}
+
+html.light .agy-skill-bg-vignette {
+  background:
+    radial-gradient(ellipse 68% 58% at 58% 36%, rgba(0, 168, 0, 0.04), transparent 68%),
+    radial-gradient(ellipse 92% 88% at 54% 46%, transparent 42%, rgba(246, 248, 246, 0.75) 84%, var(--color-surface-0) 100%),
+    linear-gradient(180deg, var(--color-surface-0) 0%, transparent 14%, transparent 78%, var(--color-surface-0) 100%);
+}
+
+.agy-skill-bg-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+@keyframes agyBgDriftFwd {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes agyBgDriftRev {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agy-skill-bg-lane[data-dir="fwd"],
+  .agy-skill-bg-lane[data-dir="rev"] {
+    animation: none !important;
+  }
+}

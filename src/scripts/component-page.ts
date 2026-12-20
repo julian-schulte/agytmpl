@@ -222,6 +222,125 @@ function parseRouteTarget(): { type: string; slug: string } | null {
   return null;
 }
 
+function extractBackdropLines(comp: ClientCatalogItem): {
+  displayTokens: string[];
+  codeLines: string[];
+} {
+  const displayName = formatAcronyms(comp.name).toUpperCase();
+  const displayTokens = [
+    displayName,
+    comp.category.toUpperCase(),
+    comp.antigravityKind.toUpperCase(),
+    comp.slug.toUpperCase(),
+    'ANTIGRAVITY',
+    'RYZONE',
+  ];
+
+  const codeLines: string[] = [
+    `name: "${comp.slug}"`,
+    `path: "${comp.workspacePath}"`,
+    `npx agytmpl add ${comp.type}/${comp.slug}`,
+    `antigravity://open?skill=${comp.slug}`,
+    `category: "${comp.category}" // ${comp.antigravityKind}`,
+  ];
+
+  const raw = comp.fileContent || '';
+  if (raw) {
+    const rawLines = raw
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(
+        (l) =>
+          l.length >= 14 &&
+          l.length <= 96 &&
+          l !== '---' &&
+          !l.startsWith('```') &&
+          !l.startsWith('http'),
+      );
+
+    // Pick crisp headings, YAML keys, commands, and instruction lines
+    const prioritized = rawLines.filter(
+      (l) => /^#{1,3}\s+|^[a-z_-]+\s*:|\$|curl|python|node|npm|npx|git|POST|GET|export|function|const /i.test(l),
+    );
+    const pool = [...prioritized, ...rawLines];
+    const seen = new Set(codeLines.map((c) => c.toLowerCase()));
+    for (const line of pool) {
+      const cleaned = line.replace(/\s+/g, ' ').slice(0, 72);
+      if (!seen.has(cleaned.toLowerCase())) {
+        seen.add(cleaned.toLowerCase());
+        codeLines.push(cleaned);
+      }
+      if (codeLines.length >= 18) break;
+    }
+
+    // Also pull 2-3 short headings into display tokens
+    const headings = Array.from(raw.matchAll(/^#{1,2}\s+([^\n#]{4,32})$/gm))
+      .map((m) => m[1].replace(/[`*_#]/g, '').trim().toUpperCase())
+      .filter(Boolean)
+      .slice(0, 3);
+    for (const h of headings) {
+      if (!displayTokens.includes(h)) displayTokens.push(h);
+    }
+  }
+
+  return { displayTokens, codeLines };
+}
+
+function renderDiagonalBackdrop(comp: ClientCatalogItem) {
+  const stage = document.getElementById('comp-bg-stage');
+  const plane = document.getElementById('comp-bg-plane');
+  if (!stage || !plane) return;
+
+  const { displayTokens, codeLines } = extractBackdropLines(comp);
+  const laneSpecs: Array<{ kind: 'display' | 'code'; dir: 'fwd' | 'rev'; dur: number; offset: number }> = [
+    { kind: 'display', dir: 'fwd', dur: 88, offset: 0 },
+    { kind: 'code', dir: 'rev', dur: 64, offset: 0 },
+    { kind: 'display', dir: 'rev', dur: 96, offset: 2 },
+    { kind: 'code', dir: 'fwd', dur: 58, offset: 4 },
+    { kind: 'display', dir: 'fwd', dur: 82, offset: 4 },
+    { kind: 'code', dir: 'rev', dur: 68, offset: 8 },
+    { kind: 'display', dir: 'rev', dur: 92, offset: 1 },
+    { kind: 'code', dir: 'fwd', dur: 62, offset: 12 },
+  ];
+
+  const html = laneSpecs
+    .map((lane) => {
+      let segment = '';
+      if (lane.kind === 'display') {
+        const items: string[] = [];
+        for (let i = 0; i < 6; i++) {
+          const tok = displayTokens[(lane.offset + i) % displayTokens.length];
+          items.push(
+            `<span>${escapeHtml(tok)}</span><span class="agy-bg-sep">//</span>`,
+          );
+        }
+        segment = items.join('');
+      } else {
+        const items: string[] = [];
+        for (let i = 0; i < 5; i++) {
+          const line = codeLines[(lane.offset + i) % codeLines.length];
+          items.push(
+            `<span><span class="agy-bg-dim">&gt; </span>${escapeHtml(line)}</span><span class="agy-bg-dim">///</span>`,
+          );
+        }
+        segment = items.join('');
+      }
+
+      const cls = lane.kind === 'display' ? 'agy-skill-bg-display' : 'agy-skill-bg-code';
+      return (
+        `<div class="agy-skill-bg-lane ${cls}" data-dir="${lane.dir}" style="--lane-dur:${lane.dur}s">` +
+        `<div class="agy-skill-bg-track">${segment}</div>` +
+        `<div class="agy-skill-bg-track" aria-hidden="true">${segment}</div>` +
+        `</div>`
+      );
+    })
+    .join('');
+
+  plane.innerHTML = html;
+  stage.dataset.ready = 'true';
+}
+
 function renderWAnswerHtml(answer: WQuestionAnswer): string {
   if (answer.points && answer.points.length >= 2) {
     return (
@@ -571,6 +690,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     window.__agyTemplates?.registerComponents([comp]);
 
     renderHeader(comp);
+    renderDiagonalBackdrop(comp);
     renderSummaryAndHeroMeta(comp);
     renderInstallBox(comp);
     renderReadView(comp);
@@ -606,6 +726,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
       comp.fileContent = rawResult.content;
       fallbackNotice?.classList.add('hidden');
       fallbackNotice?.classList.remove('flex');
+      renderDiagonalBackdrop(comp);
       renderInstallBox(comp);
     } else {
       fallbackNotice?.classList.remove('hidden');
