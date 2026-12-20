@@ -1,7 +1,7 @@
 ---
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import { HOME_TAB_ORDER, TYPE_META } from '../data/typeMeta';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, withBase } from '../config/site';
 import { CATALOG_MANIFEST, TOP_CATEGORIES } from '../data/catalog';
 
 const repoStats = (CATALOG_MANIFEST as { repoStats?: { stars?: number; forks?: number } }).repoStats || { stars: 0, forks: 0 };
@@ -33,7 +33,7 @@ const categoryBadge = (name: string) => {
       <div class="flex items-center justify-center gap-3 sm:gap-4 lg:gap-5 py-4 sm:py-5 max-w-full overflow-visible">
         <span class="w-12 h-12 sm:w-14 sm:h-14 lg:w-[76px] lg:h-[76px] rounded-xl sm:rounded-2xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] flex items-center justify-center shrink-0 shadow-[0_0_28px_var(--ry-green-glow)]">
           <img
-            src="/brand/agy-ryzone-logo.svg"
+            src={withBase('/brand/agy-ryzone-logo.svg')}
             alt="AGY TEMPLATES"
             width="48"
             height="48"
@@ -59,7 +59,7 @@ const categoryBadge = (name: string) => {
 
         <div class="hs-root" aria-label="GitHub repository statistics">
           <div class="hs-item">
-            <a class="hs-cell-wrap" href="/skills" title="Total components synced from julian-schulte/antigravity-templates">
+            <a class="hs-cell-wrap" href={withBase('/skills')} title="Total components synced from julian-schulte/antigravity-templates">
               <span class="hs-value">{CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')}</span>
               <span class="hs-label">Components</span>
             </a>
@@ -100,7 +100,7 @@ const categoryBadge = (name: string) => {
             </p>
           </div>
           <a
-            href="/skills"
+            href={withBase('/skills')}
             class="font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] whitespace-nowrap transition-colors"
           >
             Browse all →
@@ -110,7 +110,7 @@ const categoryBadge = (name: string) => {
         <div class="home-grid">
           {TOP_CATEGORIES.map((cat) => (
             <a
-              href={`/skills?category=${encodeURIComponent(cat.slug)}`}
+              href={withBase(`/skills?category=${encodeURIComponent(cat.slug)}`)}
               class="home-card group flex items-center gap-3 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3"
             >
               <span class="w-10 h-10 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-ui-mono text-[12px] font-bold tracking-[0.06em] flex items-center justify-center shrink-0 transition-shadow group-hover:shadow-[0_0_16px_var(--ry-green-glow)]">
@@ -141,7 +141,7 @@ const categoryBadge = (name: string) => {
             </p>
           </div>
           <a
-            href="/skills"
+            href={withBase('/skills')}
             class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline whitespace-nowrap"
           >
             All {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} →
@@ -205,7 +205,7 @@ const categoryBadge = (name: string) => {
             </p>
           </div>
           <a
-            href="/agents"
+            href={withBase('/agents')}
             class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline whitespace-nowrap"
           >
             Explore Agents →
@@ -304,7 +304,7 @@ const categoryBadge = (name: string) => {
         Credit to the original project: this catalog is forked from <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.upstreamRepo}</a> (MIT License, Copyright &copy; 2025 Daniel (San) Ávila) and inspired by <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">aitmpl.com</a>. Individual upstream skills, agents, commands, and mods retain their original open-source or vendor licenses.
       </p>
       <p>
-        Review full license texts and third-party notices on the <a href="/licenses" class="underline text-[var(--ry-green)] hover:opacity-80">Licenses &amp; Attribution</a> page (or <a href="/LICENSE.txt" class="underline hover:text-[var(--ry-green)]">/LICENSE.txt</a>). Machine-readable endpoints are available at <a href="/llms.txt" class="underline hover:text-[var(--ry-green)]">/llms.txt</a> and <a href="/openapi.json" class="underline hover:text-[var(--ry-green)]">/openapi.json</a>.
+        Review full license texts and third-party notices on the <a href={withBase('/licenses')} class="underline text-[var(--ry-green)] hover:opacity-80">Licenses &amp; Attribution</a> page (or <a href={withBase('/LICENSE.txt')} class="underline hover:text-[var(--ry-green)]">/LICENSE.txt</a>). Machine-readable endpoints are available at <a href={withBase('/llms.txt')} class="underline hover:text-[var(--ry-green)]">/llms.txt</a> and <a href={withBase('/openapi.json')} class="underline hover:text-[var(--ry-green)]">/openapi.json</a>.
       </p>
     </section>
   </div>

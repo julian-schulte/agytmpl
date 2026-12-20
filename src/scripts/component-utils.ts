@@ -69,13 +69,20 @@ export function getComponentUrl(type: string, slug: string, basePrefix = ''): st
   const cleanBase = basePrefix.replace(/\/+$/, '');
   const cleanType = encodeURIComponent(type);
   const cleanSlug = encodeURIComponent(slug);
-  return `${cleanBase}/${cleanType}/${cleanSlug}`;
+  // In subpath preview (e.g. /agytmpl-preview without Apache rewrite), route via /component/?id=...
+  if (cleanBase) {
+    return `${cleanBase}/component/?id=${cleanType}/${cleanSlug}`;
+  }
+  return `/${cleanType}/${cleanSlug}`;
 }
 
 export function getCanonicalShareUrl(type: string, slug: string, basePrefix = ''): string {
-  const path = getComponentUrl(type, slug, basePrefix);
-  if (typeof window === 'undefined') return `https://agytmpl.ryzone.de${path}`;
-  return `${window.location.origin}${path}`;
+  const cleanType = encodeURIComponent(type);
+  const cleanSlug = encodeURIComponent(slug);
+  if (typeof window === 'undefined' || basePrefix.replace(/\/+$/, '')) {
+    return `https://agytmpl.ryzone.de/${cleanType}/${cleanSlug}`;
+  }
+  return `${window.location.origin}/${cleanType}/${cleanSlug}`;
 }
 
 export function isAllowedRawUrl(url?: string): url is string {

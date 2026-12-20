@@ -1,6 +1,6 @@
 ---
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
-import { SITE_CONFIG } from '../../config/site';
+import { SITE_CONFIG, withBase } from '../../config/site';
 ---
 
 <DashboardLayout
@@ -20,7 +20,7 @@ import { SITE_CONFIG } from '../../config/site';
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[var(--color-text-tertiary)] min-w-0">
           <a
             id="comp-back-link"
-            href="/skills"
+            href={withBase('/skills')}
             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] hover:border-[var(--ry-green-border)] transition-colors shrink-0"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -29,9 +29,9 @@ import { SITE_CONFIG } from '../../config/site';
             <span id="comp-back-label">Back to Skills</span>
           </a>
           <span aria-hidden="true">/</span>
-          <a href="/" class="hover:text-[var(--ry-green)] transition-colors">Home</a>
+          <a href={withBase('/')} class="hover:text-[var(--ry-green)] transition-colors">Home</a>
           <span aria-hidden="true">/</span>
-          <a id="comp-crumb-type" href="/skills" class="capitalize hover:text-[var(--ry-green)] transition-colors">skills</a>
+          <a id="comp-crumb-type" href={withBase('/skills')} class="capitalize hover:text-[var(--ry-green)] transition-colors">skills</a>
           <span aria-hidden="true">/</span>
           <span id="comp-crumb-slug" class="text-[var(--color-text-primary)] truncate">loading...</span>
         </nav>
@@ -140,8 +140,8 @@ import { SITE_CONFIG } from '../../config/site';
         The requested Antigravity component could not be located in the current catalog.
       </p>
       <div class="pt-2 flex items-center justify-center gap-2.5 flex-wrap">
-        <a href="/skills" class="px-4 py-2 rounded-lg ry-btn-primary font-ui-mono text-[12.5px]">Browse Skills</a>
-        <a href="/" class="px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12.5px] text-[var(--color-text-primary)] hover:border-[var(--color-accent)]">Back to Home</a>
+        <a href={withBase('/skills')} class="px-4 py-2 rounded-lg ry-btn-primary font-ui-mono text-[12.5px]">Browse Skills</a>
+        <a href={withBase('/')} class="px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12.5px] text-[var(--color-text-primary)] hover:border-[var(--color-accent)]">Back to Home</a>
       </div>
     </div>
 
@@ -340,7 +340,7 @@ import { SITE_CONFIG } from '../../config/site';
           <h2 id="comp-related-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
             Related Components
           </h2>
-          <a id="comp-related-all-link" href="/skills" class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline">
+          <a id="comp-related-all-link" href={withBase('/skills')} class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline">
             View all →
           </a>
         </div>

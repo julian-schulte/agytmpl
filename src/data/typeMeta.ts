@@ -1,4 +1,5 @@
 import type { ComponentType } from './antigravity';
+import { withBase } from '../config/site';
 import forkSnapshot from './fork-snapshot.json';
 
 export interface TypeMeta {
@@ -26,7 +27,7 @@ export const TYPE_META: Record<ComponentType, TypeMeta> = {
     accentColor: '#00fe00',
     tintBg: 'rgba(0, 254, 0, 0.1)',
     heroGradient: 'linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%)',
-    href: '/skills',
+    href: withBase('/skills'),
     antigravityTarget: '.agents/skills/<name>/SKILL.md',
   },
   agents: {
@@ -38,7 +39,7 @@ export const TYPE_META: Record<ComponentType, TypeMeta> = {
     accentColor: '#00fe00',
     tintBg: 'rgba(0, 254, 0, 0.1)',
     heroGradient: 'linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%)',
-    href: '/agents',
+    href: withBase('/agents'),
     antigravityTarget: '.agents/skills/<name>/SKILL.md',
   },
   commands: {
@@ -50,7 +51,7 @@ export const TYPE_META: Record<ComponentType, TypeMeta> = {
     accentColor: '#00fe00',
     tintBg: 'rgba(0, 254, 0, 0.1)',
     heroGradient: 'linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%)',
-    href: '/commands',
+    href: withBase('/commands'),
     antigravityTarget: '.agents/skills/<name>/SKILL.md',
   },
   settings: {
@@ -62,7 +63,7 @@ export const TYPE_META: Record<ComponentType, TypeMeta> = {
     accentColor: '#00fe00',
     tintBg: 'rgba(0, 254, 0, 0.1)',
     heroGradient: 'linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%)',
-    href: '/settings',
+    href: withBase('/settings'),
     antigravityTarget: '~/.gemini/config/config.json',
   },
   hooks: {
@@ -74,7 +75,7 @@ export const TYPE_META: Record<ComponentType, TypeMeta> = {
     accentColor: '#00fe00',
     tintBg: 'rgba(0, 254, 0, 0.1)',
     heroGradient: 'linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%)',
-    href: '/hooks',
+    href: withBase('/hooks'),
     antigravityTarget: '.agents/hooks.json',
   },
   mcps: {
@@ -86,7 +87,7 @@ export const TYPE_META: Record<ComponentType, TypeMeta> = {
     accentColor: '#00fe00',
     tintBg: 'rgba(0, 254, 0, 0.1)',
     heroGradient: 'linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%)',
-    href: '/mcps',
+    href: withBase('/mcps'),
     antigravityTarget: '~/.gemini/config/mcp_config.json',
   },
   mods: {
@@ -98,7 +99,7 @@ export const TYPE_META: Record<ComponentType, TypeMeta> = {
     accentColor: '#00fe00',
     tintBg: 'rgba(0, 254, 0, 0.1)',
     heroGradient: 'linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%)',
-    href: '/mods',
+    href: withBase('/mods'),
     antigravityTarget: '.agents/plugins/<name>/plugin.json',
   },
   plugins: {
@@ -110,7 +111,7 @@ export const TYPE_META: Record<ComponentType, TypeMeta> = {
     accentColor: '#00fe00',
     tintBg: 'rgba(0, 254, 0, 0.1)',
     heroGradient: 'linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%)',
-    href: '/plugins',
+    href: withBase('/plugins'),
     antigravityTarget: '.agents/plugins/<name>/plugin.json',
   },
 };

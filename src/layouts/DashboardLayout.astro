@@ -4,7 +4,7 @@ import '../styles/global.css';
 import TypeIcon from '../components/TypeIcon.astro';
 import { BROWSE_TYPES, TYPE_META } from '../data/typeMeta';
 import { CATALOG_MANIFEST } from '../data/catalog';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, withBase } from '../config/site';
 import type { ComponentType } from '../data/antigravity';
 
 interface Props {
@@ -22,6 +22,8 @@ const {
 } = Astro.props;
 
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const isSubpathPreview = basePrefix.length > 0;
+const hubUrl = isSubpathPreview ? '/' : SITE_CONFIG.hostUrl;
 
 function formatEnglishTimestamp(iso: string): string {
   try {
@@ -54,8 +56,8 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <script is:inline>
       (function () {
         var stored = localStorage.getItem('agy-ryzone-theme');
@@ -364,11 +366,11 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
             class="px-3.5 py-3.5 border-b border-[var(--color-border)] flex items-center justify-between gap-2 min-h-[65px] bg-[var(--color-surface-0)]"
           >
             <a
-              href="/"
+              href={withBase('/')}
               class="flex items-center gap-2.5 group min-w-0 overflow-visible"
             >
               <span class="w-8 h-8 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] flex items-center justify-center shrink-0 shadow-[0_0_16px_var(--ry-green-glow)]">
-                <img src="/brand/agy-ryzone-logo.svg" alt="" width="22" height="22" class="w-5.5 h-5.5 object-contain" />
+                <img src={withBase('/brand/agy-ryzone-logo.svg')} alt="" width="22" height="22" class="w-5.5 h-5.5 object-contain" />
               </span>
               <span class="sidebar-text flex items-center leading-none min-w-0">
                 <span class="font-display text-[17px] font-bold text-[var(--color-text-primary)] tracking-[0.01em] whitespace-nowrap leading-[0.95] group-hover:text-[var(--ry-green)] transition-colors">
@@ -447,8 +449,8 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
               </span>
             </div>
 
-            <a href={SITE_CONFIG.hostUrl} target="_blank" rel="noopener noreferrer" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--ry-green)] font-semibold hover:bg-[var(--color-surface-2)] transition-colors">
-              <img src="/brand/agy-ryzone-logo.svg" alt="" width="18" height="18" class="w-4.5 h-4.5 shrink-0 object-contain" />
+            <a href={hubUrl} target={isSubpathPreview ? undefined : '_blank'} rel={isSubpathPreview ? undefined : 'noopener noreferrer'} class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--ry-green)] font-semibold hover:bg-[var(--color-surface-2)] transition-colors">
+              <img src={withBase('/brand/agy-ryzone-logo.svg')} alt="" width="18" height="18" class="w-4.5 h-4.5 shrink-0 object-contain" />
               <span class="sidebar-text truncate">ryzone.de</span>
             </a>
 
@@ -476,7 +478,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
             </a>
 
             <a
-              href="/licenses"
+              href={withBase('/licenses')}
               data-active={activeNav === 'licenses' ? 'true' : 'false'}
               class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-colors relative overflow-hidden"
             >
@@ -548,9 +550,9 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <nav aria-label="External links" class="hidden lg:flex items-center gap-1.5 font-ui-mono text-[12px]">
                 <a
-                  href={SITE_CONFIG.hostUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={hubUrl}
+                  target={isSubpathPreview ? undefined : '_blank'}
+                  rel={isSubpathPreview ? undefined : 'noopener noreferrer'}
                   class="px-2.5 py-1.5 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-semibold hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors whitespace-nowrap"
                 >
                   ryzone.de
@@ -620,36 +622,36 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
         <!-- Footer (Last-Updated Sync Timestamp & Licenses) -->
         <footer class="border-t border-[var(--color-border)] mt-12 pt-7 pb-20 sm:pb-16 px-6 text-center text-sm text-[var(--color-text-secondary)] bg-[var(--color-surface-1)]/60">
           <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]">
-            <a href={SITE_CONFIG.hostUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--ry-green)] font-semibold hover:underline transition-colors">ryzone.de</a>
+            <a href={hubUrl} target={isSubpathPreview ? undefined : '_blank'} rel={isSubpathPreview ? undefined : 'noopener noreferrer'} class="text-[var(--ry-green)] font-semibold hover:underline transition-colors">ryzone.de</a>
             <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ry-green)] transition-colors">GitHub</a>
             <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ry-green)] transition-colors">aitmpl.com</a>
             <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ry-green)] transition-colors">davila7/claude-code-templates</a>
-            <a href="/licenses" class="hover:text-[var(--ry-green)] transition-colors">Licenses</a>
-            <a href="/imprint" class="hover:text-[var(--ry-green)] transition-colors">Imprint</a>
-            <a href="/privacy" class="hover:text-[var(--ry-green)] transition-colors">Privacy</a>
-            <a href="/llms.txt" class="hover:text-[var(--ry-green)] transition-colors">llms.txt</a>
-            <a href="/openapi.json" class="hover:text-[var(--ry-green)] transition-colors">API</a>
+            <a href={withBase('/licenses')} class="hover:text-[var(--ry-green)] transition-colors">Licenses</a>
+            <a href={withBase('/imprint')} class="hover:text-[var(--ry-green)] transition-colors">Imprint</a>
+            <a href={withBase('/privacy')} class="hover:text-[var(--ry-green)] transition-colors">Privacy</a>
+            <a href={withBase('/llms.txt')} class="hover:text-[var(--ry-green)] transition-colors">llms.txt</a>
+            <a href={withBase('/openapi.json')} class="hover:text-[var(--ry-green)] transition-colors">API</a>
           </nav>
 
           <p class="mb-3 font-ui-mono text-[11px] uppercase tracking-[0.14em] text-[var(--color-text-tertiary)]">
-            AGY TEMPLATES · <a href="/licenses" class="underline hover:text-[var(--ry-green)] transition-colors">MIT License</a> · Based on aitmpl.com &amp; davila7/claude-code-templates
+            AGY TEMPLATES · <a href={withBase('/licenses')} class="underline hover:text-[var(--ry-green)] transition-colors">MIT License</a> · Based on aitmpl.com &amp; davila7/claude-code-templates
           </p>
 
           <div class="flex items-center justify-center gap-6 flex-wrap mb-4">
-            <a href="/skills" class="flex items-center gap-2 hover:text-[var(--ry-green)] transition-colors">
-              <img src="/icons/skills.svg" alt="" width="20" height="20" class="h-5 w-5" />
+            <a href={withBase('/skills')} class="flex items-center gap-2 hover:text-[var(--ry-green)] transition-colors">
+              <img src={withBase('/icons/skills.svg')} alt="" width="20" height="20" class="h-5 w-5" />
               <span>Skills</span>
             </a>
-            <a href="/hooks" class="flex items-center gap-2 hover:text-[var(--ry-green)] transition-colors">
-              <img src="/icons/hooks.svg" alt="" width="20" height="20" class="h-5 w-5" />
+            <a href={withBase('/hooks')} class="flex items-center gap-2 hover:text-[var(--ry-green)] transition-colors">
+              <img src={withBase('/icons/hooks.svg')} alt="" width="20" height="20" class="h-5 w-5" />
               <span>Hooks</span>
             </a>
-            <a href="/mcps" class="flex items-center gap-2 hover:text-[var(--ry-green)] transition-colors">
-              <img src="/icons/mcp.svg" alt="" width="20" height="20" class="h-5 w-5" />
+            <a href={withBase('/mcps')} class="flex items-center gap-2 hover:text-[var(--ry-green)] transition-colors">
+              <img src={withBase('/icons/mcp.svg')} alt="" width="20" height="20" class="h-5 w-5" />
               <span>MCPs</span>
             </a>
-            <a href="/plugins" class="flex items-center gap-2 hover:text-[var(--ry-green)] transition-colors">
-              <img src="/icons/plugins.svg" alt="" width="20" height="20" class="h-5 w-5" />
+            <a href={withBase('/plugins')} class="flex items-center gap-2 hover:text-[var(--ry-green)] transition-colors">
+              <img src={withBase('/icons/plugins.svg')} alt="" width="20" height="20" class="h-5 w-5" />
               <span>Plugins</span>
             </a>
           </div>
@@ -681,15 +683,15 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
               Antigravity customization &amp; install guide
             </button>
             <span class="text-[var(--color-text-tertiary)]" aria-hidden="true">·</span>
-            <a href="/licenses" class="underline hover:text-[var(--ry-green)] transition-colors">
+            <a href={withBase('/licenses')} class="underline hover:text-[var(--ry-green)] transition-colors">
               Open-source licenses &amp; attribution
             </a>
             <span class="text-[var(--color-text-tertiary)]" aria-hidden="true">·</span>
-            <a href="/imprint" class="underline hover:text-[var(--ry-green)] transition-colors">
+            <a href={withBase('/imprint')} class="underline hover:text-[var(--ry-green)] transition-colors">
               Imprint
             </a>
             <span class="text-[var(--color-text-tertiary)]" aria-hidden="true">·</span>
-            <a href="/privacy" class="underline hover:text-[var(--ry-green)] transition-colors">
+            <a href={withBase('/privacy')} class="underline hover:text-[var(--ry-green)] transition-colors">
               Privacy Policy
             </a>
           </p>
@@ -892,7 +894,7 @@ const forkStars = (CATALOG_MANIFEST as { repoStats?: { stars?: number } }).repoS
             <strong class="text-[var(--color-text-primary)]">Hooks &amp; MCPs:</strong> Lifecycle hooks use Antigravity's camelCase protojson schema (<code>PreToolUse</code>, <code>PostToolUse</code>, <code>SessionStart</code>, <code>Stop</code>). MCP configs support local Stdio and remote Streamable HTTP endpoints.
           </p>
           <p>
-            <strong class="text-[var(--color-text-primary)]">Live GitHub Data Source &amp; Licensing:</strong> All {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} components are synced from <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="underline text-[var(--color-accent)]">{SITE_CONFIG.sourceRepo}</a> (forked from MIT-licensed <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline text-[var(--color-accent)]">{SITE_CONFIG.upstreamRepo}</a>) and exposed as static JSON shards under <code>/catalog/manifest.json</code> and <code>/openapi.json</code>. See <a href="/licenses" class="underline text-[var(--color-accent)]">Licenses &amp; Attribution</a> for full open-source notices.
+            <strong class="text-[var(--color-text-primary)]">Live GitHub Data Source &amp; Licensing:</strong> All {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} components are synced from <a href={SITE_CONFIG.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="underline text-[var(--color-accent)]">{SITE_CONFIG.sourceRepo}</a> (forked from MIT-licensed <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline text-[var(--color-accent)]">{SITE_CONFIG.upstreamRepo}</a>) and exposed as static JSON shards under <code>/catalog/manifest.json</code> and <code>/openapi.json</code>. See <a href={withBase('/licenses')} class="underline text-[var(--color-accent)]">Licenses &amp; Attribution</a> for full open-source notices.
           </p>
         </div>
       </div>
