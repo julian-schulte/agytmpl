@@ -1,7 +1,7 @@
 ---
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import { HOME_TAB_ORDER, TYPE_META } from '../data/typeMeta';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, withBase } from '../config/site';
 import { CATALOG_MANIFEST, TOP_CATEGORIES } from '../data/catalog';
 
 const repoStats = (CATALOG_MANIFEST as { repoStats?: { stars?: number; forks?: number } }).repoStats || { stars: 0, forks: 0 };
@@ -24,64 +24,146 @@ const categoryBadge = (name: string) => {
 
 <DashboardLayout
   title="AGY TEMPLATES — Antigravity & Gemini Component Registry"
-  description="Browse and install 2,167+ Antigravity & Gemini components synced from julian-schulte/antigravity-templates (forked from davila7/claude-code-templates / aitmpl.com)."
+  description="Browse and install 2,175+ Antigravity & Gemini components synced from julian-schulte/antigravity-templates."
   activeNav="home"
 >
-  <div class="max-w-7xl mx-auto">
-    <!-- Hero Banner -->
-    <div class="px-4 sm:px-6 pt-2 sm:pt-3 pb-1 ry-hero-stagger">
-      <div class="flex items-center justify-center gap-3 sm:gap-4 lg:gap-5 py-4 sm:py-5 max-w-full overflow-visible">
-        <span class="w-12 h-12 sm:w-14 sm:h-14 lg:w-[76px] lg:h-[76px] rounded-xl sm:rounded-2xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] flex items-center justify-center shrink-0 shadow-[0_0_28px_var(--ry-green-glow)]">
-          <img
-            src="/brand/agy-ryzone-logo.svg"
-            alt="AGY TEMPLATES"
-            width="48"
-            height="48"
-            class="w-8 h-8 sm:w-9 sm:h-9 lg:w-12 lg:h-12 object-contain"
+  <!-- RYZONE Animated Hex-Constellation & Blueprint Backdrop -->
+  <div id="home-ryzone-bg" class="agy-home-bg" aria-hidden="true">
+    <svg class="agy-home-grid-svg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <defs>
+        <pattern id="ry-home-hex-pat" width="84" height="72.75" patternUnits="userSpaceOnUse">
+          <path
+            d="M42 0 L63 12.12 L63 36.37 L42 48.5 L21 36.37 L21 12.12 Z M0 36.37 L21 48.5 L21 72.75 M84 36.37 L63 48.5 L63 72.75"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="0.7"
           />
-        </span>
-        <span class="font-display text-[44px] sm:text-[54px] md:text-[56px] lg:text-[82px] font-bold text-[var(--color-text-primary)] tracking-[0.02em] leading-[0.86] uppercase whitespace-nowrap">
-          AGY TEMPLATES
-        </span>
-      </div>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#ry-home-hex-pat)" />
+    </svg>
 
-      <div class="mt-2 sm:mt-3 flex flex-col items-center gap-2 text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ry-green)]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[var(--ry-green)] ry-pulse-dot"></span>
-          <span>Antigravity &amp; Gemini Registry</span>
+    <div id="home-bg-constellation" class="agy-home-constellation">
+      <svg viewBox="0 0 900 900" class="agy-home-constellation-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Counter-rotating orbital telemetry rings -->
+        <circle cx="450" cy="450" r="395" class="agy-orbit agy-orbit-outer" />
+        <circle cx="450" cy="450" r="315" class="agy-orbit agy-orbit-inner" />
+
+        <!-- Radial axis spokes -->
+        <g class="agy-const-spokes">
+          <line x1="450" y1="90" x2="450" y2="210" />
+          <line x1="761.8" y1="270" x2="657.8" y2="330" />
+          <line x1="761.8" y1="630" x2="657.8" y2="570" />
+          <line x1="450" y1="810" x2="450" y2="690" />
+          <line x1="138.2" y1="630" x2="242.2" y2="570" />
+          <line x1="138.2" y1="270" x2="242.2" y2="330" />
+        </g>
+
+        <!-- Outer RYZONE hexagon track + traveling neon laser trace -->
+        <polygon points="450,90 761.8,270 761.8,630 450,810 138.2,630 138.2,270" class="agy-hex-wire" />
+        <polygon points="450,90 761.8,270 761.8,630 450,810 138.2,630 138.2,270" class="agy-hex-pulse agy-hex-pulse-1" />
+
+        <!-- Inner RYZONE hexagon track + counter-traveling pulse -->
+        <polygon points="450,210 657.8,330 657.8,570 450,690 242.2,570 242.2,330" class="agy-hex-wire-inner" />
+        <polygon points="450,210 657.8,330 657.8,570 450,690 242.2,570 242.2,330" class="agy-hex-pulse agy-hex-pulse-2" />
+
+        <!-- 6 pulsing vertex nodes -->
+        <circle cx="450" cy="90" r="4.5" class="agy-hex-node" style="animation-delay:0s" />
+        <circle cx="761.8" cy="270" r="4.5" class="agy-hex-node" style="animation-delay:0.6s" />
+        <circle cx="761.8" cy="630" r="4.5" class="agy-hex-node" style="animation-delay:1.2s" />
+        <circle cx="450" cy="810" r="4.5" class="agy-hex-node" style="animation-delay:1.8s" />
+        <circle cx="138.2" cy="630" r="4.5" class="agy-hex-node" style="animation-delay:2.4s" />
+        <circle cx="138.2" cy="270" r="4.5" class="agy-hex-node" style="animation-delay:3.0s" />
+      </svg>
+    </div>
+
+    <div class="agy-home-bg-glow"></div>
+    <div class="agy-home-bg-vignette"></div>
+    <div class="agy-skill-bg-grain"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto">
+    <!-- Redesigned Minimal RYZONE Hero Banner -->
+    <div class="px-4 sm:px-6 pt-8 sm:pt-12 pb-4 sm:pb-6 ry-hero-stagger">
+      <div class="flex flex-col items-center text-center">
+        <div class="flex items-center justify-center gap-4 sm:gap-5 max-w-full overflow-visible">
+          <span class="w-16 h-16 sm:w-20 sm:h-20 lg:w-[88px] lg:h-[88px] rounded-2xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] backdrop-blur-md flex items-center justify-center shrink-0 shadow-[0_0_40px_var(--ry-green-glow)]">
+            <img
+              src={withBase('/brand/agy-ryzone-logo.svg')}
+              alt="AGY TEMPLATES"
+              width="58"
+              height="58"
+              class="w-11 h-11 sm:w-13 sm:h-13 lg:w-15 lg:h-15 object-contain"
+            />
+          </span>
+          <h1 class="font-display text-[56px] sm:text-[78px] lg:text-[98px] font-bold text-[var(--color-text-primary)] tracking-[0.03em] leading-[0.82] uppercase whitespace-nowrap">
+            AGY TEMPLATES
+          </h1>
         </div>
-        <h1 class="font-display text-[32px] sm:text-[42px] leading-[0.98] font-bold uppercase text-[var(--color-text-primary)] text-balance mt-1">
-          <span class="sr-only">AGY TEMPLATES: </span>The best components for Antigravity &amp; Gemini, ready to install
-        </h1>
-        <p class="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[64ch]">
-          Skills, agents, MCP servers, hooks, settings, mods, and plugins — engineered for Antigravity &amp; Gemini.
+
+        <p class="mt-4 inline-flex items-center gap-2.5 font-ui-mono text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--ry-green)] ry-pulse-dot" aria-hidden="true"></span>
+          <span>Antigravity &amp; Gemini Registry</span>
         </p>
 
-        <div class="hs-root" aria-label="GitHub repository statistics">
-          <div class="hs-item">
-            <a class="hs-cell-wrap" href="/skills" title="Total components synced from julian-schulte/antigravity-templates">
-              <span class="hs-value">{CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')}</span>
-              <span class="hs-label">Components</span>
-            </a>
-          </div>
-          <div class="hs-item">
-            <a class="hs-cell-wrap" href="#categories" title="Unique categories across all component types on GitHub">
-              <span class="hs-value">{totalUniqueCategories}</span>
-              <span class="hs-label">Categories</span>
-            </a>
-          </div>
-          <div class="hs-item">
-            <a
-              class="hs-cell-wrap"
-              href={SITE_CONFIG.sourceRepoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Live GitHub stars on julian-schulte/antigravity-templates"
+        <!-- Bigger RYZONE Telemetry Counters (Animated Count-Up on Load) -->
+        <div
+          class="mt-8 sm:mt-10 w-full max-w-3xl grid grid-cols-3 gap-2.5 sm:gap-4"
+          aria-label="Live registry statistics"
+        >
+          <a
+            href={withBase('/skills')}
+            class="ry-stat-card group relative rounded-2xl border ry-glass ry-card-interactive px-3 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-center text-center overflow-hidden"
+            title="Total components synced from julian-schulte/antigravity-templates"
+          >
+            <span class="ry-stat-index" aria-hidden="true">01</span>
+            <span
+              class="ry-stat-value font-display text-[42px] sm:text-[62px] lg:text-[70px] leading-[0.86] font-bold text-[var(--ry-green)] tabular-nums"
+              data-count-target={CATALOG_MANIFEST.totalComponents}
             >
-              <span id="hero-fork-stars" class="hs-value">{repoStats.stars ?? 0}</span>
-              <span class="hs-label">GitHub Stars</span>
-            </a>
-          </div>
+              {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')}
+            </span>
+            <span class="mt-1.5 font-ui-mono text-[10px] sm:text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">
+              Components
+            </span>
+          </a>
+
+          <a
+            href="#categories"
+            class="ry-stat-card group relative rounded-2xl border ry-glass ry-card-interactive px-3 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-center text-center overflow-hidden"
+            title="Unique categories across all component types on GitHub"
+          >
+            <span class="ry-stat-index" aria-hidden="true">02</span>
+            <span
+              class="ry-stat-value font-display text-[42px] sm:text-[62px] lg:text-[70px] leading-[0.86] font-bold text-[var(--ry-green)] tabular-nums"
+              data-count-target={totalUniqueCategories}
+            >
+              {totalUniqueCategories}
+            </span>
+            <span class="mt-1.5 font-ui-mono text-[10px] sm:text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">
+              Categories
+            </span>
+          </a>
+
+          <a
+            href={SITE_CONFIG.sourceRepoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ry-stat-card group relative rounded-2xl border ry-glass ry-card-interactive px-3 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-center text-center overflow-hidden"
+            title="Live GitHub stars on julian-schulte/antigravity-templates"
+          >
+            <span class="ry-stat-index" aria-hidden="true">03</span>
+            <span
+              id="hero-fork-stars"
+              class="ry-stat-value font-display text-[42px] sm:text-[62px] lg:text-[70px] leading-[0.86] font-bold text-[var(--ry-green)] tabular-nums"
+              data-count-target={repoStats.stars ?? 0}
+            >
+              {repoStats.stars ?? 0}
+            </span>
+            <span class="mt-1.5 font-ui-mono text-[10px] sm:text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-colors">
+              GitHub Stars
+            </span>
+          </a>
         </div>
       </div>
     </div>
@@ -100,7 +182,7 @@ const categoryBadge = (name: string) => {
             </p>
           </div>
           <a
-            href="/skills"
+            href={withBase('/skills')}
             class="font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] whitespace-nowrap transition-colors"
           >
             Browse all →
@@ -110,7 +192,7 @@ const categoryBadge = (name: string) => {
         <div class="home-grid">
           {TOP_CATEGORIES.map((cat) => (
             <a
-              href={`/skills?category=${encodeURIComponent(cat.slug)}`}
+              href={withBase(`/skills?category=${encodeURIComponent(cat.slug)}`)}
               class="home-card group flex items-center gap-3 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3"
             >
               <span class="w-10 h-10 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-ui-mono text-[12px] font-bold tracking-[0.06em] flex items-center justify-center shrink-0 transition-shadow group-hover:shadow-[0_0_16px_var(--ry-green-glow)]">
@@ -141,7 +223,7 @@ const categoryBadge = (name: string) => {
             </p>
           </div>
           <a
-            href="/skills"
+            href={withBase('/skills')}
             class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline whitespace-nowrap"
           >
             All {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} →
@@ -205,7 +287,7 @@ const categoryBadge = (name: string) => {
             </p>
           </div>
           <a
-            href="/agents"
+            href={withBase('/agents')}
             class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline whitespace-nowrap"
           >
             Explore Agents →
@@ -304,7 +386,7 @@ const categoryBadge = (name: string) => {
         Credit to the original project: this catalog is forked from <a href={SITE_CONFIG.upstreamRepoUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">{SITE_CONFIG.upstreamRepo}</a> (MIT License, Copyright &copy; 2025 Daniel (San) Ávila) and inspired by <a href={SITE_CONFIG.upstreamSiteUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--ry-green)]">aitmpl.com</a>. Individual upstream skills, agents, commands, and mods retain their original open-source or vendor licenses.
       </p>
       <p>
-        Review full license texts and third-party notices on the <a href="/licenses" class="underline text-[var(--ry-green)] hover:opacity-80">Licenses &amp; Attribution</a> page (or <a href="/LICENSE.txt" class="underline hover:text-[var(--ry-green)]">/LICENSE.txt</a>). Machine-readable endpoints are available at <a href="/llms.txt" class="underline hover:text-[var(--ry-green)]">/llms.txt</a> and <a href="/openapi.json" class="underline hover:text-[var(--ry-green)]">/openapi.json</a>.
+        Review full license texts and third-party notices on the <a href={withBase('/licenses')} class="underline text-[var(--ry-green)] hover:opacity-80">Licenses &amp; Attribution</a> page (or <a href={withBase('/LICENSE.txt')} class="underline hover:text-[var(--ry-green)]">/LICENSE.txt</a>). Machine-readable endpoints are available at <a href={withBase('/llms.txt')} class="underline hover:text-[var(--ry-green)]">/llms.txt</a> and <a href={withBase('/openapi.json')} class="underline hover:text-[var(--ry-green)]">/openapi.json</a>.
       </p>
     </section>
   </div>

@@ -2,6 +2,7 @@ export const SITE_CONFIG = {
   brandName: 'AGY TEMPLATES',
   brandShort: 'AGY',
   fullTitle: 'AGY TEMPLATES — Antigravity & Gemini Component Registry',
+  siteUrl: 'https://agytmpl.ryzone.de',
   hostDomain: 'ryzone.de',
   hostUrl: 'https://ryzone.de',
   sourceRepo: 'julian-schulte/antigravity-templates',

@@ -1,0 +1,34 @@
+{
+  "name": "agytmpl",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI to install Antigravity skills, agents, commands, hooks, MCPs, settings, mods, and plugins from agytmpl.ryzone.de.",
+  "type": "module",
+  "bin": {
+    "agytmpl": "./bin/agytmpl.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "gemini",
+    "skills",
+    "agents",
+    "mcp",
+    "hooks",
+    "cli",
+    "ryzone"
+  ],
+  "author": "Julian Schulte (ryzone.de)",
+  "license": "MIT",
+  "homepage": "https://agytmpl.ryzone.de",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/julian-schulte/agytmpl.git",
+    "directory": "cli"
+  }
+}

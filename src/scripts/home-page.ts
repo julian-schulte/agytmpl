@@ -1,4 +1,10 @@
-import type { ClientCatalogItem } from './dashboard';
+import {
+  detectDefaultShell,
+  getComponentUrl,
+  getShellFileExt,
+  getShellLabel,
+  type ClientCatalogItem,
+} from './component-utils';
 import { escapeHtml, renderTypeIconSvg } from './type-icons';
 
 interface HomeCollection {
@@ -37,13 +43,10 @@ interface HomePayload {
   let homeData: HomePayload | null = null;
 
   function renderFeaturedCard(item: ClientCatalogItem, rankIdx: number): string {
+    const detailHref = getComponentUrl(item.type, item.slug, basePrefix);
     return (
-      '<a href="/' +
-      escapeHtml(item.type) +
-      '#' +
-      escapeHtml(item.slug) +
-      '" data-open-comp="' +
-      escapeHtml(item.id) +
+      '<a href="' +
+      escapeHtml(detailHref) +
       '" class="home-card ry-async-enter group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3">' +
       '<span class="flex items-center gap-2 min-w-0">' +
       '<span class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)] w-4 shrink-0 tabular-nums">' +
@@ -73,13 +76,10 @@ interface HomePayload {
   }
 
   function renderCompactCard(item: ClientCatalogItem, showTypeMeta: boolean): string {
+    const detailHref = getComponentUrl(item.type, item.slug, basePrefix);
     return (
-      '<a href="/' +
-      escapeHtml(item.type) +
-      '#' +
-      escapeHtml(item.slug) +
-      '" data-open-comp="' +
-      escapeHtml(item.id) +
+      '<a href="' +
+      escapeHtml(detailHref) +
       '" class="home-card ry-async-enter group flex flex-col gap-2 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3">' +
       '<span class="flex items-center gap-2 min-w-0">' +
       '<span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">' +
@@ -105,26 +105,22 @@ interface HomePayload {
     );
   }
 
-  const navPlatform =
-    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ||
-    navigator.platform ||
-    navigator.userAgent ||
-    '';
-  const isWindows = /win/i.test(navPlatform);
-  const bundleExt = isWindows ? '.ps1' : '.sh';
-  const bundleShell = isWindows ? 'PowerShell' : 'Bash';
+  const detectedShell = detectDefaultShell();
+  const isWindows = detectedShell === 'powershell';
+  const bundleExt = '.' + getShellFileExt(detectedShell);
+  const bundleShell = getShellLabel(detectedShell);
 
   function renderCollectionCard(col: HomeCollection): string {
     const pills = col.items
       .map(
         (ci) =>
-          '<li><button type="button" data-open-comp="' +
-          escapeHtml(ci.id) +
+          '<li><a href="' +
+          escapeHtml(getComponentUrl(ci.type, ci.slug, basePrefix)) +
           '" class="inline-flex items-center gap-1 rounded bg-[var(--color-surface-3)] px-1.5 py-0.5 font-ui-mono text-[0.75rem] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] cursor-pointer">' +
           renderTypeIconSvg(ci.type, 12) +
           '<span>' +
           escapeHtml(ci.slug) +
-          '</span></button></li>',
+          '</span></a></li>',
       )
       .join('');
 
@@ -231,6 +227,75 @@ interface HomePayload {
 
   loadHomeShelves();
 
+  // Animated RYZONE Count-Up for Hero Telemetry Counters
+  const prefersReducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const counterCurrentValues = new WeakMap<HTMLElement, number>();
+
+  function animateCounter(el: HTMLElement, target: number, durationMs = 1350, fromValue?: number) {
+    const cleanTarget = Math.max(0, Math.round(target));
+    const startVal = fromValue !== undefined ? fromValue : 0;
+    el.dataset.countTarget = String(cleanTarget);
+
+    if (prefersReducedMotion || cleanTarget === startVal) {
+      el.textContent = cleanTarget.toLocaleString('en-US');
+      counterCurrentValues.set(el, cleanTarget);
+      return;
+    }
+
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      // Smooth easeOutExpo curve
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const current = Math.round(startVal + (cleanTarget - startVal) * eased);
+      el.textContent = current.toLocaleString('en-US');
+      counterCurrentValues.set(el, current);
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  function startHeroCounters() {
+    const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-count-target]'));
+    counters.forEach((el, idx) => {
+      const target = Number(el.dataset.countTarget || 0);
+      if (!Number.isFinite(target)) return;
+      if (!prefersReducedMotion) el.textContent = '0';
+      window.setTimeout(() => {
+        animateCounter(el, target, 1250 + idx * 140, 0);
+      }, 120 + idx * 95);
+    });
+  }
+
+  // Trigger count-up cleanly once boot loader clears so users always see the climb
+  const bootLoader = document.getElementById('boot-loader');
+  if (bootLoader && !bootLoader.classList.contains('is-exiting') && bootLoader.style.display !== 'none') {
+    window.setTimeout(startHeroCounters, 320);
+  } else {
+    startHeroCounters();
+  }
+
+  // Subtle scroll parallax on the Home Hex-Constellation
+  const constellationEl = document.getElementById('home-bg-constellation');
+  if (constellationEl && !prefersReducedMotion) {
+    const scroller = document.getElementById('main-content');
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const y = scroller ? scroller.scrollTop : window.scrollY || 0;
+        const shiftY = Math.min(160, y * 0.14);
+        const rot = Math.min(18, y * 0.015);
+        constellationEl.style.transform = `translate3d(-50%, calc(-50% - ${shiftY.toFixed(1)}px), 0) rotate(${rot.toFixed(2)}deg)`;
+      });
+    };
+    scroller?.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   // Refresh live fork star count (cached 1h) from julian-schulte/antigravity-templates
   try {
     const cacheKey = 'agy-fork-stars-v1';
@@ -239,7 +304,10 @@ interface HomePayload {
       if (typeof n !== 'number' || !isFinite(n)) return;
       const h1 = document.getElementById('hero-fork-stars');
       const h2 = document.getElementById('header-fork-stars');
-      if (h1) h1.textContent = String(n);
+      if (h1) {
+        const cur = counterCurrentValues.get(h1) ?? Number(h1.dataset.countTarget || 0);
+        if (cur !== n) animateCounter(h1, n, 700, cur);
+      }
       if (h2) h2.textContent = String(n);
     };
     if (cached && typeof cached.stars === 'number') updateStars(cached.stars);

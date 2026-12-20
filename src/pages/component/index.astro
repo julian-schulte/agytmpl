@@ -1,0 +1,439 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { SITE_CONFIG, withBase } from '../../config/site';
+---
+
+<DashboardLayout
+  title="Component — AGY TEMPLATES"
+  description="Inspect, read, share, and install Antigravity skills, agents, commands, hooks, MCPs, and settings."
+  activeNav="skills"
+>
+  <!-- RYZONE Tech-Noir Diagonal Rising Skill-Code Backdrop -->
+  <div id="comp-bg-stage" class="agy-skill-bg" data-ready="false" aria-hidden="true">
+    <div id="comp-bg-plane" class="agy-skill-bg-plane"></div>
+    <div class="agy-skill-bg-vignette"></div>
+    <div class="agy-skill-bg-grain"></div>
+  </div>
+
+  <!-- Foreground Content Wrapper (floats above diagonal backdrop for true frosted-glass refraction) -->
+  <div class="relative z-10">
+  <!-- Hero Band -->
+  <div
+    id="comp-hero-band"
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-7"
+    style="background: linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-5xl mx-auto space-y-6">
+      <!-- Top Action Bar: Back Button + Share / Stack / GitHub on exact same height & size -->
+      <div class="flex items-center justify-between gap-2.5 flex-wrap font-ui-mono text-[12px]">
+        <a
+          id="comp-back-link"
+          href={withBase('/skills')}
+          class="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] hover:border-[var(--ry-green-border)] font-medium transition-colors shrink-0"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span id="comp-back-label">Back to Skills</span>
+        </a>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            id="comp-share-btn"
+            class="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-semibold hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Share</span>
+          </button>
+
+          <button
+            type="button"
+            id="comp-copy-link-btn"
+            class="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] font-medium transition-colors cursor-pointer"
+            title="Copy direct URL"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>Copy Link</span>
+          </button>
+
+          <button
+            type="button"
+            id="comp-stack-toggle"
+            class="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-primary)] hover:border-[var(--color-accent)] font-semibold transition-colors cursor-pointer"
+          >
+            + Add to Stack
+          </button>
+
+          <a
+            id="comp-github-link"
+            href={SITE_CONFIG.sourceRepoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 h-9 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] font-medium transition-colors"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Skill Identity: Clean Icon + Title + Generous Whitespace + Short Description & Right-Aligned Tags -->
+      <div class="flex items-start gap-4 min-w-0">
+        <div
+          id="comp-type-icon"
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
+          style="background-color: var(--ry-green-subtle); border-color: var(--ry-green-border); color: var(--ry-green);"
+        ></div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h1 id="comp-title" class="font-display text-[36px] sm:text-[48px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.9] break-words">
+              Loading component...
+            </h1>
+            <a
+              id="comp-author-link"
+              href={SITE_CONFIG.sourceRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden items-center gap-2 h-8 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)]/85 hover:border-[var(--ry-green-border)] hover:text-[var(--ry-green)] text-[var(--color-text-secondary)] font-ui-mono text-[12px] transition-colors shrink-0 max-w-full"
+              title="View author on GitHub"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0 opacity-85">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span class="text-[var(--color-text-tertiary)] text-[11px]">by</span>
+              <span id="comp-author-name" class="font-semibold text-[var(--color-text-primary)] truncate max-w-[180px] sm:max-w-[240px]"></span>
+              <span class="text-[11px] opacity-75" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="mt-4 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <p id="comp-desc" class="text-[14px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl"></p>
+            <div id="comp-hero-tags" class="flex flex-wrap items-center lg:justify-end gap-1.5 shrink-0 lg:max-w-xs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-10 space-y-6">
+    <!-- Loading Skeleton -->
+    <div id="comp-loading-state" class="space-y-4">
+      <div class="rounded-2xl border ry-glass p-5">
+        <div class="skel h-6 w-40"></div>
+      </div>
+      <div class="rounded-2xl border ry-glass p-5 space-y-3">
+        <div class="skel h-6 w-56"></div>
+        <div class="skel h-28 w-full rounded-xl"></div>
+      </div>
+    </div>
+
+    <!-- Not Found Fallback -->
+    <div id="comp-not-found" class="hidden text-center py-16 px-5 rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-1)] space-y-3">
+      <h2 class="font-display text-[32px] font-bold uppercase text-[var(--color-text-primary)]">Component Not Found</h2>
+      <p class="text-[13.5px] text-[var(--color-text-secondary)] max-w-md mx-auto">
+        The requested Antigravity component could not be located in the current catalog.
+      </p>
+      <div class="pt-2 flex items-center justify-center gap-2.5 flex-wrap">
+        <a href={withBase('/skills')} class="px-4 py-2 rounded-lg ry-btn-primary font-ui-mono text-[12.5px]">Browse Skills</a>
+        <a href={withBase('/')} class="px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12.5px] text-[var(--color-text-primary)] hover:border-[var(--color-accent)]">Back to Home</a>
+      </div>
+    </div>
+
+    <!-- Loaded Content Wrapper -->
+    <div id="comp-main-body" class="hidden space-y-6">
+      <!-- 1. Collapsible AI Summary (Green Trigger Button + Smooth Unfolding Panel) -->
+      <section
+        id="comp-summary-card"
+        data-open="false"
+        aria-labelledby="comp-summary-btn-label"
+        class="agy-summary-card"
+      >
+        <div class="flex items-center">
+          <button
+            type="button"
+            id="comp-summary-toggle"
+            aria-expanded="false"
+            aria-controls="comp-summary-panel"
+            class="inline-flex items-center gap-2.5 h-10 px-4 rounded-xl ry-btn-primary font-ui-mono text-[12.5px] tracking-wide cursor-pointer shadow-[0_0_24px_var(--ry-green-glow)]"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" />
+            </svg>
+            <span id="comp-summary-btn-label">Get AI Summary</span>
+            <svg
+              class="agy-summary-chevron"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="comp-summary-panel" class="agy-summary-body-wrap" aria-hidden="true">
+          <div class="agy-summary-body-inner">
+            <div class="mt-4 rounded-2xl border ry-glass px-6 py-6 sm:px-8 sm:py-7">
+              <div class="agy-w-stack">
+                <!-- 1. Outcome -->
+                <div class="agy-w-section">
+                  <div class="agy-w-head">
+                    <span class="agy-w-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                      </svg>
+                    </span>
+                    <h3 class="agy-w-label">What do you get?</h3>
+                  </div>
+                  <div id="comp-w-outcome" class="agy-w-content"></div>
+                </div>
+
+                <!-- 2. Concrete Use Cases -->
+                <div class="agy-w-section">
+                  <div class="agy-w-head">
+                    <span class="agy-w-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                    </span>
+                    <h3 class="agy-w-label">Concrete use cases</h3>
+                  </div>
+                  <div id="comp-w-usecases" class="agy-w-content"></div>
+                </div>
+
+                <!-- 3. Requirements & Prerequisites -->
+                <div class="agy-w-section">
+                  <div class="agy-w-head">
+                    <span class="agy-w-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      </svg>
+                    </span>
+                    <h3 class="agy-w-label">Requirements &amp; prerequisites</h3>
+                  </div>
+                  <div id="comp-w-requirements" class="agy-w-content"></div>
+                </div>
+
+                <!-- 4. How it works -->
+                <div class="agy-w-section">
+                  <div class="agy-w-head">
+                    <span class="agy-w-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                        <polyline points="2 17 12 22 22 17" />
+                        <polyline points="2 12 12 17 22 12" />
+                      </svg>
+                    </span>
+                    <h3 class="agy-w-label">How it works</h3>
+                  </div>
+                  <div id="comp-w-workflow" class="agy-w-content"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Install Command Card (macOS, Windows PowerShell, Linux Bash & npx) -->
+      <section aria-labelledby="comp-install-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="comp-install-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Install for Antigravity
+            </h2>
+            <p class="text-[12px] font-ui-mono text-[var(--color-text-tertiary)] mt-1">
+              Target: <code id="comp-target-path" class="px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-primary)] border border-[var(--color-border)]"></code>
+            </p>
+          </div>
+
+          <!-- Scope Switcher + Official "Open in Antigravity" Press Button -->
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <a
+              id="comp-open-agy-btn"
+              href="antigravity://open"
+              class="inline-flex items-center rounded-[6px] transition-transform duration-150 hover:-translate-y-[1px] hover:brightness-110 shrink-0"
+              title="Open in Antigravity with a pre-filled install prompt (requires Antigravity installed)"
+            >
+              <img
+                src={withBase('/brand/open_dark_32.svg')}
+                alt="Open in Antigravity"
+                width="168"
+                height="32"
+                class="agy-open-btn-dark h-8 w-auto block"
+              />
+              <img
+                src={withBase('/brand/open_light_32.svg')}
+                alt="Open in Antigravity"
+                width="168"
+                height="32"
+                class="agy-open-btn-light h-8 w-auto"
+              />
+            </a>
+
+            <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
+              <button type="button" data-cp-scope="workspace" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
+                Workspace (.agents/)
+              </button>
+              <button type="button" data-cp-scope="global" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
+                Global (~/.gemini/config/)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform / Shell Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="inline-flex flex-wrap items-center gap-1.5 font-ui-mono text-[12px]" role="tablist" aria-label="Install method">
+            <button type="button" data-cp-shell="macos" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+              macOS (Zsh)
+            </button>
+            <button type="button" data-cp-shell="powershell" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+              Windows (PowerShell)
+            </button>
+            <button type="button" data-cp-shell="bash" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+              Linux (Bash)
+            </button>
+            <button type="button" data-cp-shell="npx" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+              npx CLI
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="comp-download-script-btn"
+              class="px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+            >
+              Download Script
+            </button>
+            <button
+              type="button"
+              id="comp-copy-install-btn"
+              class="px-3.5 py-1.5 rounded-lg ry-btn-primary font-ui-mono text-[12px] cursor-pointer"
+            >
+              Copy Install Command
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)] overflow-hidden">
+          <pre id="comp-install-code" class="p-4 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto max-h-[32vh] whitespace-pre"></pre>
+        </div>
+
+        <p id="comp-npx-note" class="hidden text-[12px] text-[var(--color-text-tertiary)] font-ui-mono">
+          Cross-platform Node.js CLI (macOS, Windows &amp; Linux, requires Node 18+). Source available in <code>cli/</code>.
+        </p>
+      </section>
+
+      <!-- 3. Read Mode (Styled Markdown Viewer + Raw Source Toggle) -->
+      <section aria-labelledby="comp-reader-heading" class="rounded-2xl border ry-glass overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-[var(--color-border)] bg-[var(--color-surface-1)]/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-wrap">
+            <h2 id="comp-reader-heading" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+              Read Mode
+            </h2>
+            <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
+              <button type="button" data-cp-read="rendered" class="cp-read-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
+                Rendered
+              </button>
+              <button type="button" data-cp-read="raw" class="cp-read-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
+                Raw Source
+              </button>
+              <button type="button" id="comp-tab-license" data-cp-read="license" class="cp-read-btn hidden px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
+                License
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="comp-copy-file-btn"
+              class="px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+            >
+              Copy File
+            </button>
+            <button
+              type="button"
+              id="comp-download-file-btn"
+              class="px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+            >
+              Download File
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="comp-fallback-notice"
+          class="hidden px-5 py-3 border-b border-amber-500/35 bg-amber-500/10 text-amber-200 font-ui-mono text-[12px] items-center justify-between gap-3 flex-wrap"
+        >
+          <span>Full live file could not be loaded from GitHub — showing summary fallback.</span>
+          <a
+            id="comp-fallback-gh-link"
+            href={SITE_CONFIG.sourceRepoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline font-semibold text-amber-100 hover:text-[var(--ry-green)]"
+          >
+            Open on GitHub ↗
+          </a>
+        </div>
+
+        <div id="comp-rendered-view" class="p-5 sm:p-7"></div>
+        <div id="comp-raw-view" class="hidden bg-[var(--color-surface-0)]">
+          <pre id="comp-raw-code" class="p-5 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto whitespace-pre"></pre>
+        </div>
+        <div id="comp-license-view" class="hidden bg-[var(--color-surface-0)]">
+          <div class="px-5 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-surface-1)]/60 flex items-center justify-between gap-3 font-ui-mono text-[11.5px]">
+            <span class="inline-flex items-center gap-2 text-[var(--color-text-secondary)]">
+              <span class="px-2 py-0.5 rounded-md border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-semibold" id="comp-license-filename">LICENSE.txt</span>
+              <span>Repository license file</span>
+            </span>
+            <a
+              id="comp-license-gh-link"
+              href={SITE_CONFIG.sourceRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--ry-green)] hover:underline"
+            >
+              View on GitHub ↗
+            </a>
+          </div>
+          <pre id="comp-license-code" class="p-5 text-[12.5px] font-ui-mono leading-relaxed text-[var(--color-text-secondary)] overflow-x-auto whitespace-pre-wrap break-words"></pre>
+        </div>
+      </section>
+
+      <!-- 4. Related Components -->
+      <section id="comp-related-section" aria-labelledby="comp-related-heading" class="hidden space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="comp-related-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Related Components
+          </h2>
+          <a id="comp-related-all-link" href={withBase('/skills')} class="font-ui-mono text-[12px] text-[var(--ry-green)] hover:underline">
+            View all →
+          </a>
+        </div>
+        <div id="comp-related-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </section>
+    </div>
+  </div>
+  </div>
+
+  <script src="../../scripts/component-page.ts"></script>
+</DashboardLayout>

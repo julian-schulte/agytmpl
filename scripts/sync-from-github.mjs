@@ -18,7 +18,9 @@ const SOURCE_REPO = process.env.SOURCE_REPO || 'julian-schulte/antigravity-templ
 const SOURCE_BRANCH = process.env.SOURCE_BRANCH || 'main';
 const RAW_BASE = `https://raw.githubusercontent.com/${SOURCE_REPO}/${SOURCE_BRANCH}`;
 const GITHUB_BASE = `https://github.com/${SOURCE_REPO}/blob/${SOURCE_BRANCH}`;
+const SITE_ORIGIN = 'https://agytmpl.ryzone.de';
 const IF_CHANGED = process.argv.includes('--if-changed');
+const STRICT_GATE = process.argv.includes('--strict');
 
 const TYPES = ['skills', 'agents', 'commands', 'settings', 'hooks', 'mcps', 'mods', 'plugins'];
 
@@ -112,6 +114,50 @@ function resolveRawRelativePath(type, rawPath) {
       : `cli-tool/components/plugins/${clean}/source.json`;
   }
   return `cli-tool/components/${type}/${clean}`;
+}
+
+function resolveDashboardCachePath(type, rawPath) {
+  const clean = String(rawPath || '')
+    .replace(/^\/+/, '')
+    .replace(/\/(?:SKILL|README)\.md$/i, '')
+    .replace(/\/source\.json$/i, '')
+    .replace(/\.(?:md|json)$/i, '');
+  if (!clean) return null;
+  return `dashboard/public/component-content/${type}/${clean}.json`;
+}
+
+function resolveGithubUrl(stdPath, entry) {
+  const externalCandidate = entry?.source?.url || entry?.repo || '';
+  if (typeof externalCandidate === 'string' && /^https:\/\/github\.com\//i.test(externalCandidate.trim())) {
+    return externalCandidate.trim();
+  }
+  if (entry?.source?.repo && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(entry.source.repo)) {
+    return `https://github.com/${entry.source.repo}`;
+  }
+  return `${GITHUB_BASE}/${stdPath}`;
+}
+
+async function fetchRepoFileTree() {
+  const headers = { 'User-Agent': 'agy-templates-ryzone-sync' };
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${SOURCE_REPO}/git/trees/${SOURCE_BRANCH}?recursive=1`,
+      { headers },
+    );
+    if (!res.ok) {
+      console.warn(`[sync] Could not fetch git tree (HTTP ${res.status}); falling back to metadata-only resolution.`);
+      return null;
+    }
+    const data = await res.json();
+    if (!Array.isArray(data.tree)) return null;
+    return new Set(data.tree.map((node) => node.path));
+  } catch (err) {
+    console.warn('[sync] Could not fetch git tree:', err?.message || err);
+    return null;
+  }
 }
 
 function resolveAntigravityTargets(type, slug) {
@@ -307,11 +353,17 @@ async function main() {
 
   const url = `${RAW_BASE}/docs/components.json`;
   console.log(`[sync] Fetching ${url} ...`);
-  const res = await fetch(url, { headers: { 'User-Agent': 'agy-templates-ryzone-sync' } });
+  const [res, repoFiles] = await Promise.all([
+    fetch(url, { headers: { 'User-Agent': 'agy-templates-ryzone-sync' } }),
+    fetchRepoFileTree(),
+  ]);
   if (!res.ok) {
     throw new Error(`Failed to fetch components.json: HTTP ${res.status}`);
   }
   const raw = await res.json();
+  if (repoFiles) {
+    console.log(`[sync] Loaded repository tree (${repoFiles.size} paths) for live rawUrl validation.`);
+  }
 
   fs.mkdirSync(outPublicDir, { recursive: true });
 
@@ -319,8 +371,12 @@ async function main() {
   const categoriesByType = {};
   const globalCategoryCounts = {};
   const topByType = {};
+  const itemsByType = {};
   const searchIndex = [];
   let totalComponents = 0;
+  let verifiedRawUrls = 0;
+  let externalResolved = 0;
+  const unresolvedPaths = [];
 
   for (const type of TYPES) {
     const sourceList = Array.isArray(raw[type]) ? [...raw[type]] : [];
@@ -345,12 +401,37 @@ async function main() {
       }
       seenIds.add(id);
 
-      const repoPath = resolveRawRelativePath(type, entry.path || `${category}/${slug}`);
+      const rawEntryPath = entry.path || `${category}/${slug}`;
+      const stdPath = resolveRawRelativePath(type, rawEntryPath);
+      const cachePath = resolveDashboardCachePath(type, rawEntryPath);
+      const isExternal = Boolean(entry.source && (entry.source.repo || entry.source.url));
+
+      let repoPath = stdPath;
+      if (repoFiles) {
+        if (!isExternal && repoFiles.has(stdPath)) {
+          repoPath = stdPath;
+          verifiedRawUrls++;
+        } else if (cachePath && repoFiles.has(cachePath)) {
+          repoPath = cachePath;
+          verifiedRawUrls++;
+          externalResolved++;
+        } else if (repoFiles.has(stdPath)) {
+          repoPath = stdPath;
+          verifiedRawUrls++;
+        } else {
+          unresolvedPaths.push({ type, slug, expected: stdPath, cachePath });
+        }
+      } else if (isExternal && cachePath) {
+        repoPath = cachePath;
+        externalResolved++;
+      }
+
       const targets = resolveAntigravityTargets(type, slug);
       const description =
         replaceClaudeWithAntigravity(entry.description) ||
         'Pre-built component adapted for Antigravity and Gemini workspaces.';
       const downloads = Number.isFinite(Number(entry.downloads)) ? Number(entry.downloads) : 0;
+      const license = String(entry.license || entry.source?.license || '').trim();
 
       const item = {
         id,
@@ -361,9 +442,10 @@ async function main() {
         description,
         downloads: 0,
         author: replaceClaudeWithAntigravity(entry.author || ''),
+        ...(license ? { license } : {}),
         repoPath,
         rawUrl: `${RAW_BASE}/${repoPath}`,
-        githubUrl: `${GITHUB_BASE}/${repoPath}`,
+        githubUrl: resolveGithubUrl(stdPath, entry),
         ...targets,
       };
       globalCategoryCounts[category] = (globalCategoryCounts[category] || 0) + 1;
@@ -376,6 +458,7 @@ async function main() {
     counts[type] = cleanNormalized.length;
     totalComponents += cleanNormalized.length;
     categoriesByType[type] = Array.from(new Set(cleanNormalized.map((i) => i.category))).sort();
+    itemsByType[type] = cleanNormalized;
 
     fs.writeFileSync(
       path.join(outPublicDir, `${type}.json`),
@@ -450,6 +533,12 @@ async function main() {
     totalComponents,
     totalUniqueCategories,
     counts,
+    quality: {
+      treeValidated: Boolean(repoFiles),
+      verifiedRawUrls,
+      externalResolved,
+      unresolvedRawUrls: unresolvedPaths.length,
+    },
     endpoints: {
       manifest: '/catalog/manifest.json',
       searchIndex: '/catalog/search-index.json',
@@ -485,7 +574,7 @@ async function main() {
         url: 'https://github.com/davila7/claude-code-templates/blob/main/LICENSE',
       },
     },
-    servers: [{ url: 'https://ryzone.de' }],
+    servers: [{ url: SITE_ORIGIN }],
     paths: {
       '/catalog/manifest.json': {
         get: { summary: 'Get sync timestamp, commit hash and counts by type', responses: { '200': { description: 'Catalog manifest' } } },
@@ -504,6 +593,140 @@ async function main() {
   };
   fs.writeFileSync(path.join(APP_ROOT, 'public', 'openapi.json'), JSON.stringify(openapi, null, 2));
 
+  // Generate llmstxt.org compliant /llms.txt (curated index) and /llms-full.txt (complete 2,175+ component directory)
+  const typeTitles = {
+    skills: 'Skills',
+    agents: 'Agents',
+    commands: 'Commands',
+    settings: 'Settings',
+    hooks: 'Hooks',
+    mcps: 'MCP Servers',
+    mods: 'Mods',
+    plugins: 'Plugins',
+  };
+  const escapeXml = (s) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  const shortLine = (s, max = 140) => {
+    const clean = String(s || '').replace(/\s+/g, ' ').trim();
+    return clean.length > max ? clean.slice(0, max - 1).trimEnd() + '…' : clean;
+  };
+
+  const featuredSkills = (itemsByType.skills || []).slice(0, 60);
+  const featuredAgents = (itemsByType.agents || []).slice(0, 20);
+  const featuredMcps = (itemsByType.mcps || []).slice(0, 15);
+
+  const llmsLines = [
+    '# AGY TEMPLATES',
+    '',
+    `> Open component registry of ${totalComponents.toLocaleString('en-US')} Antigravity & Gemini-ready skills, agents, workflow commands, hooks, MCP servers, settings, mods, and plugins hosted at ${SITE_ORIGIN}.`,
+    '',
+    `Last synced: ${syncedAt} (commit \`${manifest.sourceCommitShort || 'main'}\` from https://github.com/${SOURCE_REPO}).`,
+    '',
+    '## Quick Install',
+    '- CLI (macOS, Windows, Linux): `npx agytmpl add <type>/<slug>` (add `--global` for `~/.gemini/config/`)',
+    '- Deep Link: `antigravity://open?prompt=...` (available via the "Open in Antigravity" button on every component page)',
+    '- Native paths: Workspace `.agents/skills/<slug>/SKILL.md` | Global `~/.gemini/config/skills/<slug>/SKILL.md`',
+    '',
+    '## Browse Hubs',
+    ...TYPES.map(
+      (t) => `- [${typeTitles[t]} (${counts[t] || 0})](${SITE_ORIGIN}/${t}): Browse all ${counts[t] || 0} Antigravity ${typeTitles[t].toLowerCase()}.`,
+    ),
+    `- [Complete Component Directory (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt): Full markdown index of all ${totalComponents} components with direct URLs and descriptions.`,
+    '',
+    '## Popular Antigravity Skills',
+    ...featuredSkills.map(
+      (s) =>
+        `- [${s.name}](${SITE_ORIGIN}/skills/${encodeURIComponent(s.slug)}) (\`${s.category}\`): ${shortLine(s.description, 150)}`,
+    ),
+    '',
+    '## Popular Agents',
+    ...featuredAgents.map(
+      (a) =>
+        `- [${a.name}](${SITE_ORIGIN}/agents/${encodeURIComponent(a.slug)}) (\`${a.category}\`): ${shortLine(a.description, 140)}`,
+    ),
+    '',
+    '## Popular MCP Servers',
+    ...featuredMcps.map(
+      (m) =>
+        `- [${m.name}](${SITE_ORIGIN}/mcps/${encodeURIComponent(m.slug)}) (\`${m.category}\`): ${shortLine(m.description, 140)}`,
+    ),
+    '',
+    '## Machine-Readable Catalog API',
+    `- [Catalog Manifest](${SITE_ORIGIN}/catalog/manifest.json): Sync timestamp, commit hash, quality stats, and counts by type.`,
+    `- [Full Search Index](${SITE_ORIGIN}/catalog/search-index.json): Lightweight JSON array of all ${totalComponents} components.`,
+    ...TYPES.map(
+      (t) => `- [${typeTitles[t]} JSON Shard](${SITE_ORIGIN}/catalog/${t}.json): Complete metadata for all ${counts[t] || 0} ${typeTitles[t].toLowerCase()}.`,
+    ),
+    `- [OpenAPI 3.1 Spec](${SITE_ORIGIN}/openapi.json)`,
+    `- [Sitemap XML](${SITE_ORIGIN}/sitemap.xml)`,
+    '',
+    '## Attribution & Licenses',
+    `- Website: ${SITE_ORIGIN} (Part of https://ryzone.de)`,
+    `- Data Repository: https://github.com/${SOURCE_REPO}`,
+    '- Website Repository: https://github.com/julian-schulte/agytmpl',
+    '- Upstream Credit: https://github.com/davila7/claude-code-templates (MIT License, Copyright (c) 2025 Daniel (San) Ávila) / https://www.aitmpl.com/',
+    `- License Overview: ${SITE_ORIGIN}/licenses and ${SITE_ORIGIN}/LICENSE.txt`,
+    '',
+  ];
+  fs.writeFileSync(path.join(APP_ROOT, 'public', 'llms.txt'), llmsLines.join('\n'), 'utf8');
+
+  const llmsFullLines = [
+    '# AGY TEMPLATES — Full Component Directory',
+    '',
+    `> Complete index of all ${totalComponents.toLocaleString('en-US')} Antigravity & Gemini components at ${SITE_ORIGIN} (synced ${syncedAt}).`,
+    '',
+    'Install any component via `npx agytmpl add <type>/<slug>` or open its direct page URL below.',
+    '',
+  ];
+  for (const t of TYPES) {
+    const list = itemsByType[t] || [];
+    llmsFullLines.push(`## ${typeTitles[t]} (${list.length})`, '');
+    for (const item of list) {
+      llmsFullLines.push(
+        `- [${item.name}](${SITE_ORIGIN}/${t}/${encodeURIComponent(item.slug)}) | \`${item.category}\` | \`${item.antigravityKind}\` — ${shortLine(item.description, 160)}`,
+      );
+    }
+    llmsFullLines.push('');
+  }
+  fs.writeFileSync(path.join(APP_ROOT, 'public', 'llms-full.txt'), llmsFullLines.join('\n'), 'utf8');
+
+  // Generate sitemap.xml covering Home, all 8 category hubs, /licenses, and every shareable component URL
+  const lastmodDate = syncedAt.slice(0, 10);
+  const sitemapEntries = [
+    { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'daily' },
+    ...TYPES.map((t) => ({ loc: `${SITE_ORIGIN}/${t}`, priority: '0.9', changefreq: 'daily' })),
+    { loc: `${SITE_ORIGIN}/licenses`, priority: '0.4', changefreq: 'monthly' },
+  ];
+  const seenSitemapLocs = new Set(sitemapEntries.map((e) => e.loc));
+  for (const t of TYPES) {
+    for (const item of itemsByType[t] || []) {
+      const loc = `${SITE_ORIGIN}/${t}/${encodeURIComponent(item.slug)}`;
+      if (seenSitemapLocs.has(loc)) continue;
+      seenSitemapLocs.add(loc);
+      sitemapEntries.push({
+        loc,
+        priority: t === 'skills' ? '0.8' : '0.7',
+        changefreq: 'weekly',
+      });
+    }
+  }
+  const sitemapXml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    sitemapEntries
+      .map(
+        (e) =>
+          `  <url><loc>${escapeXml(e.loc)}</loc><lastmod>${lastmodDate}</lastmod><changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority></url>`,
+      )
+      .join('\n') +
+    '\n</urlset>\n';
+  fs.writeFileSync(path.join(APP_ROOT, 'public', 'sitemap.xml'), sitemapXml, 'utf8');
+
   writeGithubOutput('updated', 'true');
   writeGithubOutput('commit_sha', manifest.sourceCommitShort || 'synced');
   writeGithubOutput('synced_at', syncedAt);
@@ -511,6 +734,23 @@ async function main() {
   console.log(
     `[sync] Synced ${totalComponents} Antigravity/Gemini components from ${SOURCE_REPO} (${manifest.sourceCommitShort || 'head'}) at ${syncedAt}`
   );
+  if (repoFiles) {
+    console.log(
+      `[sync] Quality gate: ${verifiedRawUrls}/${totalComponents} rawUrls verified (${externalResolved} external skills resolved via content cache, ${unresolvedPaths.length} unresolved).`
+    );
+    if (unresolvedPaths.length > 0) {
+      console.warn(
+        `[sync] WARNING: ${unresolvedPaths.length} component(s) have unresolved rawUrls:`,
+        unresolvedPaths.slice(0, 15).map((u) => `${u.type}/${u.slug} -> ${u.expected}`)
+      );
+      const failureRatio = unresolvedPaths.length / Math.max(totalComponents, 1);
+      if (STRICT_GATE || failureRatio > 0.05) {
+        throw new Error(
+          `Quality gate failed: ${unresolvedPaths.length}/${totalComponents} component rawUrls could not be verified against ${SOURCE_REPO}.`
+        );
+      }
+    }
+  }
 }
 
 main().catch((err) => {

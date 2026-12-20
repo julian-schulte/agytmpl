@@ -7,29 +7,35 @@
   "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
   "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
   "targetSite": "ryzone.de",
-  "syncedAt": "2026-12-19T05:51:36.346Z",
-  "sourceCommitSha": "a9c0cda8aae4fde060f2dfd715767341eda1188f",
-  "sourceCommitShort": "a9c0cda",
-  "sourceCommitDate": "2026-12-18T17:26:07Z",
+  "syncedAt": "2026-12-20T20:10:49.178Z",
+  "sourceCommitSha": "e91df4fb103ca249186403051f702418ac5f130b",
+  "sourceCommitShort": "e91df4f",
+  "sourceCommitDate": "2026-12-20T15:02:36Z",
   "repoStats": {
     "stars": 2,
     "forks": 0,
     "watchers": 2,
     "openIssues": 0,
-    "pushedAt": "2026-12-19T00:42:30Z"
+    "pushedAt": "2026-12-20T16:16:44Z"
   },
   "cronSchedule": "0 2 * * * (Europe/Berlin)",
-  "totalComponents": 2172,
+  "totalComponents": 2175,
   "totalUniqueCategories": 107,
   "counts": {
-    "skills": 1034,
+    "skills": 1036,
     "agents": 424,
     "commands": 288,
     "settings": 90,
     "hooks": 66,
     "mcps": 200,
     "mods": 54,
-    "plugins": 16
+    "plugins": 17
+  },
+  "quality": {
+    "treeValidated": true,
+    "verifiedRawUrls": 2175,
+    "externalResolved": 136,
+    "unresolvedRawUrls": 0
   },
   "endpoints": {
     "manifest": "/catalog/manifest.json",
