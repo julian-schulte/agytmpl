@@ -15,7 +15,7 @@ import {
   type ShellKind,
 } from './component-utils';
 import { renderStyledJsonView, renderStyledMarkdown } from './markdown-renderer';
-import { generateWQuestionsSummary } from './skill-summary';
+import { generateWQuestionsSummary, type WQuestionAnswer } from './skill-summary';
 import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
 
 function parseRouteTarget(): { type: string; slug: string } | null {
@@ -41,6 +41,22 @@ function parseRouteTarget(): { type: string; slug: string } | null {
     if (ALLOWED_TYPES.has(type) && slug) return { type, slug };
   }
   return null;
+}
+
+function renderWAnswerHtml(answer: WQuestionAnswer): string {
+  if (answer.points && answer.points.length >= 2) {
+    return (
+      '<ol class="agy-w-list">' +
+      answer.points
+        .map(
+          (pt, idx) =>
+            `<li><span class="agy-w-num">${idx + 1}.</span><span>${escapeHtml(pt)}</span></li>`,
+        )
+        .join('') +
+      '</ol>'
+    );
+  }
+  return `<p class="agy-w-text">${escapeHtml(answer.text || answer.points?.[0] || '')}</p>`;
 }
 
 (function initComponentPage() {
@@ -108,8 +124,6 @@ function parseRouteTarget(): { type: string; slug: string } | null {
     notFoundEl?.classList.remove('hidden');
     const titleEl = document.getElementById('comp-title');
     if (titleEl) titleEl.textContent = 'Component Not Found';
-    const statusEl = document.getElementById('comp-sync-status');
-    if (statusEl) statusEl.textContent = 'Not found';
   }
 
   function syncSidebarHighlight(type: string) {
@@ -125,24 +139,23 @@ function parseRouteTarget(): { type: string; slug: string } | null {
     const btn = document.getElementById('comp-stack-toggle');
     if (!btn) return;
     const inStack = window.__agyTemplates?.isInStack(activeComp.id) ?? false;
-    btn.textContent = inStack ? '✓ In Stack (Remove)' : '+ Add to Stack';
+    btn.textContent = inStack ? '✓ In Stack' : '+ Add to Stack';
   }
 
-  function renderSummary(comp: ClientCatalogItem) {
+  function renderSummaryAndHeroMeta(comp: ClientCatalogItem) {
     const summary = generateWQuestionsSummary(comp, comp.fileContent);
-    const tagsEl = document.getElementById('comp-summary-tags');
+
+    const descEl = document.getElementById('comp-desc');
+    const heroTagsEl = document.getElementById('comp-hero-tags');
     const whatEl = document.getElementById('comp-w-what');
     const whenEl = document.getElementById('comp-w-when');
     const howEl = document.getElementById('comp-w-how');
     const whereEl = document.getElementById('comp-w-where');
 
-    if (whatEl) whatEl.textContent = summary.what;
-    if (whenEl) whenEl.textContent = summary.when;
-    if (howEl) howEl.textContent = summary.how;
-    if (whereEl) whereEl.textContent = summary.where;
+    if (descEl) descEl.textContent = summary.shortDescription;
 
-    if (tagsEl) {
-      tagsEl.innerHTML = summary.tags
+    if (heroTagsEl) {
+      heroTagsEl.innerHTML = summary.tags
         .map((t) => {
           const cls =
             t.tone === 'accent'
@@ -150,9 +163,20 @@ function parseRouteTarget(): { type: string; slug: string } | null {
               : t.tone === 'tool'
                 ? 'border-[var(--color-border-strong)] bg-[var(--color-surface-2)] text-[var(--color-text-primary)]'
                 : 'border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)]';
-          return `<span class="px-2 py-0.5 rounded-full border font-ui-mono text-[11px] font-medium ${cls}">${escapeHtml(t.label)}</span>`;
+          return `<span class="px-2.5 py-0.5 rounded-full border font-ui-mono text-[11px] font-medium ${cls}">${escapeHtml(t.label)}</span>`;
         })
         .join('');
+    }
+
+    if (whatEl) whatEl.innerHTML = renderWAnswerHtml(summary.what);
+    if (whenEl) whenEl.innerHTML = renderWAnswerHtml(summary.when);
+    if (howEl) howEl.innerHTML = renderWAnswerHtml(summary.how);
+    if (whereEl) {
+      whereEl.innerHTML =
+        '<ol class="agy-w-list font-ui-mono text-[11.5px]">' +
+        `<li><span class="agy-w-num">1.</span><span><strong>Workspace:</strong> ${escapeHtml(summary.where.workspace)}</span></li>` +
+        `<li><span class="agy-w-num">2.</span><span><strong>Global:</strong> ${escapeHtml(summary.where.global)}</span></li>` +
+        '</ol>';
     }
   }
 
@@ -259,29 +283,14 @@ function parseRouteTarget(): { type: string; slug: string } | null {
 
     const backLink = document.getElementById('comp-back-link') as HTMLAnchorElement | null;
     const backLabel = document.getElementById('comp-back-label');
-    const crumbType = document.getElementById('comp-crumb-type') as HTMLAnchorElement | null;
-    const crumbSlug = document.getElementById('comp-crumb-slug');
     const iconBox = document.getElementById('comp-type-icon');
-    const typeBadge = document.getElementById('comp-type-badge');
-    const catBadge = document.getElementById('comp-cat-badge');
-    const kindBadge = document.getElementById('comp-kind-badge');
     const titleEl = document.getElementById('comp-title');
-    const descEl = document.getElementById('comp-desc');
     const ghLink = document.getElementById('comp-github-link') as HTMLAnchorElement | null;
 
     if (backLink) backLink.href = `${basePrefix}/${comp.type}`;
     if (backLabel) backLabel.textContent = `Back to ${typeLabel}`;
-    if (crumbType) {
-      crumbType.href = `${basePrefix}/${comp.type}`;
-      crumbType.textContent = typeLabel;
-    }
-    if (crumbSlug) crumbSlug.textContent = comp.slug;
     if (iconBox) iconBox.innerHTML = renderTypeIconSvg(comp.type, 28);
-    if (typeBadge) typeBadge.textContent = comp.type.replace(/s$/, '');
-    if (catBadge) catBadge.textContent = comp.category;
-    if (kindBadge) kindBadge.textContent = `✓ Antigravity ${comp.antigravityKind}`;
     if (titleEl) titleEl.textContent = displayName;
-    if (descEl) descEl.textContent = comp.description;
     if (ghLink) ghLink.href = sanitizeGithubUrl(comp.githubUrl);
 
     syncStackButton();
@@ -315,7 +324,7 @@ function parseRouteTarget(): { type: string; slug: string } | null {
     window.__agyTemplates?.registerComponents([comp]);
 
     renderHeader(comp);
-    renderSummary(comp);
+    renderSummaryAndHeroMeta(comp);
     renderInstallBox(comp);
     renderReadView(comp);
     renderRelated(comp, items);
@@ -324,25 +333,33 @@ function parseRouteTarget(): { type: string; slug: string } | null {
     bodyEl?.classList.remove('hidden');
 
     // Fetch full live Markdown / JSON from GitHub
-    const statusEl = document.getElementById('comp-sync-status');
     if (isAllowedRawUrl(comp.rawUrl)) {
       try {
         const res = await fetch(comp.rawUrl);
         if (res.ok) {
           const txt = await res.text();
           comp.fileContent = convertToAntigravity(comp, txt);
-          if (statusEl) statusEl.textContent = 'Live from julian-schulte/antigravity-templates';
-          renderSummary(comp);
+          renderSummaryAndHeroMeta(comp);
           renderInstallBox(comp);
           renderReadView(comp);
-          return;
         }
       } catch {
-        // fall through
+        // keep cached template
       }
     }
-    if (statusEl) statusEl.textContent = 'Cached Antigravity template';
   }
+
+  // Smooth AI Summary Accordion Toggle
+  const summaryCard = document.getElementById('comp-summary-card');
+  const summaryToggle = document.getElementById('comp-summary-toggle');
+  const summaryPanel = document.getElementById('comp-summary-panel');
+  summaryToggle?.addEventListener('click', () => {
+    if (!summaryCard || !summaryToggle || !summaryPanel) return;
+    const nextOpen = summaryCard.dataset.open !== 'true';
+    summaryCard.dataset.open = nextOpen ? 'true' : 'false';
+    summaryToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    summaryPanel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+  });
 
   // Interactive event handlers
   document.addEventListener('click', (e) => {
