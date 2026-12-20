@@ -42,6 +42,12 @@ jobs:
             node scripts/sync-from-github.mjs
           fi
 
+      - name: Pre-generate Gemini AI summaries for new/changed components
+        if: steps.sync.outputs.updated == 'true' || github.event_name != 'schedule'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-ai-summaries.mjs
+
       - name: Build static site for ryzone.de
         if: steps.sync.outputs.updated == 'true' || github.event_name != 'schedule'
         env:

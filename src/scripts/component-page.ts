@@ -16,7 +16,11 @@ import {
   type ShellKind,
 } from './component-utils';
 import { parseFrontmatter, renderStyledJsonView, renderStyledMarkdown } from './markdown-renderer';
-import { generateWQuestionsSummary, type WQuestionAnswer } from './skill-summary';
+import {
+  generateWQuestionsSummary,
+  type PreGeneratedAiSummary,
+  type WQuestionAnswer,
+} from './skill-summary';
 import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
 
 type ReadMode = 'rendered' | 'raw' | 'license';
@@ -249,6 +253,21 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
   let activeLicense: RepoLicense | null = null;
   let gitCommitAuthor: AuthorInfo | null = null;
   let gitAuthorResolved = false;
+  let preGeneratedSummary: PreGeneratedAiSummary | null = null;
+
+  async function fetchPreGeneratedSummary(
+    type: string,
+    compId: string,
+  ): Promise<PreGeneratedAiSummary | null> {
+    try {
+      const res = await fetch(`${basePrefix}/catalog/summaries/${encodeURIComponent(type)}.json`);
+      if (!res.ok) return null;
+      const data = (await res.json()) as { items?: Record<string, PreGeneratedAiSummary> };
+      return data?.items?.[compId] || null;
+    } catch {
+      return null;
+    }
+  }
 
   const typeLabelMap: Record<string, string> = {
     skills: 'Skills',
@@ -320,14 +339,15 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
   }
 
   function renderSummaryAndHeroMeta(comp: ClientCatalogItem) {
-    const summary = generateWQuestionsSummary(comp, comp.fileContent);
+    const summary = generateWQuestionsSummary(comp, comp.fileContent, preGeneratedSummary);
 
     const descEl = document.getElementById('comp-desc');
     const heroTagsEl = document.getElementById('comp-hero-tags');
-    const whatEl = document.getElementById('comp-w-what');
-    const whenEl = document.getElementById('comp-w-when');
-    const howEl = document.getElementById('comp-w-how');
-    const whereEl = document.getElementById('comp-w-where');
+    const outcomeEl = document.getElementById('comp-w-outcome');
+    const useCasesEl = document.getElementById('comp-w-usecases');
+    const requirementsEl = document.getElementById('comp-w-requirements');
+    const workflowEl = document.getElementById('comp-w-workflow');
+    const sourceEl = document.getElementById('comp-summary-source');
 
     if (descEl) descEl.textContent = summary.shortDescription;
 
@@ -345,15 +365,15 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
         .join('');
     }
 
-    if (whatEl) whatEl.innerHTML = renderWAnswerHtml(summary.what);
-    if (whenEl) whenEl.innerHTML = renderWAnswerHtml(summary.when);
-    if (howEl) howEl.innerHTML = renderWAnswerHtml(summary.how);
-    if (whereEl) {
-      whereEl.innerHTML =
-        '<ol class="agy-w-list font-ui-mono text-[11.5px]">' +
-        `<li><span class="agy-w-num">1.</span><span><strong>Workspace:</strong> ${escapeHtml(summary.where.workspace)}</span></li>` +
-        `<li><span class="agy-w-num">2.</span><span><strong>Global:</strong> ${escapeHtml(summary.where.global)}</span></li>` +
-        '</ol>';
+    if (outcomeEl) outcomeEl.innerHTML = renderWAnswerHtml(summary.outcome);
+    if (useCasesEl) useCasesEl.innerHTML = renderWAnswerHtml(summary.useCases);
+    if (requirementsEl) requirementsEl.innerHTML = renderWAnswerHtml(summary.requirements);
+    if (workflowEl) workflowEl.innerHTML = renderWAnswerHtml(summary.workflow);
+    if (sourceEl) {
+      sourceEl.innerHTML =
+        summary.source === 'gemini'
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--ry-green)]"></span><span>Pre-generated with Gemini AI</span>'
+          : '<span class="w-1.5 h-1.5 rounded-full bg-[var(--color-text-tertiary)]"></span><span>Smart local analysis</span>';
     }
   }
 
@@ -563,19 +583,22 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     loadingEl?.classList.add('hidden');
     bodyEl?.classList.remove('hidden');
 
-    // Fetch live Markdown / JSON (with automatic content-cache fallback), optional sibling license, and Git commit author in parallel
+    // Fetch live Markdown / JSON, pre-generated Gemini summary, optional sibling license, and Git author in parallel
     const needsGitAuthor = !getExplicitAuthorName(comp, comp.fileContent);
 
     const rawFetch = fetchComponentRawContent(comp);
+    const aiSummaryFetch = fetchPreGeneratedSummary(comp.type, comp.id);
     const licenseFetch = fetchRepoLicense(comp);
     const gitAuthorFetch = needsGitAuthor ? fetchGitCommitAuthor(comp) : Promise.resolve(null);
 
-    const [rawResult, repoLicense, commitAuthor] = await Promise.all([
+    const [rawResult, aiSummary, repoLicense, commitAuthor] = await Promise.all([
       rawFetch,
+      aiSummaryFetch,
       licenseFetch,
       gitAuthorFetch,
     ]);
 
+    preGeneratedSummary = aiSummary;
     gitCommitAuthor = commitAuthor;
     gitAuthorResolved = true;
 
@@ -587,11 +610,14 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
       comp.fileContent = rawResult.content;
       fallbackNotice?.classList.add('hidden');
       fallbackNotice?.classList.remove('flex');
-      renderSummaryAndHeroMeta(comp);
       renderInstallBox(comp);
     } else {
       fallbackNotice?.classList.remove('hidden');
       fallbackNotice?.classList.add('flex');
+    }
+
+    if (rawResult.content || aiSummary) {
+      renderSummaryAndHeroMeta(comp);
     }
 
     renderAuthorBadge(comp);

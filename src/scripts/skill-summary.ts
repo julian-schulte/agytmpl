@@ -11,13 +11,22 @@ export interface WQuestionAnswer {
   text?: string;
 }
 
+export interface PreGeneratedAiSummary {
+  hash?: string;
+  outcome: string;
+  useCases: string[];
+  requirements: string[];
+  workflow: string[];
+}
+
 export interface WQuestionSummary {
   shortDescription: string;
   tags: SummaryTag[];
-  what: WQuestionAnswer;
-  when: WQuestionAnswer;
-  how: WQuestionAnswer;
-  where: { workspace: string; global: string };
+  source: 'gemini' | 'local';
+  outcome: WQuestionAnswer;
+  useCases: WQuestionAnswer;
+  requirements: WQuestionAnswer;
+  workflow: WQuestionAnswer;
 }
 
 const KNOWN_TECH_TOKENS: ReadonlyArray<[RegExp, string]> = [
@@ -52,10 +61,47 @@ const ANTIGRAVITY_TOOLS = [
   'define_subagent',
 ];
 
+const RUNTIME_DETECTORS: ReadonlyArray<[RegExp, string]> = [
+  [/\bpython\s*3(?:\.\d+)?\+?/i, 'Python 3 runtime'],
+  [/\bnode(?:\.js)?\s*(?:v?\d+\+?)?/i, 'Node.js runtime'],
+  [/\bdocker\b/i, 'Docker'],
+  [/\bffmpeg\b/i, 'FFmpeg CLI'],
+  [/\bplaywright\b/i, 'Playwright'],
+  [/\bcurl\b/i, 'cURL / HTTP network access'],
+  [/\b(?:gh|github)\s+cli\b/i, 'GitHub CLI (gh)'],
+];
+
+const META_HEADINGS = new Set([
+  'overview',
+  'introduction',
+  'summary',
+  'table of contents',
+  'when to use',
+  'when to use it',
+  'use cases',
+  'triggers',
+  'activation',
+  'steps',
+  'workflow',
+  'how it works',
+  'prerequisites',
+  'requirements',
+  'installation',
+  'setup',
+  'references',
+  'notes',
+  'examples',
+  'troubleshooting',
+  'license',
+]);
+
 function unescapeText(text: string): string {
   return String(text || '')
     .replace(/\\"/g, '"')
     .replace(/\\'/g, "'")
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -96,133 +142,175 @@ export function buildShortHeroDescription(raw: string, fallbackName: string): st
   return `${trimmed}…`;
 }
 
-/** Splits comma-separated clauses outside parentheses cleanly */
-function splitTopLevelCommas(text: string): string[] {
-  const parts: string[] = [];
-  let current = '';
-  let depth = 0;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (ch === '(' || ch === '[') depth++;
-    else if ((ch === ')' || ch === ']') && depth > 0) depth--;
-    if (ch === ',' && depth === 0) {
-      if (current.trim()) parts.push(current.trim());
-      current = '';
-    } else {
-      current += ch;
+function extractBodyIntroParagraph(body: string): string {
+  const lines = body.replace(/\r\n/g, '\n').split('\n');
+  const para: string[] = [];
+  let inCode = false;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('```')) {
+      inCode = !inCode;
+      continue;
     }
+    if (inCode) continue;
+    if (!trimmed) {
+      if (para.length) break;
+      continue;
+    }
+    if (/^#{1,6}\s+/.test(trimmed)) {
+      if (para.length) break;
+      continue;
+    }
+    if (/^(?:[-*+]|\d+\.|>|!\[|<)/.test(trimmed)) {
+      if (para.length) break;
+      continue;
+    }
+    para.push(trimmed);
   }
-  if (current.trim()) parts.push(current.trim());
-  return parts;
+
+  const joined = unescapeText(para.join(' '));
+  return joined.length >= 40 ? joined.slice(0, 320) : '';
 }
 
-function buildWhatPoints(primaryDesc: string, comp: ClientCatalogItem): WQuestionAnswer {
-  const cleaned = unescapeText(primaryDesc);
+function buildOutcomeAnswer(primaryDesc: string, body: string, comp: ClientCatalogItem): WQuestionAnswer {
+  const intro = extractBodyIntroParagraph(body);
+  if (intro) {
+    return { text: cleanSentence(intro) };
+  }
+
+  const cleaned = unescapeText(primaryDesc)
+    .replace(/^(?:you\s+must\s+)?use\s+(?:this\s+\w+\s+)?(?:when|whenever)\s+/i, 'Equips Antigravity for ')
+    .replace(/^activate\s+when\s+/i, 'Equips Antigravity for ');
+
   if (!cleaned) {
     return { text: cleanSentence(`Adds the ${comp.name} ${comp.type.replace(/s$/, '')} capability to Antigravity`) };
   }
 
-  // Split into sentences and remove pure trigger/negation sentences for "What"
   const sentences = cleaned.split(/(?<=[.!?])\s+/).filter(Boolean);
-  const capabilitySentences = sentences.filter(
-    (s) => !/^(?:you\s+must\s+use\s+this|use\s+this\s+skill|activate\s+when|trigger\s+when)/i.test(s),
-  );
-  const source = capabilitySentences.length ? capabilitySentences : sentences;
-
-  const points: string[] = [];
-  for (const sentence of source) {
-    const subClauses = splitTopLevelCommas(sentence.replace(/[.!?]+$/, ''));
-    if (subClauses.length >= 3 && subClauses.every((c) => c.length >= 12)) {
-      for (const clause of subClauses) {
-        const cleanedClause = clause.replace(/^and\s+/i, '').trim();
-        if (cleanedClause.length >= 10) {
-          points.push(cleanSentence(cleanedClause));
-        }
-      }
-    } else if (sentence.length >= 12) {
-      points.push(cleanSentence(sentence));
-    }
-  }
-
-  const unique = Array.from(new Set(points)).slice(0, 5);
-  if (unique.length >= 2) return { points: unique };
-  return { text: unique[0] || cleanSentence(cleaned) };
+  const pick = sentences.slice(0, 2).join(' ').slice(0, 280);
+  return { text: cleanSentence(pick) };
 }
 
-function buildWhenAnswer(primaryDesc: string, body: string, comp: ClientCatalogItem): WQuestionAnswer {
-  const cleaned = unescapeText(primaryDesc);
-
-  // Extract explicit trigger list after "when asked to ...: a, b, c" or "Use when ..."
-  const colonList = cleaned.match(
-    /(?:use\s+(?:this\s+\w+\s+)?when|activate\s+when)[^:.]*:\s*([^.]+)/i,
-  );
-  if (colonList) {
-    const items = splitTopLevelCommas(colonList[1])
-      .map((s) => s.replace(/^or\s+/i, '').trim())
-      .filter((s) => s.length >= 3);
-    if (items.length >= 2) {
-      return { points: items.slice(0, 5).map((item) => cleanSentence(item)) };
-    }
-  }
-
+function buildUseCasesAnswer(primaryDesc: string, body: string, comp: ClientCatalogItem): WQuestionAnswer {
+  // 1. Prefer real bullet points from "## When to use" / "## Use cases" in the Markdown body
   const whenSection = body.match(
-    /^#{1,3}\s+(?:when\s+to\s+use|triggers?|use\s+cases?|activation)[^\n]*\n+([\s\S]{15,500}?)(?:\n#{1,3}\s+|$)/im,
+    /^#{1,3}\s+(?:when\s+to\s+use|triggers?|use\s+cases?|activation|examples?)[^\n]*\n+([\s\S]{15,900}?)(?:\n#{1,3}\s+|$)/im,
   );
   if (whenSection) {
     const bullets = whenSection[1]
       .split('\n')
       .map((l) => l.replace(/^\s*(?:[-*+]|\d+\.)\s+/, '').trim())
-      .filter((l) => l.length > 10 && !l.startsWith('```'));
-    if (bullets.length >= 2) {
-      return { points: bullets.slice(0, 4).map((b) => cleanSentence(b.slice(0, 140))) };
-    }
+      .filter((l) => l.length >= 16 && !l.startsWith('```') && !l.startsWith('|'))
+      .map((l) => cleanSentence(l.slice(0, 165)));
+    const unique = Array.from(new Set(bullets)).slice(0, 4);
+    if (unique.length >= 2) return { points: unique };
+    if (unique.length === 1) return { text: unique[0] };
   }
 
-  const descMatch = cleaned.match(
-    /(?:use\s+(?:this\s+\w+\s+)?when|activate\s+(?:this\s+\w+\s+)?when|ideal\s+for|designed\s+for|trigger\s+when)\s+([^.]+)/i,
-  );
-  if (descMatch) {
-    return { text: cleanSentence('Use when ' + descMatch[1]) };
+  // 2. Fall back to full sentences in description (never blindly split 1-word nouns!)
+  const cleaned = unescapeText(primaryDesc);
+  const sentences = cleaned
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 28);
+  if (sentences.length >= 2) {
+    return { points: sentences.slice(0, 3).map((s) => cleanSentence(s)) };
   }
 
-  const defaultWhenByType: Record<string, string> = {
-    skills: `Use whenever working on ${comp.category} tasks that benefit from repeatable Antigravity instructions and checks.`,
+  const defaultUseByType: Record<string, string> = {
+    skills: `Use whenever working on ${comp.category} tasks that need repeatable Antigravity instructions and checks.`,
     agents: `Delegate focused ${comp.category} work to this specialist role for isolated analysis or parallel execution.`,
     commands: `Run this workflow whenever you want a repeatable ${comp.category} procedure without retyping prompts.`,
-    hooks: `Triggers automatically on Antigravity lifecycle events to enforce ${comp.category} checks.`,
+    hooks: `Runs automatically on Antigravity lifecycle events to enforce ${comp.category} checks.`,
     mcps: `Connects Antigravity to external ${comp.category} tools and live data sources via MCP.`,
     settings: `Apply to enforce consistent ${comp.category} permissions and runtime behavior.`,
     mods: `Enable to adjust Antigravity behavior for ${comp.category} workflows.`,
     plugins: `Install when you want a bundled ${comp.category} setup in one step.`,
   };
 
-  return { text: defaultWhenByType[comp.type] || defaultWhenByType.skills };
+  return { text: defaultUseByType[comp.type] || defaultUseByType.skills };
 }
 
-function extractStepsOrHeadings(body: string): string[] {
-  const headings: string[] = [];
-  const matches = body.matchAll(/^#{2,3}\s+([^\n#]+)$/gm);
-  for (const m of matches) {
-    const h = unescapeText(m[1])
-      .replace(/[`*_]/g, '')
-      .replace(/^\d+[.)]\s*/, '')
-      .trim();
-    if (h && !/^(overview|introduction|table of contents|summary)$/i.test(h)) {
-      headings.push(capitalize(h));
-    }
-    if (headings.length >= 5) break;
+function buildRequirementsAnswer(
+  meta: Record<string, string>,
+  raw: string,
+  comp: ClientCatalogItem,
+): WQuestionAnswer {
+  const reqs: string[] = [];
+
+  if (meta.compatibility && meta.compatibility.trim().length >= 8) {
+    reqs.push(cleanSentence(meta.compatibility));
   }
-  return headings;
+  if (meta.requires && meta.requires.trim().length >= 4) {
+    reqs.push(cleanSentence(`Requires: ${meta.requires}`));
+  }
+
+  // Detect explicit environment variables / API keys in the skill content
+  const envMatches = Array.from(
+    new Set(
+      (raw.match(/\b[A-Z][A-Z0-9]{1,22}_(?:API_KEY|KEY|TOKEN|SECRET|URL|ENDPOINT|AUTH)\b/g) || []).filter(
+        (v) => !/^YOUR_|^EXAMPLE_|^MY_/i.test(v),
+      ),
+    ),
+  ).slice(0, 4);
+  if (envMatches.length && !reqs.some((r) => envMatches.every((k) => r.includes(k)))) {
+    reqs.push(`Environment variable${envMatches.length > 1 ? 's' : ''}: ${envMatches.join(', ')}.`);
+  }
+
+  // Detect runtimes / CLI tools mentioned in code blocks or instructions
+  const detectedRuntimes: string[] = [];
+  for (const [rx, label] of RUNTIME_DETECTORS) {
+    if (rx.test(raw) && !reqs.some((r) => r.toLowerCase().includes(label.split(' ')[0].toLowerCase()))) {
+      detectedRuntimes.push(label);
+    }
+    if (detectedRuntimes.length >= 3) break;
+  }
+  if (detectedRuntimes.length) {
+    reqs.push(`Local tooling / runtime: ${detectedRuntimes.join(', ')}.`);
+  }
+
+  if (comp.antigravityKind === 'mcp_config.json') {
+    reqs.push('Configured in Antigravity MCP settings (requires the target MCP server command or URL).');
+  }
+
+  const unique = Array.from(new Set(reqs)).slice(0, 4);
+  if (unique.length >= 2) return { points: unique };
+  if (unique.length === 1) return { text: unique[0] };
+
+  return { text: 'No external API keys or extra runtimes detected — works out of the box in Antigravity.' };
 }
 
-function buildHowAnswer(comp: ClientCatalogItem, raw: string, body: string): WQuestionAnswer {
+function buildWorkflowAnswer(comp: ClientCatalogItem, raw: string, body: string): WQuestionAnswer {
   if (comp.antigravityKind === 'SKILL.md' || comp.antigravityKind === 'AGENTS.md') {
-    const headings = extractStepsOrHeadings(body);
-    if (headings.length >= 2) {
-      return { points: headings };
+    const steps: string[] = [];
+    const matches = body.matchAll(/^#{2,3}\s+([^\n#]+)$/gm);
+    for (const m of matches) {
+      const h = unescapeText(m[1])
+        .replace(/^\d+[.)]\s*/, '')
+        .trim();
+      if (!h || h.length < 4 || META_HEADINGS.has(h.toLowerCase())) continue;
+      steps.push(cleanSentence(h));
+      if (steps.length >= 4) break;
     }
+    if (steps.length >= 2) return { points: steps };
+
+    // Fall back to numbered list items under Steps / Workflow
+    const stepBlock = body.match(
+      /^#{1,3}\s+(?:steps|workflow|process|how\s+it\s+works)[^\n]*\n+([\s\S]{15,900}?)(?:\n#{1,2}\s+|$)/im,
+    );
+    if (stepBlock) {
+      const items = stepBlock[1]
+        .split('\n')
+        .filter((l) => /^\s*(?:\d+\.|[-*+])\s+/.test(l))
+        .map((l) => cleanSentence(l.replace(/^\s*(?:\d+\.|[-*+])\s+/, '').slice(0, 155)))
+        .filter((l) => l.length >= 12)
+        .slice(0, 4);
+      if (items.length >= 2) return { points: items };
+    }
+
     return {
-      text: `Loads via ${comp.antigravityKind} using progressive disclosure so full instructions only enter context when needed.`,
+      text: `Loaded automatically via ${comp.antigravityKind} when your prompt matches the skill scope, keeping context lean until needed.`,
     };
   }
 
@@ -238,12 +326,12 @@ function buildHowAnswer(comp: ClientCatalogItem, raw: string, body: string): WQu
       // ignore
     }
     if (events.length >= 2) {
-      return { points: events.map((ev) => `Hooks into ${ev} lifecycle event`) };
+      return { points: events.map((ev) => `Hooks into the ${ev} lifecycle event automatically.`) };
     }
     return {
       text: events.length
-        ? `Registers an automated ${events[0]} hook in hooks.json to run commands around tool calls.`
-        : `Registers lifecycle commands in hooks.json around Antigravity tool calls.`,
+        ? `Registers an automated ${events[0]} hook in hooks.json around Antigravity tool calls.`
+        : 'Registers automated lifecycle commands in hooks.json around Antigravity tool calls.',
     };
   }
 
@@ -258,23 +346,31 @@ function buildHowAnswer(comp: ClientCatalogItem, raw: string, body: string): WQu
       // ignore
     }
     if (serverNames.length >= 2) {
-      return { points: serverNames.map((s) => `Configures MCP server "${s}" in mcp_config.json`) };
+      return { points: serverNames.map((s) => `Connects the "${s}" MCP server in mcp_config.json.`) };
     }
     return {
       text: serverNames.length
-        ? `Configures the "${serverNames[0]}" MCP server in mcp_config.json so Antigravity can call its tools directly.`
-        : `Adds an MCP server configuration to mcp_config.json for external tool access.`,
+        ? `Connects the "${serverNames[0]}" MCP server so Antigravity can invoke its tools directly.`
+        : 'Adds an MCP server configuration to mcp_config.json for external tool access.',
     };
   }
 
   return {
-    text: `Drops a ready-to-use ${comp.antigravityKind} configuration directly into Antigravity's discovery path.`,
+    text: `Installs a ready-to-use ${comp.antigravityKind} configuration into Antigravity's workspace or global discovery folder.`,
   };
+}
+
+function toAnswer(arr?: string[], fallbackText?: string): WQuestionAnswer {
+  const clean = Array.isArray(arr) ? arr.map((s) => s.trim()).filter(Boolean) : [];
+  if (clean.length >= 2) return { points: clean };
+  if (clean.length === 1) return { text: clean[0] };
+  return { text: fallbackText || '' };
 }
 
 export function generateWQuestionsSummary(
   comp: ClientCatalogItem,
   content?: string,
+  preGenerated?: PreGeneratedAiSummary | null,
 ): WQuestionSummary {
   const raw = content || comp.fileContent || '';
   const { meta, body } =
@@ -313,15 +409,28 @@ export function generateWQuestionsSummary(
     }
   }
 
+  if (preGenerated && preGenerated.outcome && preGenerated.useCases?.length) {
+    return {
+      shortDescription: buildShortHeroDescription(primaryDesc, comp.name),
+      tags,
+      source: 'gemini',
+      outcome: { text: preGenerated.outcome },
+      useCases: toAnswer(preGenerated.useCases),
+      requirements: toAnswer(
+        preGenerated.requirements,
+        'No external dependencies — works out of the box in Antigravity.',
+      ),
+      workflow: toAnswer(preGenerated.workflow),
+    };
+  }
+
   return {
     shortDescription: buildShortHeroDescription(primaryDesc, comp.name),
     tags,
-    what: buildWhatPoints(primaryDesc, comp),
-    when: buildWhenAnswer(primaryDesc, body, comp),
-    how: buildHowAnswer(comp, raw, body),
-    where: {
-      workspace: comp.workspacePath,
-      global: comp.globalPath,
-    },
+    source: 'local',
+    outcome: buildOutcomeAnswer(primaryDesc, body, comp),
+    useCases: buildUseCasesAnswer(primaryDesc, body, comp),
+    requirements: buildRequirementsAnswer(meta, raw, comp),
+    workflow: buildWorkflowAnswer(comp, raw, body),
   };
 }

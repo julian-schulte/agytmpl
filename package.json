@@ -6,6 +6,7 @@
   "scripts": {
     "sync": "node scripts/sync-from-github.mjs",
     "sync:check": "node scripts/sync-from-github.mjs --if-changed",
+    "sync:summaries": "node scripts/generate-ai-summaries.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "build:ryzone": "node scripts/sync-from-github.mjs && astro build",
