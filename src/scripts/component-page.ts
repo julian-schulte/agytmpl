@@ -1,6 +1,7 @@
 import {
   ALLOWED_TYPES,
   DEFAULT_REPO_URL,
+  buildOpenInAntigravityUrl,
   buildSingleInstall,
   detectDefaultShell,
   ensureFallbackContent,
@@ -375,12 +376,14 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     const codeEl = document.getElementById('comp-install-code');
     const npxNote = document.getElementById('comp-npx-note');
     const dlScriptBtn = document.getElementById('comp-download-script-btn');
+    const openAgyBtn = document.getElementById('comp-open-agy-btn') as HTMLAnchorElement | null;
 
     const target = activeScope === 'workspace' ? comp.workspacePath : comp.globalPath;
     if (targetEl) targetEl.textContent = target;
     if (codeEl) codeEl.textContent = buildSingleInstall(comp, activeScope, activeShell);
     if (npxNote) npxNote.classList.toggle('hidden', activeShell !== 'npx');
     if (dlScriptBtn) dlScriptBtn.classList.toggle('hidden', activeShell === 'npx');
+    if (openAgyBtn) openAgyBtn.href = buildOpenInAntigravityUrl(comp, activeScope);
 
     document.querySelectorAll('.cp-scope-btn').forEach((b) => {
       const on = b.getAttribute('data-cp-scope') === activeScope;

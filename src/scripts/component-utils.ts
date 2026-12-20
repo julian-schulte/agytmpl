@@ -395,6 +395,19 @@ export function buildNpxCommand(items: ClientCatalogItem[], scope: InstallScope)
   return `npx agytmpl add ${specs}${scopeFlag}`;
 }
 
+export function buildOpenInAntigravityUrl(comp: ClientCatalogItem, scope: InstallScope): string {
+  const target = sanitizeShellPath(scope === 'workspace' ? comp.workspacePath : comp.globalPath);
+  const shareUrl = `https://agytmpl.ryzone.de/${encodeURIComponent(comp.type)}/${encodeURIComponent(comp.slug)}`;
+  const kindLabel = comp.type.replace(/s$/, '');
+  const promptLines = [
+    `Install the "${comp.name}" ${kindLabel} from AGY TEMPLATES (${shareUrl}).`,
+    `Target path (${scope}): ${target}`,
+    isAllowedRawUrl(comp.rawUrl) ? `Source: ${comp.rawUrl}` : '',
+    'Fetch and inspect the component first, summarize what will be installed, and wait for my confirmation before writing files.',
+  ].filter(Boolean);
+  return `antigravity://open?prompt=${encodeURIComponent(promptLines.join('\n'))}`;
+}
+
 export function buildSingleInstall(
   comp: ClientCatalogItem,
   scope: InstallScope,
