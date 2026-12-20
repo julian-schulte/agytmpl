@@ -343,70 +343,76 @@ function renderDiagonalBackdrop(comp: ClientCatalogItem) {
     offset: number;
   }> = [
     { kind: 'display', dir: 'fwd', speed: 0.14, baseShift: '-12%', delayMs: 0, offset: 0 },
-    { kind: 'code', dir: 'rev', speed: -0.2, baseShift: '-18%', delayMs: 55, offset: 0 },
-    { kind: 'display', dir: 'rev', speed: -0.11, baseShift: '-16%', delayMs: 110, offset: 2 },
-    { kind: 'code', dir: 'fwd', speed: 0.24, baseShift: '-14%', delayMs: 165, offset: 4 },
-    { kind: 'display', dir: 'fwd', speed: 0.16, baseShift: '-10%', delayMs: 220, offset: 4 },
-    { kind: 'code', dir: 'rev', speed: -0.18, baseShift: '-20%', delayMs: 275, offset: 8 },
-    { kind: 'display', dir: 'rev', speed: -0.13, baseShift: '-15%', delayMs: 330, offset: 1 },
-    { kind: 'code', dir: 'fwd', speed: 0.21, baseShift: '-12%', delayMs: 385, offset: 12 },
+    { kind: 'code', dir: 'rev', speed: -0.2, baseShift: '-18%', delayMs: 60, offset: 0 },
+    { kind: 'display', dir: 'rev', speed: -0.12, baseShift: '-16%', delayMs: 120, offset: 2 },
+    { kind: 'code', dir: 'fwd', speed: 0.22, baseShift: '-14%', delayMs: 180, offset: 4 },
+    { kind: 'display', dir: 'fwd', speed: 0.15, baseShift: '-10%', delayMs: 240, offset: 4 },
+    { kind: 'code', dir: 'rev', speed: -0.18, baseShift: '-20%', delayMs: 300, offset: 8 },
   ];
 
   const existingMovers = plane.querySelectorAll<HTMLElement>('.agy-skill-bg-mover');
   const alreadyInitialized = existingMovers.length === laneSpecs.length;
 
-  laneSpecs.forEach((lane, idx) => {
-    let segment = '';
-    if (lane.kind === 'display') {
-      const items: string[] = [];
-      for (let i = 0; i < 6; i++) {
-        const tok = displayTokens[(lane.offset + i) % displayTokens.length];
-        items.push(`<span>${escapeHtml(tok)}</span><span class="agy-bg-sep">//</span>`);
+  const updateLaneContents = () => {
+    laneSpecs.forEach((lane, idx) => {
+      let segment = '';
+      if (lane.kind === 'display') {
+        const items: string[] = [];
+        for (let i = 0; i < 6; i++) {
+          const tok = displayTokens[(lane.offset + i) % displayTokens.length];
+          items.push(`<span>${escapeHtml(tok)}</span><span class="agy-bg-sep">//</span>`);
+        }
+        segment = items.join('');
+      } else {
+        const items: string[] = [];
+        for (let i = 0; i < 5; i++) {
+          const line = codeLines[(lane.offset + i) % codeLines.length];
+          items.push(
+            `<span><span class="agy-bg-dim">&gt; </span>${escapeHtml(line)}</span><span class="agy-bg-dim">///</span>`,
+          );
+        }
+        segment = items.join('');
       }
-      segment = items.join('');
-    } else {
-      const items: string[] = [];
-      for (let i = 0; i < 5; i++) {
-        const line = codeLines[(lane.offset + i) % codeLines.length];
-        items.push(
-          `<span><span class="agy-bg-dim">&gt; </span>${escapeHtml(line)}</span><span class="agy-bg-dim">///</span>`,
-        );
+
+      const trackHtml =
+        `<div class="agy-skill-bg-track">${segment}</div>` +
+        `<div class="agy-skill-bg-track" aria-hidden="true">${segment}</div>`;
+
+      if (alreadyInitialized) {
+        existingMovers[idx].innerHTML = trackHtml;
+        return;
       }
-      segment = items.join('');
-    }
 
-    const trackHtml =
-      `<div class="agy-skill-bg-track">${segment}</div>` +
-      `<div class="agy-skill-bg-track" aria-hidden="true">${segment}</div>`;
+      const cls = lane.kind === 'display' ? 'agy-skill-bg-display' : 'agy-skill-bg-code';
+      const laneEl = document.createElement('div');
+      laneEl.className = `agy-skill-bg-lane ${cls}`;
+      laneEl.dataset.dir = lane.dir;
+      laneEl.style.setProperty('--lane-delay', `${lane.delayMs}ms`);
 
-    if (alreadyInitialized) {
-      // Seamless text swap once live SKILL.md arrives without re-running entrance animation
-      existingMovers[idx].innerHTML = trackHtml;
-      return;
-    }
+      const moverEl = document.createElement('div');
+      moverEl.className = 'agy-skill-bg-mover';
+      moverEl.dataset.speed = String(lane.speed);
+      moverEl.style.setProperty('--base-shift', lane.baseShift);
+      moverEl.innerHTML = trackHtml;
 
-    const cls = lane.kind === 'display' ? 'agy-skill-bg-display' : 'agy-skill-bg-code';
-    const laneEl = document.createElement('div');
-    laneEl.className = `agy-skill-bg-lane ${cls}`;
-    laneEl.dataset.dir = lane.dir;
-    laneEl.style.setProperty('--lane-delay', `${lane.delayMs}ms`);
+      laneEl.appendChild(moverEl);
+      plane.appendChild(laneEl);
+    });
+  };
 
-    const moverEl = document.createElement('div');
-    moverEl.className = 'agy-skill-bg-mover';
-    moverEl.dataset.speed = String(lane.speed);
-    moverEl.style.setProperty('--base-shift', lane.baseShift);
-    moverEl.innerHTML = trackHtml;
+  if (alreadyInitialized) {
+    // Avoid mutating backdrop DOM mid-entrance transition
+    window.setTimeout(updateLaneContents, 950);
+    return;
+  }
 
-    laneEl.appendChild(moverEl);
-    plane.appendChild(laneEl);
-  });
-
-  if (!alreadyInitialized) {
-    // Trigger one-time staggered entrance animation on next paint
+  updateLaneContents();
+  // Double-rAF guarantees initial frame is committed before smooth intro transition begins
+  window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {
       stage.dataset.ready = 'true';
     });
-  }
+  });
 
   bindBackdropScrollParallax();
 }
@@ -768,6 +774,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
 
     loadingEl?.classList.add('hidden');
     bodyEl?.classList.remove('hidden');
+    bodyEl?.classList.add('ry-async-enter');
 
     // Fetch live Markdown / JSON, pre-generated Gemini summary, optional sibling license, and Git author in parallel
     const needsGitAuthor = !getExplicitAuthorName(comp, comp.fileContent);

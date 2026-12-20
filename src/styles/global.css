@@ -1360,8 +1360,9 @@ html.light .agy-open-btn-light {
   pointer-events: none;
   overflow: hidden;
   user-select: none;
+  contain: strict;
   opacity: 0;
-  transition: opacity 900ms var(--ease-expo);
+  transition: opacity 720ms var(--ease-expo);
 }
 
 .agy-skill-bg[data-ready="true"] {
@@ -1370,11 +1371,11 @@ html.light .agy-open-btn-light {
 
 .agy-skill-bg-plane {
   position: absolute;
-  inset: -32%;
+  inset: -28%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(18px, 2.2vh, 30px);
+  gap: clamp(24px, 3vh, 40px);
   transform: rotate(-14deg) translateZ(0);
   transform-origin: center center;
   -webkit-mask-image: radial-gradient(
@@ -1398,16 +1399,16 @@ html.light .agy-open-btn-light {
   opacity: 0;
   will-change: transform, opacity;
   transition:
-    transform 1.55s var(--ease-expo) var(--lane-delay, 0ms),
-    opacity 1.25s var(--ease-expo) var(--lane-delay, 0ms);
+    transform 1.35s var(--ease-expo) var(--lane-delay, 0ms),
+    opacity 1.05s var(--ease-expo) var(--lane-delay, 0ms);
 }
 
 .agy-skill-bg-lane[data-dir="fwd"] {
-  transform: translate3d(-96px, 0, 0);
+  transform: translate3d(-72px, 0, 0);
 }
 
 .agy-skill-bg-lane[data-dir="rev"] {
-  transform: translate3d(96px, 0, 0);
+  transform: translate3d(72px, 0, 0);
 }
 
 .agy-skill-bg[data-ready="true"] .agy-skill-bg-lane {
@@ -1430,16 +1431,17 @@ html.light .agy-open-btn-light {
 }
 
 .agy-skill-bg-display {
-  --lane-opacity: 0.072;
+  --lane-opacity: 0.068;
   font-family: var(--font-display);
-  font-size: clamp(68px, 8.6vw, 132px);
+  font-size: clamp(72px, 8.8vw, 136px);
   font-weight: 700;
   line-height: 0.84;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ry-green);
-  filter: blur(2.6px);
-  text-shadow: 0 0 38px rgba(0, 254, 0, 0.42);
+  color: transparent;
+  text-shadow:
+    0 0 6px rgba(0, 254, 0, 0.85),
+    0 0 22px rgba(0, 254, 0, 0.55);
 }
 
 .agy-skill-bg-display .agy-bg-sep {
@@ -1454,9 +1456,10 @@ html.light .agy-open-btn-light {
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.04em;
-  color: var(--ry-green);
-  filter: blur(0.85px);
-  text-shadow: 0 0 18px rgba(0, 254, 0, 0.36);
+  color: rgba(0, 254, 0, 0.9);
+  text-shadow:
+    0 0 2px rgba(0, 254, 0, 0.7),
+    0 0 12px rgba(0, 254, 0, 0.35);
 }
 
 .agy-skill-bg-code .agy-bg-dim {
@@ -1464,13 +1467,15 @@ html.light .agy-open-btn-light {
 }
 
 html.light .agy-skill-bg-display {
-  --lane-opacity: 0.06;
-  text-shadow: none;
+  --lane-opacity: 0.065;
+  color: transparent;
+  text-shadow: 0 0 5px rgba(0, 168, 0, 0.85);
 }
 
 html.light .agy-skill-bg-code {
   --lane-opacity: 0.09;
-  text-shadow: none;
+  color: rgba(0, 168, 0, 0.88);
+  text-shadow: 0 0 2px rgba(0, 168, 0, 0.45);
 }
 
 .agy-skill-bg-vignette {
@@ -1505,5 +1510,245 @@ html.light .agy-skill-bg-vignette {
   }
   .agy-skill-bg-mover {
     transform: translate3d(var(--base-shift, -14%), 0, 0) !important;
+  }
+  .agy-orbit,
+  .agy-hex-pulse,
+  .agy-hex-node,
+  .agy-home-bg-glow {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Home Page: RYZONE Animated Hex-Constellation Backdrop & Telemetry Counters
+   ========================================================================== */
+.agy-home-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+  contain: strict;
+  transition: left 300ms ease-in-out;
+}
+
+@media (min-width: 768px) {
+  .agy-home-bg {
+    left: 232px;
+  }
+  body.sidebar-is-collapsed .agy-home-bg {
+    left: 68px;
+  }
+}
+
+.agy-home-grid-svg {
+  position: absolute;
+  inset: 0;
+  color: rgba(0, 254, 0, 0.055);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 54% 26%, #000 10%, rgba(0, 0, 0, 0.4) 55%, transparent 90%);
+  mask-image: radial-gradient(ellipse 75% 65% at 54% 26%, #000 10%, rgba(0, 0, 0, 0.4) 55%, transparent 90%);
+}
+
+html.light .agy-home-grid-svg {
+  color: rgba(0, 168, 0, 0.075);
+}
+
+.agy-home-constellation {
+  position: absolute;
+  top: 290px;
+  left: 50%;
+  width: min(92vw, 860px);
+  height: min(92vw, 860px);
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
+  opacity: 0.9;
+}
+
+.agy-home-constellation-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.agy-orbit {
+  fill: none;
+  stroke: rgba(0, 254, 0, 0.12);
+  stroke-width: 1;
+  transform-origin: 450px 450px;
+}
+
+.agy-orbit-outer {
+  stroke-dasharray: 4 12;
+  animation: agyOrbitCW 95s linear infinite;
+}
+
+.agy-orbit-inner {
+  stroke: rgba(0, 254, 0, 0.16);
+  stroke-dasharray: 2 9;
+  animation: agyOrbitCCW 72s linear infinite;
+}
+
+.agy-const-spokes line {
+  stroke: rgba(0, 254, 0, 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.agy-hex-wire {
+  stroke: rgba(0, 254, 0, 0.14);
+  stroke-width: 1.2;
+}
+
+.agy-hex-wire-inner {
+  stroke: rgba(0, 254, 0, 0.11);
+  stroke-width: 1;
+}
+
+.agy-hex-pulse {
+  fill: none;
+  stroke: var(--ry-green);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(0, 254, 0, 0.7));
+}
+
+.agy-hex-pulse-1 {
+  stroke-width: 2;
+  stroke-dasharray: 220 1940;
+  opacity: 0.72;
+  animation: agyHexTraceOuter 9.5s linear infinite;
+}
+
+.agy-hex-pulse-2 {
+  stroke-width: 1.6;
+  stroke-dasharray: 150 1290;
+  opacity: 0.52;
+  animation: agyHexTraceInner 7.5s linear infinite;
+}
+
+.agy-hex-node {
+  fill: var(--ry-green);
+  opacity: 0.35;
+  animation: agyNodePulse 3.6s ease-in-out infinite;
+}
+
+.agy-home-bg-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: min(100vw, 960px);
+  height: 540px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 60% 60% at 50% 42%, rgba(0, 254, 0, 0.11), transparent 72%);
+  animation: agyGlowBreath 8s ease-in-out infinite;
+}
+
+.agy-home-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 88% 72% at 52% 24%, transparent 32%, rgba(16, 17, 16, 0.74) 78%, var(--color-surface-0) 100%),
+    linear-gradient(180deg, transparent 0%, transparent 52%, var(--color-surface-0) 96%);
+}
+
+html.light .agy-home-bg-vignette {
+  background:
+    radial-gradient(ellipse 88% 72% at 52% 24%, transparent 36%, rgba(246, 248, 246, 0.78) 80%, var(--color-surface-0) 100%),
+    linear-gradient(180deg, transparent 0%, transparent 52%, var(--color-surface-0) 96%);
+}
+
+html.light .agy-hex-pulse {
+  filter: none;
+  opacity: 0.45;
+}
+
+/* Bigger RYZONE Telemetry Counter Cards */
+.ry-stat-card {
+  box-shadow: var(--glass-shadow);
+}
+
+.ry-stat-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 18% 0 18%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ry-green), transparent);
+  opacity: 0.35;
+  transition: opacity 220ms ease;
+}
+
+.ry-stat-card:hover::after {
+  opacity: 0.95;
+}
+
+.ry-stat-value {
+  text-shadow: 0 0 26px var(--ry-green-glow);
+}
+
+.ry-stat-index {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ry-green);
+  opacity: 0.42;
+}
+
+@keyframes agyOrbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes agyOrbitCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes agyHexTraceOuter {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -2160;
+  }
+}
+
+@keyframes agyHexTraceInner {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 1440;
+  }
+}
+
+@keyframes agyNodePulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes agyGlowBreath {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
   }
 }
