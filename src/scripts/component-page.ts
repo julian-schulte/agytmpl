@@ -1,5 +1,6 @@
 import {
   ALLOWED_TYPES,
+  DEFAULT_REPO_URL,
   buildSingleInstall,
   convertToAntigravity,
   detectDefaultShell,
@@ -14,9 +15,101 @@ import {
   type InstallScope,
   type ShellKind,
 } from './component-utils';
-import { renderStyledJsonView, renderStyledMarkdown } from './markdown-renderer';
+import { parseFrontmatter, renderStyledJsonView, renderStyledMarkdown } from './markdown-renderer';
 import { generateWQuestionsSummary, type WQuestionAnswer } from './skill-summary';
 import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
+
+type ReadMode = 'rendered' | 'raw' | 'license';
+
+interface RepoLicense {
+  filename: string;
+  content: string;
+  githubUrl: string;
+}
+
+const KNOWN_GITHUB_AUTHORS: Record<string, string> = {
+  'antigravity-templates': DEFAULT_REPO_URL,
+  'julian-schulte': 'https://github.com/julian-schulte',
+  'vercel engineering': 'https://github.com/vercel',
+  vercel: 'https://github.com/vercel',
+  anthropic: 'https://github.com/anthropics',
+  anthropics: 'https://github.com/anthropics',
+  'orchestra research': 'https://github.com/Orchestra-Research',
+  railway: 'https://github.com/railwayapp',
+  'theo browne': 'https://github.com/t3dotgg',
+  google: 'https://github.com/google',
+  openai: 'https://github.com/openai',
+};
+
+function extractFrontmatterAuthor(rawContent?: string): string {
+  if (!rawContent) return '';
+  const { meta } = parseFrontmatter(rawContent);
+  const direct = meta.author || meta.creator || meta.maintainer || '';
+  if (direct.trim()) return direct.trim();
+
+  const fmBlock = rawContent.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---/);
+  if (!fmBlock) return '';
+  const nested = fmBlock[1].match(/^\s+(?:author|creator|maintainer)\s*:\s*["']?([^"'\n#]+)["']?/m);
+  return nested ? nested[1].trim() : '';
+}
+
+function resolveAuthorInfo(comp: ClientCatalogItem, rawContent?: string): { name: string; url: string } {
+  const rawName = (extractFrontmatterAuthor(rawContent) || comp.author || '').trim();
+  const displayName = rawName || 'antigravity-templates';
+  const normalized = displayName.toLowerCase();
+
+  if (KNOWN_GITHUB_AUTHORS[normalized]) {
+    return { name: displayName, url: KNOWN_GITHUB_AUTHORS[normalized] };
+  }
+
+  const explicitUrl = displayName.match(/https:\/\/github\.com\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)?/i);
+  if (explicitUrl) {
+    return { name: displayName, url: sanitizeGithubUrl(explicitUrl[0]) };
+  }
+
+  const repoRef = displayName.match(/\(([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\)/);
+  if (repoRef) {
+    return { name: displayName, url: sanitizeGithubUrl(`https://github.com/${repoRef[1]}`) };
+  }
+
+  const strippedHandle = displayName.replace(/^@/, '');
+  if (/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(strippedHandle)) {
+    return { name: displayName, url: `https://github.com/${encodeURIComponent(strippedHandle)}` };
+  }
+
+  return { name: displayName, url: sanitizeGithubUrl(comp.githubUrl) };
+}
+
+async function fetchRepoLicense(comp: ClientCatalogItem): Promise<RepoLicense | null> {
+  if (!isAllowedRawUrl(comp.rawUrl)) return null;
+  if (!/\/(?:SKILL|AGENTS)\.md$|\/plugin\.json$/i.test(comp.rawUrl)) return null;
+
+  const baseRawDir = comp.rawUrl.replace(/\/[^/]+$/, '');
+  const baseGithubDir = comp.githubUrl
+    ? sanitizeGithubUrl(comp.githubUrl).replace(/\/[^/]+$/, '')
+    : DEFAULT_REPO_URL;
+
+  for (const filename of ['LICENSE.txt', 'LICENSE', 'LICENSE.md']) {
+    const rawCandidate = `${baseRawDir}/${filename}`;
+    if (!isAllowedRawUrl(rawCandidate)) continue;
+    try {
+      const res = await fetch(rawCandidate);
+      if (res.ok) {
+        const text = (await res.text()).trim();
+        if (text) {
+          const githubUrl =
+            baseGithubDir !== DEFAULT_REPO_URL
+              ? sanitizeGithubUrl(`${baseGithubDir}/${filename}`)
+              : DEFAULT_REPO_URL;
+          return { filename, content: text, githubUrl };
+        }
+      }
+    } catch {
+      // try next candidate
+    }
+  }
+  return null;
+}
 
 function parseRouteTarget(): { type: string; slug: string } | null {
   const params = new URLSearchParams(window.location.search);
@@ -71,7 +164,8 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
   let activeComp: ClientCatalogItem | null = null;
   let activeScope: InstallScope = 'workspace';
   let activeShell: ShellKind = detectDefaultShell();
-  let activeReadMode: 'rendered' | 'raw' = 'rendered';
+  let activeReadMode: ReadMode = 'rendered';
+  let activeLicense: RepoLicense | null = null;
 
   const typeLabelMap: Record<string, string> = {
     skills: 'Skills',
@@ -215,7 +309,17 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     const renderedEl = document.getElementById('comp-rendered-view');
     const rawWrap = document.getElementById('comp-raw-view');
     const rawCode = document.getElementById('comp-raw-code');
+    const licenseWrap = document.getElementById('comp-license-view');
+    const licenseFilenameEl = document.getElementById('comp-license-filename');
+    const licenseGhLink = document.getElementById('comp-license-gh-link') as HTMLAnchorElement | null;
+    const licenseCodeEl = document.getElementById('comp-license-code');
+    const copyFileBtn = document.getElementById('comp-copy-file-btn');
+    const dlFileBtn = document.getElementById('comp-download-file-btn');
     const content = ensureFallbackContent(comp);
+
+    if (activeReadMode === 'license' && !activeLicense) {
+      activeReadMode = 'rendered';
+    }
 
     if (rawCode) rawCode.textContent = content;
     if (renderedEl) {
@@ -225,15 +329,30 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
         : renderStyledJsonView(content, comp.antigravityKind);
     }
 
-    if (renderedEl && rawWrap) {
-      renderedEl.classList.toggle('hidden', activeReadMode !== 'rendered');
-      rawWrap.classList.toggle('hidden', activeReadMode !== 'raw');
+    if (activeLicense) {
+      if (licenseFilenameEl) licenseFilenameEl.textContent = activeLicense.filename;
+      if (licenseGhLink) licenseGhLink.href = activeLicense.githubUrl;
+      if (licenseCodeEl) licenseCodeEl.textContent = activeLicense.content;
+    }
+
+    if (renderedEl) renderedEl.classList.toggle('hidden', activeReadMode !== 'rendered');
+    if (rawWrap) rawWrap.classList.toggle('hidden', activeReadMode !== 'raw');
+    if (licenseWrap) licenseWrap.classList.toggle('hidden', activeReadMode !== 'license' || !activeLicense);
+
+    if (copyFileBtn) {
+      copyFileBtn.textContent = activeReadMode === 'license' ? 'Copy License' : 'Copy File';
+    }
+    if (dlFileBtn) {
+      dlFileBtn.textContent = activeReadMode === 'license' ? 'Download License' : 'Download File';
     }
 
     document.querySelectorAll('.cp-read-btn').forEach((b) => {
-      const on = b.getAttribute('data-cp-read') === activeReadMode;
+      const mode = b.getAttribute('data-cp-read');
+      const hideLicense = mode === 'license' && !activeLicense;
+      const on = mode === activeReadMode;
       b.className =
         'cp-read-btn px-2.5 py-1 rounded-md font-medium cursor-pointer ' +
+        (hideLicense ? 'hidden ' : '') +
         (on
           ? 'bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs'
           : 'text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]');
@@ -275,6 +394,18 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     section.classList.remove('hidden');
   }
 
+  function renderAuthorBadge(comp: ClientCatalogItem) {
+    const authorLink = document.getElementById('comp-author-link') as HTMLAnchorElement | null;
+    const authorName = document.getElementById('comp-author-name');
+    if (!authorLink || !authorName) return;
+    const info = resolveAuthorInfo(comp, comp.fileContent);
+    authorLink.href = info.url;
+    authorLink.title = `${info.name} on GitHub`;
+    authorName.textContent = info.name;
+    authorLink.classList.remove('hidden');
+    authorLink.classList.add('inline-flex');
+  }
+
   function renderHeader(comp: ClientCatalogItem) {
     const displayName = formatAcronyms(comp.name);
     const typeLabel = typeLabelMap[comp.type] || comp.type;
@@ -293,6 +424,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     if (titleEl) titleEl.textContent = displayName;
     if (ghLink) ghLink.href = sanitizeGithubUrl(comp.githubUrl);
 
+    renderAuthorBadge(comp);
     syncStackButton();
   }
 
@@ -332,26 +464,37 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     loadingEl?.classList.add('hidden');
     bodyEl?.classList.remove('hidden');
 
-    // Fetch full live Markdown / JSON from GitHub
-    if (isAllowedRawUrl(comp.rawUrl)) {
-      try {
-        const res = await fetch(comp.rawUrl);
-        if (res.ok) {
-          const txt = await res.text();
-          comp.fileContent = convertToAntigravity(comp, txt);
-          renderSummaryAndHeroMeta(comp);
-          renderInstallBox(comp);
-          renderReadView(comp);
-        }
-      } catch {
-        // keep cached template
-      }
+    // Fetch full live Markdown / JSON and optional sibling license file from GitHub in parallel
+    const rawFetch = isAllowedRawUrl(comp.rawUrl)
+      ? fetch(comp.rawUrl)
+          .then((res) => (res.ok ? res.text() : null))
+          .catch(() => null)
+      : Promise.resolve(null);
+
+    const licenseFetch = fetchRepoLicense(comp);
+
+    const [rawTxt, repoLicense] = await Promise.all([rawFetch, licenseFetch]);
+
+    if (rawTxt) {
+      comp.fileContent = convertToAntigravity(comp, rawTxt);
+      renderAuthorBadge(comp);
+      renderSummaryAndHeroMeta(comp);
+      renderInstallBox(comp);
+    }
+
+    if (repoLicense) {
+      activeLicense = repoLicense;
+    }
+
+    if (rawTxt || repoLicense) {
+      renderReadView(comp);
     }
   }
 
-  // Smooth AI Summary Accordion Toggle
+  // Smooth AI Summary Accordion Toggle (Green "Get AI Summary" button)
   const summaryCard = document.getElementById('comp-summary-card');
   const summaryToggle = document.getElementById('comp-summary-toggle');
+  const summaryLabel = document.getElementById('comp-summary-btn-label');
   const summaryPanel = document.getElementById('comp-summary-panel');
   summaryToggle?.addEventListener('click', () => {
     if (!summaryCard || !summaryToggle || !summaryPanel) return;
@@ -359,6 +502,9 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     summaryCard.dataset.open = nextOpen ? 'true' : 'false';
     summaryToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
     summaryPanel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+    if (summaryLabel) {
+      summaryLabel.textContent = nextOpen ? 'Hide AI Summary' : 'Get AI Summary';
+    }
   });
 
   // Interactive event handlers
@@ -382,7 +528,9 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
 
     const readBtn = target.closest('[data-cp-read]');
     if (readBtn) {
-      activeReadMode = (readBtn.getAttribute('data-cp-read') as 'rendered' | 'raw') || 'rendered';
+      const nextMode = (readBtn.getAttribute('data-cp-read') as ReadMode) || 'rendered';
+      if (nextMode === 'license' && !activeLicense) return;
+      activeReadMode = nextMode;
       renderReadView(activeComp);
       return;
     }
@@ -447,11 +595,19 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
 
   document.getElementById('comp-copy-file-btn')?.addEventListener('click', () => {
     if (!activeComp) return;
+    if (activeReadMode === 'license' && activeLicense) {
+      copyText(activeLicense.content, `Copied ${activeLicense.filename}`);
+      return;
+    }
     copyText(ensureFallbackContent(activeComp), `Copied ${activeComp.antigravityKind}`);
   });
 
   document.getElementById('comp-download-file-btn')?.addEventListener('click', () => {
     if (!activeComp) return;
+    if (activeReadMode === 'license' && activeLicense) {
+      downloadFile(`${activeComp.slug}-${activeLicense.filename}`, activeLicense.content);
+      return;
+    }
     const fname =
       activeComp.antigravityKind === 'SKILL.md'
         ? `${activeComp.slug}-SKILL.md`

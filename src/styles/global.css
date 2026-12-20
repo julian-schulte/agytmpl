@@ -887,12 +887,11 @@ html.light .skel::after {
    Component Detail Page: Collapsible AI Summary & Styled Markdown Read Mode
    ========================================================================== */
 .agy-summary-chevron {
-  transition: transform 340ms var(--ease-expo), color 180ms ease;
+  transition: transform 340ms var(--ease-expo);
 }
 
 .agy-summary-card[data-open="true"] .agy-summary-chevron {
   transform: rotate(180deg);
-  color: var(--ry-green);
 }
 
 .agy-summary-body-wrap {

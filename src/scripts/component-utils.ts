@@ -5,6 +5,7 @@ export interface ClientCatalogItem {
   type: string;
   category: string;
   description: string;
+  author?: string;
   downloads?: number;
   antigravityKind: string;
   workspacePath: string;
