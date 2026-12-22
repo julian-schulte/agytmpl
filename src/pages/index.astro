@@ -84,7 +84,7 @@ const categoryBadge = (name: string) => {
 
   <div class="relative z-10 max-w-7xl mx-auto">
     <!-- Redesigned Minimal RYZONE Hero Banner -->
-    <div class="px-4 sm:px-6 pt-8 sm:pt-12 pb-4 sm:pb-6 ry-hero-stagger">
+    <div class="px-4 sm:px-6 pt-14 sm:pt-20 lg:pt-24 pb-10 sm:pb-14 ry-hero-stagger">
       <div class="flex flex-col items-center text-center">
         <div class="flex items-center justify-center gap-4 sm:gap-5 max-w-full overflow-visible">
           <span class="w-16 h-16 sm:w-20 sm:h-20 lg:w-[88px] lg:h-[88px] rounded-2xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] backdrop-blur-md flex items-center justify-center shrink-0 shadow-[0_0_40px_var(--ry-green-glow)]">
@@ -101,14 +101,14 @@ const categoryBadge = (name: string) => {
           </h1>
         </div>
 
-        <p class="mt-4 inline-flex items-center gap-2.5 font-ui-mono text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
+        <p class="mt-5 inline-flex items-center gap-2.5 font-ui-mono text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
           <span class="w-1.5 h-1.5 rounded-full bg-[var(--ry-green)] ry-pulse-dot" aria-hidden="true"></span>
           <span>Antigravity &amp; Gemini Registry</span>
         </p>
 
         <!-- Bigger RYZONE Telemetry Counters (Animated Count-Up on Load) -->
         <div
-          class="mt-8 sm:mt-10 w-full max-w-3xl grid grid-cols-3 gap-2.5 sm:gap-4"
+          class="mt-12 sm:mt-14 w-full max-w-3xl grid grid-cols-3 gap-2.5 sm:gap-4"
           aria-label="Live registry statistics"
         >
           <a
@@ -169,16 +169,16 @@ const categoryBadge = (name: string) => {
     </div>
 
     <!-- Home Shelves -->
-    <div class="home-shelves px-4 sm:px-6 pt-8 space-y-10">
+    <div class="home-shelves px-4 sm:px-6 pt-4 sm:pt-6 space-y-10">
       <!-- Featured Official Plugin: AGYTMPL Advisor (Compact Spotlight Bar) -->
       <section id="advisor-plugin" aria-labelledby="home-advisor-heading">
-        <div class="ry-advisor-card relative rounded-2xl border ry-glass px-4 py-4 sm:px-5 sm:py-4 overflow-hidden">
+        <div class="ry-advisor-card relative rounded-2xl border ry-glass px-5 py-5 sm:px-6 sm:py-5 overflow-hidden">
           <div class="ry-advisor-glow" aria-hidden="true"></div>
 
           <div class="relative z-10">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <!-- Left: Icon + Title + Single Concise Pitch -->
-              <div class="flex items-center gap-3.5 min-w-0">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+              <!-- Left: Icon + Title + Simple Clear Pitch -->
+              <div class="flex items-center gap-4 min-w-0">
                 <span class="w-11 h-11 rounded-xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] flex items-center justify-center shrink-0 shadow-[0_0_20px_var(--ry-green-glow)]">
                   <img
                     src={withBase('/brand/agy-ryzone-logo.svg')}
@@ -189,17 +189,11 @@ const categoryBadge = (name: string) => {
                   />
                 </span>
                 <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <h2 id="home-advisor-heading" class="font-display text-[25px] sm:text-[28px] leading-[0.9] font-bold uppercase text-[var(--color-text-primary)] tracking-wide">
-                      AGYTMPL Skill Advisor
-                    </h2>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[10px] uppercase tracking-[0.1em] text-[var(--ry-green)] font-semibold">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[var(--ry-green)] ry-pulse-dot" aria-hidden="true"></span>
-                      Plugin
-                    </span>
-                  </div>
-                  <p class="mt-1 text-[13px] sm:text-[13.5px] leading-snug text-[var(--color-text-secondary)]">
-                    Auto-checks AGY TEMPLATES before bigger tasks and suggests fitting skills with pros &amp; cons.
+                  <h2 id="home-advisor-heading" class="font-display text-[26px] sm:text-[28px] leading-none font-bold uppercase text-[var(--color-text-primary)] tracking-wide pt-0.5">
+                    AGYTMPL Skill Advisor
+                  </h2>
+                  <p class="mt-1.5 text-[13.5px] leading-snug text-[var(--color-text-secondary)]">
+                    Auto-checks for matching templates before bigger tasks and suggests the best ones with pros &amp; cons.
                   </p>
                 </div>
               </div>
