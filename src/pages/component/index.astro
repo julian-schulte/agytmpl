@@ -250,24 +250,24 @@ import { SITE_CONFIG, withBase } from '../../config/site';
         </div>
       </section>
 
-      <!-- 2. Install Command Card (macOS, Windows PowerShell, Linux Bash & npx) -->
-      <section aria-labelledby="comp-install-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 id="comp-install-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+      <!-- 2. Install Command Card (Unified 3-Button Action Bar + Smooth Options Drawer) -->
+      <section aria-labelledby="comp-install-heading" class="rounded-2xl border ry-glass px-5 py-5 sm:px-6 sm:py-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+          <div class="min-w-0">
+            <h2 id="comp-install-heading" class="font-display text-[26px] sm:text-[28px] leading-none font-bold uppercase text-[var(--color-text-primary)] tracking-wide pt-0.5">
               Install for Antigravity
             </h2>
-            <p class="text-[12px] font-ui-mono text-[var(--color-text-tertiary)] mt-1">
+            <p class="text-[12px] font-ui-mono text-[var(--color-text-tertiary)] mt-1.5 truncate">
               Target: <code id="comp-target-path" class="px-1.5 py-0.5 rounded bg-[var(--color-surface-2)] text-[var(--color-text-primary)] border border-[var(--color-border)]"></code>
             </p>
           </div>
 
-          <!-- Scope Switcher + Official "Open in Antigravity" Press Button -->
-          <div class="flex items-center gap-2.5 flex-wrap">
+          <!-- Unified 3-Button Action Group (identical across all templates) -->
+          <div class="ry-action-group md:shrink-0">
             <a
               id="comp-open-agy-btn"
               href="antigravity://open"
-              class="inline-flex items-center rounded-[6px] transition-transform duration-150 hover:-translate-y-[1px] hover:brightness-110 shrink-0"
+              class="ry-action-brand"
               title="Open in Antigravity with a pre-filled install prompt (requires Antigravity installed)"
             >
               <img
@@ -286,59 +286,83 @@ import { SITE_CONFIG, withBase } from '../../config/site';
               />
             </a>
 
-            <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
-              <button type="button" data-cp-scope="workspace" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
-                Workspace (.agents/)
-              </button>
-              <button type="button" data-cp-scope="global" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
-                Global (~/.gemini/config/)
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Platform / Shell Tabs -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="inline-flex flex-wrap items-center gap-1.5 font-ui-mono text-[12px]" role="tablist" aria-label="Install method">
-            <button type="button" data-cp-shell="macos" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
-              macOS (Zsh)
-            </button>
-            <button type="button" data-cp-shell="powershell" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
-              Windows (PowerShell)
-            </button>
-            <button type="button" data-cp-shell="bash" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
-              Linux (Bash)
-            </button>
-            <button type="button" data-cp-shell="npx" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
-              npx CLI
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              id="comp-download-script-btn"
-              class="px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)] font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
-            >
-              Download Script
-            </button>
             <button
               type="button"
               id="comp-copy-install-btn"
-              class="px-3.5 py-1.5 rounded-lg ry-btn-primary font-ui-mono text-[12px] cursor-pointer"
+              class="ry-action-btn ry-action-btn--primary"
             >
-              Copy Install Command
+              <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="comp-copy-install-label">Copy Script</span>
+            </button>
+
+            <button
+              type="button"
+              id="comp-install-options-toggle"
+              aria-expanded="false"
+              aria-controls="comp-install-options-panel"
+              class="ry-action-btn ry-action-btn--secondary"
+            >
+              <span>Options</span>
+              <svg class="ry-action-chevron" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
             </button>
           </div>
         </div>
 
-        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)] overflow-hidden">
-          <pre id="comp-install-code" class="p-4 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto max-h-[32vh] whitespace-pre"></pre>
-        </div>
+        <!-- Collapsible Scope, OS/CLI Tabs, Download & Script Preview -->
+        <div id="comp-install-options-panel" class="ry-options-wrap" data-open="false" aria-hidden="true">
+          <div class="ry-options-inner">
+            <div class="mt-4 pt-4 border-t border-[var(--color-border)]/70 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="inline-flex flex-wrap items-center gap-1.5 font-ui-mono text-[12px]" role="tablist" aria-label="Install method">
+                  <button type="button" data-cp-shell="macos" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+                    macOS (Zsh)
+                  </button>
+                  <button type="button" data-cp-shell="powershell" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+                    Windows (PowerShell)
+                  </button>
+                  <button type="button" data-cp-shell="bash" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+                    Linux (Bash)
+                  </button>
+                  <button type="button" data-cp-shell="npx" class="cp-shell-btn px-3 py-1.5 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+                    npx CLI
+                  </button>
+                </div>
 
-        <p id="comp-npx-note" class="hidden text-[12px] text-[var(--color-text-tertiary)] font-ui-mono">
-          Cross-platform Node.js CLI (macOS, Windows &amp; Linux, requires Node 18+). Source available in <code>cli/</code>.
-        </p>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5 text-[12px] font-ui-mono">
+                    <button type="button" data-cp-scope="workspace" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
+                      Workspace
+                    </button>
+                    <button type="button" data-cp-scope="global" class="cp-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
+                      Global
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="comp-download-script-btn"
+                    class="ry-action-btn ry-action-btn--secondary"
+                  >
+                    Download Script
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)] overflow-hidden">
+                <pre id="comp-install-code" class="p-4 text-[12px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto max-h-[32vh] whitespace-pre"></pre>
+              </div>
+
+              <p id="comp-npx-note" class="hidden text-[12px] text-[var(--color-text-tertiary)] font-ui-mono">
+                Cross-platform Node.js CLI (macOS, Windows &amp; Linux, requires Node 18+). Source available in <code>cli/</code>.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 3. Read Mode (Styled Markdown Viewer + Raw Source Toggle) -->

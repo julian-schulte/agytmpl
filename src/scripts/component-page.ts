@@ -969,10 +969,30 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     syncStackButton();
   });
 
+  // Smooth Install Options Drawer Toggle (Unified 3-button install bar)
+  const installOptToggle = document.getElementById('comp-install-options-toggle');
+  const installOptPanel = document.getElementById('comp-install-options-panel');
+  installOptToggle?.addEventListener('click', () => {
+    if (!installOptPanel) return;
+    const nextOpen = installOptPanel.dataset.open !== 'true';
+    installOptPanel.dataset.open = nextOpen ? 'true' : 'false';
+    installOptPanel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+    installOptToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+  });
+
+  const copyInstallLabel = document.getElementById('comp-copy-install-label');
+  let copyInstallResetTimer = 0;
   document.getElementById('comp-copy-install-btn')?.addEventListener('click', () => {
     if (!activeComp) return;
     const cmd = buildSingleInstall(activeComp, activeScope, activeShell);
     copyText(cmd, `Copied ${getShellLabel(activeShell)} install command`);
+    if (copyInstallLabel) {
+      copyInstallLabel.textContent = 'Copied!';
+      window.clearTimeout(copyInstallResetTimer);
+      copyInstallResetTimer = window.setTimeout(() => {
+        copyInstallLabel.textContent = 'Copy Script';
+      }, 1600);
+    }
   });
 
   document.getElementById('comp-download-script-btn')?.addEventListener('click', () => {

@@ -338,11 +338,14 @@ interface HomePayload {
 
     previewToggle?.addEventListener('click', () => {
       if (!previewPanel) return;
-      const open = previewPanel.classList.toggle('hidden') === false;
-      previewToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      previewToggle.textContent = open ? 'Options ▴' : 'Options ▾';
+      const nextOpen = previewPanel.dataset.open !== 'true';
+      previewPanel.dataset.open = nextOpen ? 'true' : 'false';
+      previewPanel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+      previewToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
     });
 
+    const copyLabel = document.getElementById('advisor-copy-label');
+    let copyResetTimer = 0;
     copyBtn.addEventListener('click', () => {
       const script = buildAdvisorScript(advScope, advShell);
       const label = getShellLabel(advShell);
@@ -350,6 +353,13 @@ interface HomePayload {
         window.__agyTemplates.copyText(script, `Copied agytmpl-advisor install script (${label})`);
       } else {
         navigator.clipboard?.writeText(script).catch(() => {});
+      }
+      if (copyLabel) {
+        copyLabel.textContent = 'Copied!';
+        window.clearTimeout(copyResetTimer);
+        copyResetTimer = window.setTimeout(() => {
+          copyLabel.textContent = 'Copy Script';
+        }, 1600);
       }
     });
 

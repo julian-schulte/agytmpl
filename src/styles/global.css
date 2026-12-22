@@ -920,6 +920,147 @@ html.light .agy-open-btn-light {
   display: block;
 }
 
+/* ==========================================================================
+   Unified 3-Button Action System (aligned 1:1 with Official 32px Press Button)
+   Shared DNA: 32px height, 6px radius, Inter 12.5px semibold, matched surfaces
+   ========================================================================== */
+.ry-action-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ry-action-brand {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: transform 160ms var(--ease-expo), filter 160ms ease, box-shadow 200ms ease;
+}
+
+.ry-action-brand:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+}
+
+.ry-action-brand:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.ry-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    transform 160ms var(--ease-expo),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 200ms var(--ease-expo);
+}
+
+.ry-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ry-action-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.ry-action-btn--primary {
+  background-color: var(--ry-green);
+  color: var(--ry-ink-on-green);
+  border: 1px solid var(--ry-green);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.ry-action-btn--primary:hover {
+  background-color: var(--ry-green-dim);
+  border-color: var(--ry-green-dim);
+  box-shadow: 0 6px 20px -6px var(--ry-green-glow);
+}
+
+.ry-action-btn--secondary {
+  background-color: #121317;
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ry-action-btn--secondary:hover {
+  background-color: #1b1d22;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.ry-action-btn--secondary[aria-expanded="true"] {
+  border-color: var(--ry-green-border);
+  background-color: #161b17;
+  color: var(--ry-green);
+}
+
+html.light .ry-action-btn--secondary {
+  background-color: #ffffff;
+  color: #1f2328;
+  border: 1px solid rgba(33, 34, 38, 0.14);
+}
+
+html.light .ry-action-btn--secondary:hover {
+  background-color: #f4f7f4;
+  border-color: rgba(33, 34, 38, 0.28);
+  color: #101110;
+}
+
+html.light .ry-action-btn--secondary[aria-expanded="true"] {
+  border-color: var(--ry-green-border);
+  background-color: var(--ry-green-subtle);
+  color: var(--ry-green);
+}
+
+.ry-action-chevron {
+  transition: transform 240ms var(--ease-expo);
+}
+
+.ry-action-btn[aria-expanded="true"] .ry-action-chevron {
+  transform: rotate(180deg);
+}
+
+/* Smooth collapsible options panel for unified 3-button install bars */
+.ry-options-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-expo);
+}
+
+.ry-options-wrap[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.ry-options-inner {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.ry-options-wrap[data-open="true"] .ry-options-inner {
+  opacity: 1;
+  transition: opacity 260ms ease 60ms;
+}
+
 .agy-summary-card[data-open="true"] .agy-summary-chevron {
   transform: rotate(180deg);
 }
