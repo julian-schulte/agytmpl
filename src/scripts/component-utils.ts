@@ -1,3 +1,10 @@
+export interface SupportingFile {
+  filename: string;
+  relPath: string;
+  content: string;
+  executable?: boolean;
+}
+
 export interface ClientCatalogItem {
   id: string;
   slug: string;
@@ -14,6 +21,7 @@ export interface ClientCatalogItem {
   rawUrl?: string;
   githubUrl?: string;
   fileContent?: string;
+  supportingFiles?: SupportingFile[];
 }
 
 export type InstallScope = 'workspace' | 'global';
@@ -136,6 +144,78 @@ export function extractRawPayload(rawUrl: string, rawText: string): string {
   return rawText;
 }
 
+async function fetchHookSupportingFiles(
+  comp: ClientCatalogItem,
+  rawText: string,
+  baseRawUrl: string,
+): Promise<SupportingFile[]> {
+  if (comp.antigravityKind !== 'hooks.json' || !isAllowedRawUrl(baseRawUrl)) return [];
+  const baseDir = baseRawUrl.replace(/\/[^/]+$/, '');
+  const specs = new Map<string, { source: string; relPath: string; executable?: boolean }>();
+
+  try {
+    const parsed = JSON.parse(rawText) as {
+      supportingFiles?: Array<{ source?: string; destination?: string; executable?: boolean }>;
+    };
+    if (Array.isArray(parsed.supportingFiles)) {
+      for (const sf of parsed.supportingFiles) {
+        const src = String(sf.source || '').trim();
+        if (!src || !/^[A-Za-z0-9._-]+$/.test(src)) continue;
+        const dest = String(sf.destination || `hooks/${src}`)
+          .replace(/^\.(?:claude|agents)\//, '')
+          .replace(/^\/+/, '');
+        specs.set(src, { source: src, relPath: dest || `hooks/${src}`, executable: Boolean(sf.executable) });
+      }
+    }
+  } catch {
+    // ignore JSON parse issues
+  }
+
+  // Also detect companion scripts referenced directly in hook commands (e.g. .claude/hooks/secret-scanner.py)
+  const cmdRefs = rawText.matchAll(/(?:\.(?:claude|agents)\/hooks\/|\bhooks\/)([A-Za-z0-9._-]+\.(?:py|sh|mjs|js))/g);
+  for (const m of cmdRefs) {
+    const src = m[1];
+    if (src && !specs.has(src)) {
+      specs.set(src, {
+        source: src,
+        relPath: `hooks/${src}`,
+        executable: src.endsWith('.sh') || src.endsWith('.py'),
+      });
+    }
+  }
+
+  if (!specs.size) return [];
+
+  const fetched: SupportingFile[] = [];
+  await Promise.all(
+    Array.from(specs.values()).map(async (spec) => {
+      const candidateUrl = `${baseDir}/${spec.source}`;
+      if (!isAllowedRawUrl(candidateUrl)) return;
+      try {
+        const res = await fetch(candidateUrl);
+        if (!res.ok) return;
+        const text = await res.text();
+        if (!text || !text.trim()) return;
+        const cleaned = text
+          .replace(/\.claude\//g, '.agents/')
+          .replace(/\$CLAUDE_TOOL_FILE_PATH\b/g, '$ANTIGRAVITY_FILE_PATH')
+          .replace(/\$CLAUDE_PROJECT_DIR\b/g, '$ANTIGRAVITY_WORKSPACE_DIR')
+          .replace(/\bCLAUDE_TOOL_FILE_PATH\b/g, 'ANTIGRAVITY_FILE_PATH')
+          .replace(/\bCLAUDE_PROJECT_DIR\b/g, 'ANTIGRAVITY_WORKSPACE_DIR');
+        fetched.push({
+          filename: spec.source,
+          relPath: spec.relPath,
+          content: cleaned,
+          executable: spec.executable,
+        });
+      } catch {
+        // companion file unavailable
+      }
+    }),
+  );
+  return fetched;
+}
+
 export async function fetchComponentRawContent(
   comp: ClientCatalogItem,
 ): Promise<{ content: string | null; usedFallback: boolean }> {
@@ -151,6 +231,9 @@ export async function fetchComponentRawContent(
       if (!res.ok) continue;
       const text = extractRawPayload(url, await res.text());
       if (text && text.trim()) {
+        if (comp.antigravityKind === 'hooks.json' && !comp.supportingFiles) {
+          comp.supportingFiles = await fetchHookSupportingFiles(comp, text, comp.rawUrl || url);
+        }
         return {
           content: convertToAntigravity(comp, text),
           usedFallback: i > 0,
@@ -208,22 +291,52 @@ export function sanitizeBrandText(text: string): string {
     .replace(/\bclaude\b/gi, 'gemini');
 }
 
+function sanitizeHookMatcher(rawMatcher?: string): string {
+  const mapped = String(rawMatcher || '*')
+    .replace(/\bMultiEdit\b/g, 'edit_file')
+    .replace(/\bBash\b/g, 'run_command')
+    .replace(/\bEdit\b/g, 'edit_file')
+    .replace(/\bWrite\b/g, 'write_file')
+    .replace(/\bRead\b/g, 'read_file')
+    .replace(/\bGrep\b/g, 'grep')
+    .replace(/\bGlob\b/g, 'glob');
+  if (!mapped.includes('|')) return mapped;
+  return Array.from(new Set(mapped.split('|').map((s) => s.trim()).filter(Boolean))).join('|');
+}
+
+function sanitizeHookCommand(rawCmd?: string): string {
+  return String(rawCmd || '')
+    .replace(/"\$CLAUDE_PROJECT_DIR"\/\.(?:claude|agents)\/hooks\//g, './hooks/')
+    .replace(/\$CLAUDE_PROJECT_DIR\/\.(?:claude|agents)\/hooks\//g, './hooks/')
+    .replace(/\.(?:claude|agents)\/hooks\//g, './hooks/')
+    .replace(/\.claude\//g, '.agents/')
+    .replace(/\$CLAUDE_TOOL_FILE_PATH\b/g, '$ANTIGRAVITY_FILE_PATH')
+    .replace(/\$CLAUDE_PROJECT_DIR\b/g, '$ANTIGRAVITY_WORKSPACE_DIR')
+    .replace(/\bCLAUDE_TOOL_FILE_PATH\b/g, 'ANTIGRAVITY_FILE_PATH')
+    .replace(/\bCLAUDE_PROJECT_DIR\b/g, 'ANTIGRAVITY_WORKSPACE_DIR')
+    .replace(/\bCLAUDE_/g, 'ANTIGRAVITY_');
+}
+
+function mapAntigravityToolList(tools: string): string {
+  return tools
+    .replace(/\bMultiEdit\b/g, 'edit_file')
+    .replace(/\bRead\b/g, 'read_file')
+    .replace(/\bWrite\b/g, 'write_file')
+    .replace(/\bEdit\b/g, 'edit_file')
+    .replace(/\bBash\b/g, 'run_command')
+    .replace(/\bWebFetch\b/g, 'search_web')
+    .replace(/\bGrep\b/g, 'grep')
+    .replace(/\bGlob\b/g, 'glob');
+}
+
 export function convertToAntigravity(comp: ClientCatalogItem, rawText: string): string {
   if (!rawText || !rawText.trim()) return comp.fileContent || '';
   const kind = comp.antigravityKind;
 
   if (kind === 'SKILL.md') {
     const body = sanitizeBrandText(rawText).replace(
-      /\ballowed-tools:\s*([^\n]+)/gi,
-      (_, tools: string) => {
-        const mapped = tools
-          .replace(/\bRead\b/g, 'read_file')
-          .replace(/\bWrite\b/g, 'write_file')
-          .replace(/\bEdit\b/g, 'edit_file')
-          .replace(/\bBash\b/g, 'run_command')
-          .replace(/\bWebFetch\b/g, 'search_web');
-        return 'antigravity-tools: ' + mapped;
-      },
+      /^(?:allowed-tools|tools):\s*([^\n]+)/gim,
+      (_, tools: string) => 'antigravity-tools: ' + mapAntigravityToolList(tools),
     );
 
     if (/^---\r?\n/.test(body)) {
@@ -267,17 +380,13 @@ export function convertToAntigravity(comp: ClientCatalogItem, rawText: string): 
         if (targetEv === 'PreToolUse' || targetEv === 'PostToolUse') {
           outEvents[targetEv] = entries.map(
             (g: { matcher?: string; hooks?: Array<{ command?: string; timeout?: number }> }) => {
-              const matcher = String(g.matcher || '*')
-                .replace(/\bBash\b/g, 'run_command')
-                .replace(/\bEdit\b/g, 'edit_file')
-                .replace(/\bWrite\b/g, 'write_file')
-                .replace(/\bRead\b/g, 'read_file');
+              const matcher = sanitizeHookMatcher(g.matcher);
               const list = Array.isArray(g.hooks) ? g.hooks : [];
               return {
                 matcher,
                 hooks: list.map((h) => ({
                   type: 'command',
-                  command: String(h.command || '').replace(/\.claude\//g, '.agents/'),
+                  command: sanitizeHookCommand(h.command),
                   timeout: h.timeout || 15,
                 })),
               };
@@ -291,7 +400,7 @@ export function convertToAntigravity(comp: ClientCatalogItem, rawText: string): 
               if (h && h.command) {
                 flat.push({
                   type: 'command',
-                  command: String(h.command).replace(/\.claude\//g, '.agents/'),
+                  command: sanitizeHookCommand(h.command),
                   timeout: h.timeout || 15,
                 });
               }
@@ -412,6 +521,67 @@ export function buildOpenInAntigravityUrl(comp: ClientCatalogItem, scope: Instal
   return `antigravity://open?prompt=${encodeURIComponent(promptLines.join('\n'))}`;
 }
 
+function renderFileWriteBlock(
+  rawTarget: string,
+  content: string,
+  label: string,
+  shell: Exclude<ShellKind, 'npx'>,
+  executable = false,
+): string {
+  const target = sanitizeShellPath(rawTarget);
+  const safeLabel = sanitizeSlug(label);
+
+  if (shell === 'powershell') {
+    const psTarget = target.replace(/^~\//, '$HOME/').replace(/\//g, '\\');
+    const safe = content.replace(/(^|\r?\n)'@/g, "$1 '@").replace(/'@/g, "' @");
+    return [
+      '$target = "' + psTarget + '"',
+      '$dir = Split-Path -Parent $target',
+      'New-Item -ItemType Directory -Force -Path $dir | Out-Null',
+      "@'",
+      safe,
+      "'@ | Set-Content -Path $target -Encoding UTF8",
+      'Write-Host "Installed ' + safeLabel + ' for Antigravity -> $target" -ForegroundColor Green',
+    ].join('\n');
+  }
+
+  const shTarget = target.replace(/^~\//, '$HOME/');
+  let eof = 'ANTIGRAVITY_EOF';
+  let eofIdx = 2;
+  while (content.includes(eof)) {
+    eof = 'ANTIGRAVITY_EOF_' + eofIdx++;
+  }
+  const chmodLine = executable ? 'chmod +x "$target"' : '';
+
+  if (shell === 'macos') {
+    return [
+      `target="${shTarget}"`,
+      'mkdir -p "${target:h}"',
+      `cat << '${eof}' > "$target"`,
+      content,
+      eof,
+      ...(chmodLine ? [chmodLine] : []),
+      `print -P "%F{green}✓ Installed ${safeLabel} for Antigravity -> $target%f"`,
+    ].join('\n');
+  }
+
+  return [
+    `target="${shTarget}"`,
+    'mkdir -p "$(dirname "$target")"',
+    `cat << '${eof}' > "$target"`,
+    content,
+    eof,
+    ...(chmodLine ? [chmodLine] : []),
+    `echo "Installed ${safeLabel} for Antigravity -> $target"`,
+  ].join('\n');
+}
+
+function resolveSupportingTargetPath(relPath: string, scope: InstallScope): string {
+  const root = scope === 'workspace' ? '.agents' : '~/.gemini/config';
+  const cleanRel = relPath.replace(/^\/+/, '').replace(/^\.(?:claude|agents)\//, '');
+  return sanitizeShellPath(`${root}/${cleanRel}`);
+}
+
 export function buildSingleInstall(
   comp: ClientCatalogItem,
   scope: InstallScope,
@@ -425,49 +595,20 @@ export function buildSingleInstall(
   const target = sanitizeShellPath(
     targetOverride || (scope === 'workspace' ? comp.workspacePath : comp.globalPath),
   );
-  const safeSlug = sanitizeSlug(comp.slug);
   const content = ensureFallbackContent(comp);
-
-  if (shell === 'powershell') {
-    const psTarget = target.replace(/^~\//, '$HOME/').replace(/\//g, '\\');
-    const safe = content.replace(/(^|\r?\n)'@/g, "$1 '@").replace(/'@/g, "' @");
-    return [
-      '$target = "' + psTarget + '"',
-      '$dir = Split-Path -Parent $target',
-      'New-Item -ItemType Directory -Force -Path $dir | Out-Null',
-      "@'",
-      safe,
-      "'@ | Set-Content -Path $target -Encoding UTF8",
-      'Write-Host "Installed ' + safeSlug + ' for Antigravity -> $target" -ForegroundColor Green',
-    ].join('\n');
-  }
-
-  const shTarget = target.replace(/^~\//, '$HOME/');
-  let eof = 'ANTIGRAVITY_EOF';
-  let eofIdx = 2;
-  while (content.includes(eof)) {
-    eof = 'ANTIGRAVITY_EOF_' + eofIdx++;
-  }
+  const blocks: string[] = [];
 
   if (shell === 'macos') {
-    return [
-      '# macOS (Zsh)',
-      `target="${shTarget}"`,
-      'mkdir -p "${target:h}"',
-      `cat << '${eof}' > "$target"`,
-      content,
-      eof,
-      `print -P "%F{green}✓ Installed ${safeSlug} for Antigravity -> $target%f"`,
-    ].join('\n');
+    blocks.push('# macOS (Zsh)');
   }
 
-  return [
-    'mkdir -p "$(dirname "' + shTarget + '")"',
-    `cat << '${eof}' > "${shTarget}"`,
-    content,
-    eof,
-    'echo "Installed ' + safeSlug + ' for Antigravity -> ' + shTarget + '"',
-  ].join('\n');
+  for (const sf of comp.supportingFiles || []) {
+    const sfTarget = resolveSupportingTargetPath(sf.relPath, scope);
+    blocks.push(renderFileWriteBlock(sfTarget, sf.content, sf.filename, shell, sf.executable));
+  }
+
+  blocks.push(renderFileWriteBlock(target, content, comp.slug, shell));
+  return blocks.join('\n\n');
 }
 
 export function buildStackInstallFromItems(
@@ -480,7 +621,6 @@ export function buildStackInstallFromItems(
     return buildNpxCommand(items, scope);
   }
 
-  const usedTargets = new Set<string>();
   const header =
     shell === 'powershell'
       ? '# Antigravity Stack Installer (' +
@@ -500,14 +640,81 @@ export function buildStackInstallFromItems(
           scope +
           ')\n';
 
-  return (
-    header +
-    '\n' +
-    items
-      .map((c) => {
-        const target = resolveUniqueTargetPath(c, scope, usedTargets);
-        return buildSingleInstall(c, scope, shell, target);
-      })
-      .join('\n\n')
-  );
+  const usedTargets = new Set<string>();
+  const writtenSupporting = new Set<string>();
+  const mergedHooksByPath = new Map<string, Record<string, unknown>>();
+  const mergedMcpsByPath = new Map<string, Record<string, unknown>>();
+  const blocks: string[] = [];
+
+  for (const c of items) {
+    const rawTarget = sanitizeShellPath(scope === 'workspace' ? c.workspacePath : c.globalPath);
+
+    // Emit any companion scripts (e.g. .agents/hooks/secret-scanner.py) once before hooks.json
+    for (const sf of c.supportingFiles || []) {
+      const sfTarget = resolveSupportingTargetPath(sf.relPath, scope);
+      if (writtenSupporting.has(sfTarget)) continue;
+      writtenSupporting.add(sfTarget);
+      blocks.push(renderFileWriteBlock(sfTarget, sf.content, sf.filename, shell, sf.executable));
+    }
+
+    // Merge multiple hooks.json entries into a single Antigravity hooks.json file
+    if (c.antigravityKind === 'hooks.json' && rawTarget.endsWith('/hooks.json')) {
+      try {
+        const parsed = JSON.parse(ensureFallbackContent(c)) as Record<string, unknown>;
+        const bucket = mergedHooksByPath.get(rawTarget) || {};
+        for (const [k, v] of Object.entries(parsed)) {
+          bucket[k] = v;
+        }
+        mergedHooksByPath.set(rawTarget, bucket);
+        continue;
+      } catch {
+        // fall through to individual file write
+      }
+    }
+
+    // Merge multiple MCP configs targeting the same mcp_config.json into one mcpServers map
+    if (c.antigravityKind === 'mcp_config.json' && rawTarget.endsWith('/mcp_config.json')) {
+      try {
+        const parsed = JSON.parse(ensureFallbackContent(c)) as {
+          mcpServers?: Record<string, unknown>;
+        };
+        if (parsed && parsed.mcpServers && typeof parsed.mcpServers === 'object') {
+          const bucket = mergedMcpsByPath.get(rawTarget) || {};
+          for (const [k, v] of Object.entries(parsed.mcpServers)) {
+            bucket[k] = v;
+          }
+          mergedMcpsByPath.set(rawTarget, bucket);
+          continue;
+        }
+      } catch {
+        // fall through to individual file write
+      }
+    }
+
+    const uniqueTarget = resolveUniqueTargetPath(c, scope, usedTargets);
+    blocks.push(renderFileWriteBlock(uniqueTarget, ensureFallbackContent(c), c.slug, shell));
+  }
+
+  for (const [targetPath, mergedHooks] of mergedHooksByPath.entries()) {
+    const hookNames = Object.keys(mergedHooks);
+    const label = hookNames.length === 1 ? hookNames[0] : `${hookNames.length}-merged-hooks`;
+    blocks.push(
+      renderFileWriteBlock(targetPath, JSON.stringify(mergedHooks, null, 2), label, shell),
+    );
+  }
+
+  for (const [targetPath, mergedServers] of mergedMcpsByPath.entries()) {
+    const srvNames = Object.keys(mergedServers);
+    const label = srvNames.length === 1 ? srvNames[0] : `${srvNames.length}-merged-mcps`;
+    blocks.push(
+      renderFileWriteBlock(
+        targetPath,
+        JSON.stringify({ mcpServers: mergedServers }, null, 2),
+        label,
+        shell,
+      ),
+    );
+  }
+
+  return header + '\n' + blocks.join('\n\n');
 }
