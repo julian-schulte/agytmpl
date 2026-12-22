@@ -593,7 +593,12 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
 
     if (rawCode) rawCode.textContent = content;
     if (renderedEl) {
-      const isMarkdown = comp.antigravityKind === 'SKILL.md' || comp.antigravityKind === 'AGENTS.md';
+      const trimmed = content.trim();
+      const looksJson = trimmed.startsWith('{') || trimmed.startsWith('[');
+      const isMarkdown =
+        comp.antigravityKind === 'SKILL.md' ||
+        comp.antigravityKind === 'AGENTS.md' ||
+        !looksJson;
       renderedEl.innerHTML = isMarkdown
         ? renderStyledMarkdown(content)
         : renderStyledJsonView(content, comp.antigravityKind);

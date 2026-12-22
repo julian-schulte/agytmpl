@@ -37,7 +37,7 @@ Usage:
 
 Examples:
   npx agytmpl add skills/frontend-design
-  npx agytmpl add skills/senior-security hooks/security --global
+  npx agytmpl add skills/senior-security hooks/security-scanner --global
   npx agytmpl list skills
 
 Options:
@@ -58,6 +58,10 @@ function sanitizeBrandText(text) {
     .replace(/Claude\s+Sonnet/gi, 'Gemini Pro')
     .replace(/Claude\s+Haiku/gi, 'Gemini Flash')
     .replace(/\bCLAUDE\.md\b/g, 'GEMINI.md')
+    .replace(/\bCLAUDE_CODE_/g, 'ANTIGRAVITY_')
+    .replace(/\bCLAUDE_TOOL_FILE_PATH\b/g, 'ANTIGRAVITY_FILE_PATH')
+    .replace(/\bCLAUDE_PROJECT_DIR\b/g, 'ANTIGRAVITY_WORKSPACE_DIR')
+    .replace(/\bCLAUDE_/g, 'ANTIGRAVITY_')
     .replace(/~\/\.claude\//g, '~/.gemini/config/')
     .replace(/\.claude\/skills\//g, '.agents/skills/')
     .replace(/\.claude\/commands\//g, '.agents/skills/')
@@ -68,23 +72,96 @@ function sanitizeBrandText(text) {
     .replace(/\bclaude\b/gi, 'gemini');
 }
 
+function mapTools(tools) {
+  return String(tools || '')
+    .replace(/\bMultiEdit\b/g, 'edit_file')
+    .replace(/\bNotebookEdit\b/g, 'edit_file')
+    .replace(/\bRead\b/g, 'read_file')
+    .replace(/\bWrite\b/g, 'write_file')
+    .replace(/\bEdit\b/g, 'edit_file')
+    .replace(/\bBash\b/g, 'run_command')
+    .replace(/\bWebFetch\b/g, 'search_web')
+    .replace(/\bWebSearch\b/g, 'search_web')
+    .replace(/\bTodoWrite\b/g, 'update_steps')
+    .replace(/\bAskUserQuestion\b/g, 'ask_question')
+    .replace(/\bGrep\b/g, 'grep')
+    .replace(/\bGlob\b/g, 'glob');
+}
+
+function sanitizeHookMatcher(rawMatcher) {
+  const mapped = mapTools(rawMatcher || '*');
+  if (!mapped.includes('|')) return mapped;
+  return Array.from(new Set(mapped.split('|').map((s) => s.trim()).filter(Boolean))).join('|');
+}
+
+function sanitizeHookCommand(rawCmd) {
+  return String(rawCmd || '')
+    .replace(/"\$CLAUDE_PROJECT_DIR"\/\.(?:claude|agents)\/hooks\//g, './hooks/')
+    .replace(/\$CLAUDE_PROJECT_DIR\/\.(?:claude|agents)\/hooks\//g, './hooks/')
+    .replace(/\.(?:claude|agents)\/hooks\//g, './hooks/')
+    .replace(/\.claude\//g, '.agents/')
+    .replace(/\$CLAUDE_TOOL_FILE_PATH\b/g, '$ANTIGRAVITY_FILE_PATH')
+    .replace(/\$CLAUDE_PROJECT_DIR\b/g, '$ANTIGRAVITY_WORKSPACE_DIR')
+    .replace(/\bCLAUDE_TOOL_FILE_PATH\b/g, 'ANTIGRAVITY_FILE_PATH')
+    .replace(/\bCLAUDE_PROJECT_DIR\b/g, 'ANTIGRAVITY_WORKSPACE_DIR')
+    .replace(/\bCLAUDE_CODE_/g, 'ANTIGRAVITY_')
+    .replace(/\bCLAUDE_/g, 'ANTIGRAVITY_');
+}
+
+function deepMergeJsonObjects(target, source) {
+  const out = { ...target };
+  for (const [key, val] of Object.entries(source)) {
+    const existing = out[key];
+    if (Array.isArray(existing) && Array.isArray(val)) {
+      const seen = new Set(existing.map((x) => JSON.stringify(x)));
+      const merged = [...existing];
+      for (const item of val) {
+        const sig = JSON.stringify(item);
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          merged.push(item);
+        }
+      }
+      out[key] = merged;
+    } else if (
+      existing &&
+      val &&
+      typeof existing === 'object' &&
+      typeof val === 'object' &&
+      !Array.isArray(existing) &&
+      !Array.isArray(val)
+    ) {
+      out[key] = deepMergeJsonObjects(existing, val);
+    } else {
+      out[key] = val;
+    }
+  }
+  return out;
+}
+
+function isValidJsonObject(text) {
+  const t = String(text || '').trim();
+  if (!t.startsWith('{')) return false;
+  try {
+    const p = JSON.parse(t);
+    return Boolean(p && typeof p === 'object' && !Array.isArray(p));
+  } catch {
+    return false;
+  }
+}
+
 function convertToAntigravity(comp, rawText) {
   if (!rawText || !rawText.trim()) return comp.fileContent || '';
   const kind = comp.antigravityKind;
 
   if (kind === 'SKILL.md') {
-    const body = sanitizeBrandText(rawText).replace(
-      /\ballowed-tools:\s*([^\n]+)/gi,
-      (_, tools) => {
-        const mapped = tools
-          .replace(/\bRead\b/g, 'read_file')
-          .replace(/\bWrite\b/g, 'write_file')
-          .replace(/\bEdit\b/g, 'edit_file')
-          .replace(/\bBash\b/g, 'run_command')
-          .replace(/\bWebFetch\b/g, 'search_web');
-        return 'antigravity-tools: ' + mapped;
-      },
-    );
+    const body = sanitizeBrandText(rawText)
+      .replace(/^(?:allowed-tools|tools):\s*([^\n]+)/gim, (_, tools) => 'antigravity-tools: ' + mapTools(tools))
+      .replace(/\bTodoWrite\b/g, 'update_steps')
+      .replace(/\bMultiEdit\b/g, 'edit_file')
+      .replace(/\bWebSearch\b/g, 'search_web')
+      .replace(/\bAskUserQuestion\b/g, 'ask_question')
+      .replace(/\bNotebookEdit\b/g, 'edit_file');
 
     if (/^---\r?\n/.test(body)) {
       const fmMatch = body.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -107,9 +184,14 @@ function convertToAntigravity(comp, rawText) {
       const eventMap = {
         PreToolUse: 'PreToolUse',
         PostToolUse: 'PostToolUse',
+        PostToolUseFailure: 'PostToolUse',
+        PreSkillShellCommand: 'PreToolUse',
         SessionStart: 'SessionStart',
         UserPromptSubmit: 'PreInvocation',
+        Notification: 'PostInvocation',
         Stop: 'Stop',
+        SubagentStop: 'Stop',
+        SessionEnd: 'Stop',
       };
       const outEvents = {};
       for (const evKey of Object.keys(rawHooks)) {
@@ -117,32 +199,41 @@ function convertToAntigravity(comp, rawText) {
         if (!targetEv) continue;
         const entries = Array.isArray(rawHooks[evKey]) ? rawHooks[evKey] : [];
         if (targetEv === 'PreToolUse' || targetEv === 'PostToolUse') {
-          outEvents[targetEv] = entries.map((g) => ({
-            matcher: String(g.matcher || '*')
-              .replace(/\bBash\b/g, 'run_command')
-              .replace(/\bEdit\b/g, 'edit_file')
-              .replace(/\bWrite\b/g, 'write_file')
-              .replace(/\bRead\b/g, 'read_file'),
-            hooks: (Array.isArray(g.hooks) ? g.hooks : []).map((h) => ({
-              type: 'command',
-              command: String(h.command || '').replace(/\.claude\//g, '.agents/'),
-              timeout: h.timeout || 15,
-            })),
-          }));
+          const grouped = entries
+            .map((g) => {
+              const list = (Array.isArray(g.hooks) ? g.hooks : []).filter(
+                (h) => h && (!h.type || h.type === 'command') && typeof h.command === 'string' && h.command.trim(),
+              );
+              if (!list.length) return null;
+              return {
+                matcher: sanitizeHookMatcher(g.matcher),
+                hooks: list.map((h) => ({
+                  type: 'command',
+                  command: sanitizeHookCommand(h.command),
+                  timeout: h.timeout || 15,
+                })),
+              };
+            })
+            .filter(Boolean);
+          if (grouped.length) {
+            outEvents[targetEv] = [...(outEvents[targetEv] || []), ...grouped];
+          }
         } else {
           const flat = [];
           for (const g of entries) {
             for (const h of Array.isArray(g.hooks) ? g.hooks : [g]) {
-              if (h && h.command) {
+              if (h && (!h.type || h.type === 'command') && typeof h.command === 'string' && h.command.trim()) {
                 flat.push({
                   type: 'command',
-                  command: String(h.command).replace(/\.claude\//g, '.agents/'),
+                  command: sanitizeHookCommand(h.command),
                   timeout: h.timeout || 15,
                 });
               }
             }
           }
-          if (flat.length) outEvents[targetEv] = flat;
+          if (flat.length) {
+            outEvents[targetEv] = [...(outEvents[targetEv] || []), ...flat];
+          }
         }
       }
       return JSON.stringify(
@@ -190,6 +281,25 @@ function convertToAntigravity(comp, rawText) {
       // fall through
     }
     return rawText;
+  }
+
+  if (kind === 'config.json') {
+    try {
+      const sanitizedRaw = sanitizeBrandText(rawText);
+      const parsed = JSON.parse(sanitizedRaw);
+      if (parsed && typeof parsed === 'object') {
+        return JSON.stringify(parsed, null, 2)
+          .replace(/"Bash\(/g, '"run_command(')
+          .replace(/"Edit\(/g, '"edit_file(')
+          .replace(/"MultiEdit\(/g, '"edit_file(')
+          .replace(/"Write\(/g, '"write_file(')
+          .replace(/"Read\(/g, '"read_file(')
+          .replace(/"WebFetch\(/g, '"search_web(')
+          .replace(/"WebSearch\(/g, '"search_web(');
+      }
+    } catch {
+      // fall through
+    }
   }
 
   return sanitizeBrandText(rawText);
@@ -267,6 +377,51 @@ function extractRawPayload(url, rawText) {
   return rawText;
 }
 
+async function fetchHookSupportingFiles(comp, rawText, baseRawUrl) {
+  if (comp.antigravityKind !== 'hooks.json' || !String(baseRawUrl || '').startsWith(ALLOWED_RAW_PREFIX)) {
+    return [];
+  }
+  const baseDir = String(baseRawUrl).replace(/\/[^/]+$/, '');
+  const specs = new Map();
+  try {
+    const parsed = JSON.parse(rawText);
+    if (Array.isArray(parsed.supportingFiles)) {
+      for (const sf of parsed.supportingFiles) {
+        const src = String(sf.source || '').trim();
+        if (!src || !/^[A-Za-z0-9._-]+$/.test(src)) continue;
+        const dest = String(sf.destination || `hooks/${src}`)
+          .replace(/^\.(?:claude|agents)\//, '')
+          .replace(/^\/+/, '');
+        specs.set(src, { source: src, relPath: dest || `hooks/${src}`, executable: Boolean(sf.executable) });
+      }
+    }
+  } catch {}
+  for (const m of rawText.matchAll(/(?:\.(?:claude|agents)\/hooks\/|\bhooks\/)([A-Za-z0-9._-]+\.(?:py|sh|mjs|js))/g)) {
+    const src = m[1];
+    if (src && !specs.has(src)) {
+      specs.set(src, { source: src, relPath: `hooks/${src}`, executable: src.endsWith('.sh') || src.endsWith('.py') });
+    }
+  }
+  const fetched = [];
+  for (const spec of specs.values()) {
+    const url = `${baseDir}/${spec.source}`;
+    if (!url.startsWith(ALLOWED_RAW_PREFIX)) continue;
+    try {
+      const r = await fetch(url);
+      if (!r.ok) continue;
+      const text = await r.text();
+      if (!text.trim()) continue;
+      fetched.push({
+        filename: spec.source,
+        relPath: spec.relPath,
+        executable: spec.executable,
+        content: sanitizeHookCommand(text),
+      });
+    } catch {}
+  }
+  return fetched;
+}
+
 async function fetchLiveFile(comp) {
   const candidates = [];
   if (comp.rawUrl && String(comp.rawUrl).startsWith(ALLOWED_RAW_PREFIX)) {
@@ -280,16 +435,51 @@ async function fetchLiveFile(comp) {
       const res = await fetch(url);
       if (res.ok) {
         const text = extractRawPayload(url, await res.text());
-        if (text && text.trim()) return convertToAntigravity(comp, text);
+        if (text && text.trim()) {
+          const supportingFiles = await fetchHookSupportingFiles(comp, text, comp.rawUrl || url);
+          return { content: convertToAntigravity(comp, text), supportingFiles };
+        }
       }
     } catch {
       // try next candidate
     }
   }
   if (comp.antigravityKind === 'SKILL.md') {
-    return `---\nname: ${comp.slug}\ndescription: >-\n  ${comp.description || comp.name}\n---\n\n# ${comp.name}\n\n${comp.description || ''}\n`;
+    return {
+      content: `---\nname: ${comp.slug}\ndescription: >-\n  ${comp.description || comp.name}\n---\n\n# ${comp.name}\n\n${comp.description || ''}\n`,
+      supportingFiles: [],
+    };
   }
-  return JSON.stringify({ name: comp.slug, description: comp.description, source: comp.githubUrl }, null, 2);
+  return {
+    content: JSON.stringify({ name: comp.slug, description: comp.description, source: comp.githubUrl }, null, 2),
+    supportingFiles: [],
+  };
+}
+
+function writeMergedJsonFile(absTarget, incomingObj, mode) {
+  let existing = {};
+  if (fs.existsSync(absTarget)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(absTarget, 'utf8'));
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) existing = parsed;
+    } catch {}
+  }
+  let merged;
+  if (mode === 'mcp') {
+    merged = {
+      ...existing,
+      mcpServers: {
+        ...(existing.mcpServers && typeof existing.mcpServers === 'object' ? existing.mcpServers : {}),
+        ...(incomingObj.mcpServers && typeof incomingObj.mcpServers === 'object' ? incomingObj.mcpServers : {}),
+      },
+    };
+  } else if (mode === 'config') {
+    merged = deepMergeJsonObjects(existing, incomingObj);
+  } else {
+    merged = { ...existing, ...incomingObj };
+  }
+  fs.mkdirSync(path.dirname(absTarget), { recursive: true });
+  fs.writeFileSync(absTarget, JSON.stringify(merged, null, 2) + '\n', 'utf8');
 }
 
 async function main() {
@@ -365,12 +555,52 @@ async function main() {
       continue;
     }
 
-    const content = await fetchLiveFile(comp);
+    const { content, supportingFiles } = await fetchLiveFile(comp);
     const rawTarget = isGlobal ? comp.globalPath : comp.workspacePath;
     const absTarget = resolveSafeTarget(rawTarget, isGlobal, workspaceDir);
+    const rootRel = isGlobal ? '~/.gemini/config' : '.agents';
+
+    for (const sf of supportingFiles) {
+      const sfTarget = resolveSafeTarget(`${rootRel}/${sf.relPath}`, isGlobal, workspaceDir);
+      if (dryRun) {
+        console.log(`[dry-run] supporting ${sf.filename} -> ${sfTarget} (${sf.content.length} bytes)`);
+      } else {
+        fs.mkdirSync(path.dirname(sfTarget), { recursive: true });
+        fs.writeFileSync(sfTarget, sf.content, 'utf8');
+        if (sf.executable && process.platform !== 'win32') {
+          try { fs.chmodSync(sfTarget, 0o755); } catch {}
+        }
+        console.log(`✓ Installed helper ${sf.filename} -> ${sfTarget}`);
+      }
+    }
 
     if (dryRun) {
       console.log(`[dry-run] ${comp.id} -> ${absTarget} (${content.length} bytes)`);
+    } else if (comp.antigravityKind === 'hooks.json' && rawTarget.endsWith('/hooks.json') && isValidJsonObject(content)) {
+      writeMergedJsonFile(absTarget, JSON.parse(content), 'hooks');
+      console.log(`✓ Merged hook ${comp.id} -> ${absTarget}`);
+    } else if (comp.antigravityKind === 'mcp_config.json' && rawTarget.endsWith('/mcp_config.json') && isValidJsonObject(content)) {
+      writeMergedJsonFile(absTarget, JSON.parse(content), 'mcp');
+      console.log(`✓ Merged MCP ${comp.id} -> ${absTarget}`);
+    } else if (comp.antigravityKind === 'config.json' && rawTarget.endsWith('/config.json') && isValidJsonObject(content)) {
+      writeMergedJsonFile(absTarget, JSON.parse(content), 'config');
+      console.log(`✓ Merged settings ${comp.id} -> ${absTarget}`);
+    } else if (comp.antigravityKind === 'plugin.json' && rawTarget.endsWith('/plugin.json') && !isValidJsonObject(content)) {
+      const manifest = JSON.stringify(
+        {
+          name: comp.slug,
+          version: '1.0.0',
+          description: sanitizeBrandText(comp.description || comp.name),
+          repository: comp.githubUrl || 'https://github.com/julian-schulte/antigravity-templates',
+        },
+        null,
+        2,
+      );
+      const readmeTarget = absTarget.replace(/plugin\.json$/, 'README.md');
+      fs.mkdirSync(path.dirname(absTarget), { recursive: true });
+      fs.writeFileSync(absTarget, manifest + '\n', 'utf8');
+      fs.writeFileSync(readmeTarget, content, 'utf8');
+      console.log(`✓ Installed plugin manifest + README ${comp.id} -> ${path.dirname(absTarget)}`);
     } else {
       fs.mkdirSync(path.dirname(absTarget), { recursive: true });
       fs.writeFileSync(absTarget, content, 'utf8');

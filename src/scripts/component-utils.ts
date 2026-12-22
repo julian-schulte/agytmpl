@@ -281,6 +281,10 @@ export function sanitizeBrandText(text: string): string {
     .replace(/Claude\s+Sonnet/gi, 'Gemini Pro')
     .replace(/Claude\s+Haiku/gi, 'Gemini Flash')
     .replace(/\bCLAUDE\.md\b/g, 'GEMINI.md')
+    .replace(/\bCLAUDE_CODE_/g, 'ANTIGRAVITY_')
+    .replace(/\bCLAUDE_TOOL_FILE_PATH\b/g, 'ANTIGRAVITY_FILE_PATH')
+    .replace(/\bCLAUDE_PROJECT_DIR\b/g, 'ANTIGRAVITY_WORKSPACE_DIR')
+    .replace(/\bCLAUDE_/g, 'ANTIGRAVITY_')
     .replace(/~\/\.claude\//g, '~/.gemini/config/')
     .replace(/\.claude\/skills\//g, '.agents/skills/')
     .replace(/\.claude\/commands\//g, '.agents/skills/')
@@ -294,10 +298,15 @@ export function sanitizeBrandText(text: string): string {
 function sanitizeHookMatcher(rawMatcher?: string): string {
   const mapped = String(rawMatcher || '*')
     .replace(/\bMultiEdit\b/g, 'edit_file')
+    .replace(/\bNotebookEdit\b/g, 'edit_file')
     .replace(/\bBash\b/g, 'run_command')
     .replace(/\bEdit\b/g, 'edit_file')
     .replace(/\bWrite\b/g, 'write_file')
     .replace(/\bRead\b/g, 'read_file')
+    .replace(/\bWebFetch\b/g, 'search_web')
+    .replace(/\bWebSearch\b/g, 'search_web')
+    .replace(/\bTodoWrite\b/g, 'update_steps')
+    .replace(/\bAskUserQuestion\b/g, 'ask_question')
     .replace(/\bGrep\b/g, 'grep')
     .replace(/\bGlob\b/g, 'glob');
   if (!mapped.includes('|')) return mapped;
@@ -314,19 +323,85 @@ function sanitizeHookCommand(rawCmd?: string): string {
     .replace(/\$CLAUDE_PROJECT_DIR\b/g, '$ANTIGRAVITY_WORKSPACE_DIR')
     .replace(/\bCLAUDE_TOOL_FILE_PATH\b/g, 'ANTIGRAVITY_FILE_PATH')
     .replace(/\bCLAUDE_PROJECT_DIR\b/g, 'ANTIGRAVITY_WORKSPACE_DIR')
+    .replace(/\bCLAUDE_CODE_/g, 'ANTIGRAVITY_')
     .replace(/\bCLAUDE_/g, 'ANTIGRAVITY_');
 }
 
 function mapAntigravityToolList(tools: string): string {
   return tools
     .replace(/\bMultiEdit\b/g, 'edit_file')
+    .replace(/\bNotebookEdit\b/g, 'edit_file')
     .replace(/\bRead\b/g, 'read_file')
     .replace(/\bWrite\b/g, 'write_file')
     .replace(/\bEdit\b/g, 'edit_file')
     .replace(/\bBash\b/g, 'run_command')
     .replace(/\bWebFetch\b/g, 'search_web')
+    .replace(/\bWebSearch\b/g, 'search_web')
+    .replace(/\bTodoWrite\b/g, 'update_steps')
+    .replace(/\bAskUserQuestion\b/g, 'ask_question')
     .replace(/\bGrep\b/g, 'grep')
     .replace(/\bGlob\b/g, 'glob');
+}
+
+function deepMergeJsonObjects(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>,
+): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...target };
+  for (const [key, val] of Object.entries(source)) {
+    const existing = out[key];
+    if (Array.isArray(existing) && Array.isArray(val)) {
+      const seen = new Set(existing.map((x) => JSON.stringify(x)));
+      const merged = [...existing];
+      for (const item of val) {
+        const sig = JSON.stringify(item);
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          merged.push(item);
+        }
+      }
+      out[key] = merged;
+    } else if (
+      existing &&
+      val &&
+      typeof existing === 'object' &&
+      typeof val === 'object' &&
+      !Array.isArray(existing) &&
+      !Array.isArray(val)
+    ) {
+      out[key] = deepMergeJsonObjects(
+        existing as Record<string, unknown>,
+        val as Record<string, unknown>,
+      );
+    } else {
+      out[key] = val;
+    }
+  }
+  return out;
+}
+
+function isValidJsonObject(text: string): boolean {
+  const t = text.trim();
+  if (!t.startsWith('{')) return false;
+  try {
+    const p = JSON.parse(t);
+    return Boolean(p && typeof p === 'object' && !Array.isArray(p));
+  } catch {
+    return false;
+  }
+}
+
+function buildPluginManifestJson(comp: ClientCatalogItem): string {
+  return JSON.stringify(
+    {
+      name: sanitizeSlug(comp.slug),
+      version: '1.0.0',
+      description: sanitizeBrandText(comp.description || comp.name),
+      repository: sanitizeGithubUrl(comp.githubUrl),
+    },
+    null,
+    2,
+  );
 }
 
 export function convertToAntigravity(comp: ClientCatalogItem, rawText: string): string {
@@ -334,10 +409,16 @@ export function convertToAntigravity(comp: ClientCatalogItem, rawText: string): 
   const kind = comp.antigravityKind;
 
   if (kind === 'SKILL.md') {
-    const body = sanitizeBrandText(rawText).replace(
-      /^(?:allowed-tools|tools):\s*([^\n]+)/gim,
-      (_, tools: string) => 'antigravity-tools: ' + mapAntigravityToolList(tools),
-    );
+    const body = sanitizeBrandText(rawText)
+      .replace(
+        /^(?:allowed-tools|tools):\s*([^\n]+)/gim,
+        (_, tools: string) => 'antigravity-tools: ' + mapAntigravityToolList(tools),
+      )
+      .replace(/\bTodoWrite\b/g, 'update_steps')
+      .replace(/\bMultiEdit\b/g, 'edit_file')
+      .replace(/\bWebSearch\b/g, 'search_web')
+      .replace(/\bAskUserQuestion\b/g, 'ask_question')
+      .replace(/\bNotebookEdit\b/g, 'edit_file');
 
     if (/^---\r?\n/.test(body)) {
       const fmMatch = body.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -368,36 +449,49 @@ export function convertToAntigravity(comp: ClientCatalogItem, rawText: string): 
       const eventMap: Record<string, string> = {
         PreToolUse: 'PreToolUse',
         PostToolUse: 'PostToolUse',
+        PostToolUseFailure: 'PostToolUse',
+        PreSkillShellCommand: 'PreToolUse',
         SessionStart: 'SessionStart',
         UserPromptSubmit: 'PreInvocation',
+        Notification: 'PostInvocation',
         Stop: 'Stop',
+        SubagentStop: 'Stop',
+        SessionEnd: 'Stop',
       };
-      const outEvents: Record<string, unknown> = {};
+      const outEvents: Record<string, unknown[]> = {};
       for (const evKey of Object.keys(rawHooks)) {
         const targetEv = eventMap[evKey];
         if (!targetEv) continue;
         const entries = Array.isArray(rawHooks[evKey]) ? rawHooks[evKey] : [];
         if (targetEv === 'PreToolUse' || targetEv === 'PostToolUse') {
-          outEvents[targetEv] = entries.map(
-            (g: { matcher?: string; hooks?: Array<{ command?: string; timeout?: number }> }) => {
-              const matcher = sanitizeHookMatcher(g.matcher);
-              const list = Array.isArray(g.hooks) ? g.hooks : [];
-              return {
-                matcher,
-                hooks: list.map((h) => ({
-                  type: 'command',
-                  command: sanitizeHookCommand(h.command),
-                  timeout: h.timeout || 15,
-                })),
-              };
-            },
-          );
+          const grouped = entries
+            .map(
+              (g: { matcher?: string; hooks?: Array<{ type?: string; command?: string; timeout?: number }> }) => {
+                const matcher = sanitizeHookMatcher(g.matcher);
+                const list = (Array.isArray(g.hooks) ? g.hooks : []).filter(
+                  (h) => h && (!h.type || h.type === 'command') && typeof h.command === 'string' && h.command.trim(),
+                );
+                if (!list.length) return null;
+                return {
+                  matcher,
+                  hooks: list.map((h) => ({
+                    type: 'command',
+                    command: sanitizeHookCommand(h.command),
+                    timeout: h.timeout || 15,
+                  })),
+                };
+              },
+            )
+            .filter(Boolean);
+          if (grouped.length) {
+            outEvents[targetEv] = [...(outEvents[targetEv] || []), ...grouped];
+          }
         } else {
           const flat: Array<{ type: string; command: string; timeout: number }> = [];
           for (const g of entries) {
             const list = Array.isArray(g.hooks) ? g.hooks : [g];
             for (const h of list) {
-              if (h && h.command) {
+              if (h && (!h.type || h.type === 'command') && typeof h.command === 'string' && h.command.trim()) {
                 flat.push({
                   type: 'command',
                   command: sanitizeHookCommand(h.command),
@@ -406,7 +500,9 @@ export function convertToAntigravity(comp: ClientCatalogItem, rawText: string): 
               }
             }
           }
-          if (flat.length) outEvents[targetEv] = flat;
+          if (flat.length) {
+            outEvents[targetEv] = [...(outEvents[targetEv] || []), ...flat];
+          }
         }
       }
       converted[comp.slug] = Object.keys(outEvents).length
@@ -424,6 +520,27 @@ export function convertToAntigravity(comp: ClientCatalogItem, rawText: string): 
     } catch {
       return rawText;
     }
+  }
+
+  if (kind === 'config.json') {
+    try {
+      const sanitizedRaw = sanitizeBrandText(rawText);
+      const parsed = JSON.parse(sanitizedRaw) as Record<string, unknown>;
+      if (parsed && typeof parsed === 'object') {
+        const cleanJson = JSON.stringify(parsed, null, 2)
+          .replace(/"Bash\(/g, '"run_command(')
+          .replace(/"Edit\(/g, '"edit_file(')
+          .replace(/"MultiEdit\(/g, '"edit_file(')
+          .replace(/"Write\(/g, '"write_file(')
+          .replace(/"Read\(/g, '"read_file(')
+          .replace(/"WebFetch\(/g, '"search_web(')
+          .replace(/"WebSearch\(/g, '"search_web(');
+        return cleanJson;
+      }
+    } catch {
+      // fall through
+    }
+    return sanitizeBrandText(rawText);
   }
 
   if (kind === 'mcp_config.json') {
@@ -607,6 +724,14 @@ export function buildSingleInstall(
     blocks.push(renderFileWriteBlock(sfTarget, sf.content, sf.filename, shell, sf.executable));
   }
 
+  // Mods & Marketplace plugins whose upstream payload is Markdown need a valid plugin.json + README.md
+  if (comp.antigravityKind === 'plugin.json' && target.endsWith('/plugin.json') && !isValidJsonObject(content)) {
+    const readmeTarget = target.replace(/\/plugin\.json$/, '/README.md');
+    blocks.push(renderFileWriteBlock(target, buildPluginManifestJson(comp), `${comp.slug}-manifest`, shell));
+    blocks.push(renderFileWriteBlock(readmeTarget, content, `${comp.slug}-docs`, shell));
+    return blocks.join('\n\n');
+  }
+
   blocks.push(renderFileWriteBlock(target, content, comp.slug, shell));
   return blocks.join('\n\n');
 }
@@ -644,6 +769,7 @@ export function buildStackInstallFromItems(
   const writtenSupporting = new Set<string>();
   const mergedHooksByPath = new Map<string, Record<string, unknown>>();
   const mergedMcpsByPath = new Map<string, Record<string, unknown>>();
+  const mergedConfigsByPath = new Map<string, Record<string, unknown>>();
   const blocks: string[] = [];
 
   for (const c of items) {
@@ -691,8 +817,30 @@ export function buildStackInstallFromItems(
       }
     }
 
+    // Deep-merge multiple settings targeting the same global config.json
+    if (c.antigravityKind === 'config.json' && rawTarget.endsWith('/config.json')) {
+      try {
+        const parsed = JSON.parse(ensureFallbackContent(c)) as Record<string, unknown>;
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const bucket = mergedConfigsByPath.get(rawTarget) || {};
+          mergedConfigsByPath.set(rawTarget, deepMergeJsonObjects(bucket, parsed));
+          continue;
+        }
+      } catch {
+        // fall through
+      }
+    }
+
+    const content = ensureFallbackContent(c);
     const uniqueTarget = resolveUniqueTargetPath(c, scope, usedTargets);
-    blocks.push(renderFileWriteBlock(uniqueTarget, ensureFallbackContent(c), c.slug, shell));
+    if (c.antigravityKind === 'plugin.json' && uniqueTarget.endsWith('/plugin.json') && !isValidJsonObject(content)) {
+      const readmeTarget = uniqueTarget.replace(/\/plugin\.json$/, '/README.md');
+      blocks.push(renderFileWriteBlock(uniqueTarget, buildPluginManifestJson(c), `${c.slug}-manifest`, shell));
+      blocks.push(renderFileWriteBlock(readmeTarget, content, `${c.slug}-docs`, shell));
+      continue;
+    }
+
+    blocks.push(renderFileWriteBlock(uniqueTarget, content, c.slug, shell));
   }
 
   for (const [targetPath, mergedHooks] of mergedHooksByPath.entries()) {
@@ -713,6 +861,12 @@ export function buildStackInstallFromItems(
         label,
         shell,
       ),
+    );
+  }
+
+  for (const [targetPath, mergedCfg] of mergedConfigsByPath.entries()) {
+    blocks.push(
+      renderFileWriteBlock(targetPath, JSON.stringify(mergedCfg, null, 2), 'merged-config', shell),
     );
   }
 
