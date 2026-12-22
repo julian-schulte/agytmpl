@@ -1726,6 +1726,25 @@ html.light .agy-hex-pulse {
   opacity: 0.42;
 }
 
+/* Featured Official AGYTMPL Advisor Plugin Spotlight */
+.ry-advisor-card {
+  border-color: var(--ry-green-border);
+  box-shadow: var(--glass-shadow), 0 0 38px -18px var(--ry-green-glow);
+}
+
+.ry-advisor-glow {
+  position: absolute;
+  inset: -40% auto auto -10%;
+  width: 440px;
+  height: 260px;
+  background: radial-gradient(ellipse at center, rgba(0, 254, 0, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+html.light .ry-advisor-glow {
+  background: radial-gradient(ellipse at center, rgba(0, 168, 0, 0.09), transparent 70%);
+}
+
 @keyframes agyOrbitCW {
   from {
     transform: rotate(0deg);

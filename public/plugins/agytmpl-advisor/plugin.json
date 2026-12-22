@@ -1,0 +1,11 @@
+{
+  "name": "agytmpl-advisor",
+  "version": "1.0.0",
+  "description": "Before non-trivial tasks, checks AGY TEMPLATES (agytmpl.ryzone.de) for skills, agents, MCPs, or hooks that improve quality or reduce effort, and proposes the best 1-3 options with pros and cons.",
+  "author": {
+    "name": "RYZONE",
+    "url": "https://ryzone.de"
+  },
+  "homepage": "https://agytmpl.ryzone.de",
+  "repository": "https://github.com/julian-schulte/agytmpl"
+}
