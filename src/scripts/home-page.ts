@@ -340,7 +340,7 @@ interface HomePayload {
       if (!previewPanel) return;
       const open = previewPanel.classList.toggle('hidden') === false;
       previewToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      previewToggle.textContent = open ? 'Hide Install Script' : 'Inspect Install Script';
+      previewToggle.textContent = open ? 'Options ▴' : 'Options ▾';
     });
 
     copyBtn.addEventListener('click', () => {
