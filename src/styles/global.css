@@ -732,9 +732,11 @@ html.sidebar-is-collapsed #sidebar #sidebar-toggle svg {
 #sidebar[data-collapsed="true"] .sidebar-text,
 #sidebar[data-collapsed="true"] .sidebar-badge,
 #sidebar[data-collapsed="true"] .sidebar-section-label,
+#sidebar[data-collapsed="true"] .sidebar-footer-credit,
 html.sidebar-is-collapsed #sidebar .sidebar-text,
 html.sidebar-is-collapsed #sidebar .sidebar-badge,
-html.sidebar-is-collapsed #sidebar .sidebar-section-label {
+html.sidebar-is-collapsed #sidebar .sidebar-section-label,
+html.sidebar-is-collapsed #sidebar .sidebar-footer-credit {
   display: none;
 }
 

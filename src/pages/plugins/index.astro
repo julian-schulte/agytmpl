@@ -1,4 +1,12 @@
 ---
 import CatalogPage from '../../components/CatalogPage.astro';
+import AdvisorBanner from '../../components/AdvisorBanner.astro';
 ---
-<CatalogPage type="plugins" />
+<CatalogPage type="plugins">
+  <AdvisorBanner
+    slot="before-filters"
+    headingId="plugins-advisor-heading"
+    sectionId="plugins-advisor-plugin"
+    compact
+  />
+</CatalogPage>

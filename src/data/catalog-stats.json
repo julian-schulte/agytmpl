@@ -1,0 +1,740 @@
+{
+  "totalUniqueCategories": 107,
+  "aiSummariesCount": 0,
+  "topCategories": [
+    {
+      "slug": "development",
+      "count": 261
+    },
+    {
+      "slug": "scientific",
+      "count": 135
+    },
+    {
+      "slug": "ai-research",
+      "count": 132
+    },
+    {
+      "slug": "productivity",
+      "count": 106
+    },
+    {
+      "slug": "security",
+      "count": 102
+    },
+    {
+      "slug": "devtools",
+      "count": 79
+    },
+    {
+      "slug": "business-marketing",
+      "count": 72
+    },
+    {
+      "slug": "expert-advisors",
+      "count": 52
+    },
+    {
+      "slug": "programming-languages",
+      "count": 50
+    },
+    {
+      "slug": "google-workspace",
+      "count": 47
+    },
+    {
+      "slug": "database",
+      "count": 45
+    },
+    {
+      "slug": "development-tools",
+      "count": 44
+    },
+    {
+      "slug": "data-ai",
+      "count": 40
+    },
+    {
+      "slug": "devops-infrastructure",
+      "count": 40
+    }
+  ],
+  "formats": [
+    {
+      "kind": "SKILL.md",
+      "count": 1748
+    },
+    {
+      "kind": "mcp_config.json",
+      "count": 200
+    },
+    {
+      "kind": "config.json",
+      "count": 90
+    },
+    {
+      "kind": "plugin.json",
+      "count": 71
+    },
+    {
+      "kind": "hooks.json",
+      "count": 66
+    }
+  ],
+  "licenses": [
+    {
+      "name": "MIT / Upstream",
+      "count": 1785
+    },
+    {
+      "name": "MIT",
+      "count": 298
+    },
+    {
+      "name": "Apache-2.0",
+      "count": 53
+    },
+    {
+      "name": "Complete terms in LICENSE.txt",
+      "count": 23
+    },
+    {
+      "name": "Proprietary. LICENSE.txt has complete terms",
+      "count": 10
+    },
+    {
+      "name": "CC-BY-4.0",
+      "count": 5
+    },
+    {
+      "name": "ISC",
+      "count": 1
+    }
+  ],
+  "collectionItems": {
+    "skills/creative-design/frontend-design": {
+      "id": "skills/creative-design/frontend-design",
+      "slug": "frontend-design",
+      "name": "Frontend Design",
+      "type": "skills",
+      "category": "creative-design",
+      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't rea",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/frontend-design/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/frontend-design/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/creative-design/frontend-design/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/creative-design/frontend-design/SKILL.md"
+    },
+    "skills/development/code-reviewer": {
+      "id": "skills/development/code-reviewer",
+      "slug": "code-reviewer",
+      "name": "Code Reviewer",
+      "type": "skills",
+      "category": "development",
+      "description": "You MUST use this when asked to review code: a pull request, a branch, a commit, staged or uncommitted changes, or \"check this before I merge\". Scopes the review to the diff, reads",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/code-reviewer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/code-reviewer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/code-reviewer/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/code-reviewer/SKILL.md"
+    },
+    "skills/development/senior-frontend": {
+      "id": "skills/development/senior-frontend",
+      "slug": "senior-frontend",
+      "name": "Senior Frontend",
+      "type": "skills",
+      "category": "development",
+      "description": "You MUST use this whenever you build, change or review user interface code, including small UI tweaks and when the user is in a hurry: pages, components, forms, lists, tables, moda",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/senior-frontend/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/senior-frontend/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/senior-frontend/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/senior-frontend/SKILL.md"
+    },
+    "skills/creative-design/ui-ux-pro-max": {
+      "id": "skills/creative-design/ui-ux-pro-max",
+      "slug": "ui-ux-pro-max",
+      "name": "Ui Ux Pro Max",
+      "type": "skills",
+      "category": "creative-design",
+      "description": "UI/UX design intelligence. 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui). Actions",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/ui-ux-pro-max/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/ui-ux-pro-max/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/creative-design/ui-ux-pro-max/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/creative-design/ui-ux-pro-max/SKILL.md"
+    },
+    "skills/development/senior-backend": {
+      "id": "skills/development/senior-backend",
+      "slug": "senior-backend",
+      "name": "Senior Backend",
+      "type": "skills",
+      "category": "development",
+      "description": "Comprehensive backend development skill for building scalable backend systems using NodeJS, Express, Go, Python, Postgres, GraphQL, REST APIs. Includes API scaffolding, database op",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/senior-backend/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/senior-backend/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/senior-backend/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/senior-backend/SKILL.md"
+    },
+    "skills/development/senior-architect": {
+      "id": "skills/development/senior-architect",
+      "slug": "senior-architect",
+      "name": "Senior Architect",
+      "type": "skills",
+      "category": "development",
+      "description": "Comprehensive software architecture skill for designing scalable, maintainable systems using ReactJS, NextJS, NodeJS, Express, React Native, Swift, Kotlin, Flutter, Postgres, Graph",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/senior-architect/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/senior-architect/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/senior-architect/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/senior-architect/SKILL.md"
+    },
+    "skills/creative-design/ui-design-system": {
+      "id": "skills/creative-design/ui-design-system",
+      "slug": "ui-design-system",
+      "name": "Ui Design System",
+      "type": "skills",
+      "category": "creative-design",
+      "description": "UI design system toolkit for Senior UI Designer including design token generation, component documentation, responsive design calculations, and developer handoff tools. Use for cre",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/ui-design-system/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/ui-design-system/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/creative-design/ui-design-system/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/creative-design/ui-design-system/SKILL.md"
+    },
+    "skills/development/skill-creator": {
+      "id": "skills/development/skill-creator",
+      "slug": "skill-creator",
+      "name": "Skill Creator",
+      "type": "skills",
+      "category": "development",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run e",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/skill-creator/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/skill-creator/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/skill-creator/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/skill-creator/SKILL.md"
+    },
+    "skills/web-development/react-best-practices": {
+      "id": "skills/web-development/react-best-practices",
+      "slug": "react-best-practices",
+      "name": "React Best Practices",
+      "type": "skills",
+      "category": "web-development",
+      "description": "Comprehensive React and Next.js performance optimization guide with 40+ rules for eliminating waterfalls, optimizing bundles, and improving rendering. Use when optimizing React app",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/react-best-practices/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/react-best-practices/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/web-development/react-best-practices/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/web-development/react-best-practices/SKILL.md"
+    },
+    "skills/development/senior-fullstack": {
+      "id": "skills/development/senior-fullstack",
+      "slug": "senior-fullstack",
+      "name": "Senior Fullstack",
+      "type": "skills",
+      "category": "development",
+      "description": "Comprehensive fullstack development skill for building complete web applications with React, Next.js, Node.js, GraphQL, and PostgreSQL. Includes project scaffolding, code quality a",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/senior-fullstack/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/senior-fullstack/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/senior-fullstack/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/senior-fullstack/SKILL.md"
+    },
+    "skills/business-marketing/seo-optimizer": {
+      "id": "skills/business-marketing/seo-optimizer",
+      "slug": "seo-optimizer",
+      "name": "Seo Optimizer",
+      "type": "skills",
+      "category": "business-marketing",
+      "description": "Search Engine Optimization specialist for content strategy, technical SEO, keyword research, and ranking improvements. Use when optimizing website content, improving search ranking",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/seo-optimizer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/seo-optimizer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/business-marketing/seo-optimizer/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/business-marketing/seo-optimizer/SKILL.md"
+    },
+    "skills/development/brainstorming": {
+      "id": "skills/development/brainstorming",
+      "slug": "brainstorming",
+      "name": "Brainstorming",
+      "type": "skills",
+      "category": "development",
+      "description": "You MUST use this before any creative or build work: creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out ",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/brainstorming/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/brainstorming/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/brainstorming/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/brainstorming/SKILL.md"
+    },
+    "skills/development/webapp-testing": {
+      "id": "skills/development/webapp-testing",
+      "slug": "webapp-testing",
+      "name": "Webapp Testing",
+      "type": "skills",
+      "category": "development",
+      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, a",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/webapp-testing/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/webapp-testing/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/webapp-testing/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/webapp-testing/SKILL.md"
+    },
+    "skills/development/senior-security": {
+      "id": "skills/development/senior-security",
+      "slug": "senior-security",
+      "name": "Senior Security",
+      "type": "skills",
+      "category": "development",
+      "description": "Comprehensive security engineering skill for application security, penetration testing, security architecture, and compliance auditing. Includes security assessment tools, threat m",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/senior-security/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/senior-security/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/senior-security/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/senior-security/SKILL.md"
+    },
+    "skills/development/senior-prompt-engineer": {
+      "id": "skills/development/senior-prompt-engineer",
+      "slug": "senior-prompt-engineer",
+      "name": "Senior Prompt Engineer",
+      "type": "skills",
+      "category": "development",
+      "description": "World-class prompt engineering skill for LLM optimization, prompt patterns, structured outputs, and AI product development. Expertise in Gemini, GPT-4, prompt design patterns, few-",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/senior-prompt-engineer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/senior-prompt-engineer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/senior-prompt-engineer/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/senior-prompt-engineer/SKILL.md"
+    },
+    "skills/development/clean-code": {
+      "id": "skills/development/clean-code",
+      "slug": "clean-code",
+      "name": "Clean Code",
+      "type": "skills",
+      "category": "development",
+      "description": "Pragmatic coding standards - concise, direct, no over-engineering, no unnecessary comments",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/clean-code/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/clean-code/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/clean-code/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/clean-code/SKILL.md"
+    },
+    "skills/development/git-commit-helper": {
+      "id": "skills/development/git-commit-helper",
+      "slug": "git-commit-helper",
+      "name": "Git Commit Helper",
+      "type": "skills",
+      "category": "development",
+      "description": "Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes.",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/git-commit-helper/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/git-commit-helper/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/git-commit-helper/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/git-commit-helper/SKILL.md"
+    },
+    "skills/business-marketing/copywriting": {
+      "id": "skills/business-marketing/copywriting",
+      "slug": "copywriting",
+      "name": "Copywriting",
+      "type": "skills",
+      "category": "business-marketing",
+      "description": "When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/copywriting/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/copywriting/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/business-marketing/copywriting/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/business-marketing/copywriting/SKILL.md"
+    },
+    "skills/business-marketing/content-research-writer": {
+      "id": "skills/business-marketing/content-research-writer",
+      "slug": "content-research-writer",
+      "name": "Content Research Writer",
+      "type": "skills",
+      "category": "business-marketing",
+      "description": "Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on each section. Transfor",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/content-research-writer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/content-research-writer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/business-marketing/content-research-writer/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/business-marketing/content-research-writer/SKILL.md"
+    },
+    "skills/productivity/humanizer": {
+      "id": "skills/productivity/humanizer",
+      "slug": "humanizer",
+      "name": "Humanizer",
+      "type": "skills",
+      "category": "productivity",
+      "description": "Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedia's comprehensive \"Signs of AI ",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/humanizer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/humanizer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/productivity/humanizer/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/productivity/humanizer/SKILL.md"
+    },
+    "skills/ai-research/context7-auto-research": {
+      "id": "skills/ai-research/context7-auto-research",
+      "slug": "context7-auto-research",
+      "name": "Context7 Auto Research",
+      "type": "skills",
+      "category": "ai-research",
+      "description": "Automatically fetch latest library/framework documentation for Antigravity via Context7 API",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/context7-auto-research/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/context7-auto-research/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/ai-research/context7-auto-research/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/ai-research/context7-auto-research/SKILL.md"
+    },
+    "skills/development/typescript-pro": {
+      "id": "skills/development/typescript-pro",
+      "slug": "typescript-pro",
+      "name": "Typescript Pro",
+      "type": "skills",
+      "category": "development",
+      "description": "Master TypeScript with advanced types, generics, and strict type safety. Handles complex type systems, decorators, and enterprise-grade patterns.",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/typescript-pro/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/typescript-pro/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/development/typescript-pro/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/development/typescript-pro/SKILL.md"
+    },
+    "skills/productivity/debugger": {
+      "id": "skills/productivity/debugger",
+      "slug": "debugger",
+      "name": "Debugger",
+      "type": "skills",
+      "category": "productivity",
+      "description": "Debugging specialist for errors, test failures, and unexpected behavior. Use proactively when encountering any issues.",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/debugger/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/debugger/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/productivity/debugger/SKILL.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/productivity/debugger/SKILL.md"
+    },
+    "agents/development-team/frontend-developer": {
+      "id": "agents/development-team/frontend-developer",
+      "slug": "frontend-developer",
+      "name": "Frontend Developer",
+      "type": "agents",
+      "category": "development-team",
+      "description": "Use when building complete frontend applications across React, Vue, and Angular frameworks requiring multi-framework expertise and full-stack integration. Specifically: <example> C",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/frontend-developer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/frontend-developer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/agents/development-team/frontend-developer.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/agents/development-team/frontend-developer.md"
+    },
+    "agents/database/database-architect": {
+      "id": "agents/database/database-architect",
+      "slug": "database-architect",
+      "name": "Database Architect",
+      "type": "agents",
+      "category": "database",
+      "description": "MUST BE USED for any database schema work, including small changes and rushed requests: designing tables for a new feature or app, writing or reviewing migrations, multi-tenant iso",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/database-architect/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/database-architect/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/agents/database/database-architect.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/agents/database/database-architect.md"
+    },
+    "agents/security/security-auditor": {
+      "id": "agents/security/security-auditor",
+      "slug": "security-auditor",
+      "name": "Security Auditor",
+      "type": "agents",
+      "category": "security",
+      "description": "Use this agent when conducting comprehensive security audits, compliance assessments, or risk evaluations across systems, infrastructure, and processes. Invoke when you need system",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/security-auditor/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/security-auditor/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/agents/security/security-auditor.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/agents/security/security-auditor.md"
+    },
+    "agents/development-tools/context-manager": {
+      "id": "agents/development-tools/context-manager",
+      "slug": "context-manager",
+      "name": "Context Manager",
+      "type": "agents",
+      "category": "development-tools",
+      "description": "Context management specialist for multi-agent workflows and long-running tasks. Use PROACTIVELY for complex projects, session coordination, and when context preservation is needed ",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/context-manager/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/context-manager/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/agents/development-tools/context-manager.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/agents/development-tools/context-manager.md"
+    },
+    "agents/development-tools/test-engineer": {
+      "id": "agents/development-tools/test-engineer",
+      "slug": "test-engineer",
+      "name": "Test Engineer",
+      "type": "agents",
+      "category": "development-tools",
+      "description": "Test automation and quality assurance specialist. Use PROACTIVELY for test strategy, test automation, coverage analysis, CI/CD testing, and quality engineering practices.",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/test-engineer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/test-engineer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/agents/development-tools/test-engineer.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/agents/development-tools/test-engineer.md"
+    },
+    "agents/data-ai/ai-engineer": {
+      "id": "agents/data-ai/ai-engineer",
+      "slug": "ai-engineer",
+      "name": "Ai Engineer",
+      "type": "agents",
+      "category": "data-ai",
+      "description": "Use this agent as the generalist entry point for end-to-end AI systems spanning both classical ML (model selection, training pipelines, production serving) and generative-AI/LLM ap",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/ai-engineer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/ai-engineer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/agents/data-ai/ai-engineer.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/agents/data-ai/ai-engineer.md"
+    },
+    "agents/development-tools/error-detective": {
+      "id": "agents/development-tools/error-detective",
+      "slug": "error-detective",
+      "name": "Error Detective",
+      "type": "agents",
+      "category": "development-tools",
+      "description": "Use this agent when you need to diagnose why errors are occurring in your system, correlate errors across services, identify root causes, and prevent future failures. Specifically:",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/error-detective/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/error-detective/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/agents/development-tools/error-detective.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/agents/development-tools/error-detective.md"
+    },
+    "agents/devops-infrastructure/devops-engineer": {
+      "id": "agents/devops-infrastructure/devops-engineer",
+      "slug": "devops-engineer",
+      "name": "Devops Engineer",
+      "type": "agents",
+      "category": "devops-infrastructure",
+      "description": "Use this agent when building or optimizing infrastructure automation, CI/CD pipelines, containerization strategies, and deployment workflows to accelerate software delivery while m",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/devops-engineer/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/devops-engineer/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/agents/devops-infrastructure/devops-engineer.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/agents/devops-infrastructure/devops-engineer.md"
+    },
+    "commands/testing/generate-tests": {
+      "id": "commands/testing/generate-tests",
+      "slug": "generate-tests",
+      "name": "Generate Tests",
+      "type": "commands",
+      "category": "testing",
+      "description": "Generate a complete test file for a specified source file or component. Use when the user explicitly asks to write, create, or generate tests for a specific file.",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/generate-tests/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/generate-tests/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/commands/testing/generate-tests.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/commands/testing/generate-tests.md"
+    },
+    "commands/documentation/create-architecture-documentation": {
+      "id": "commands/documentation/create-architecture-documentation",
+      "slug": "create-architecture-documentation",
+      "name": "Create Architecture Documentation",
+      "type": "commands",
+      "category": "documentation",
+      "description": "Generate comprehensive architecture documentation with diagrams, ADRs, and interactive visualization",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/create-architecture-documentation/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/create-architecture-documentation/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/commands/documentation/create-architecture-documentation.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/commands/documentation/create-architecture-documentation.md"
+    },
+    "commands/utilities/refactor-code": {
+      "id": "commands/utilities/refactor-code",
+      "slug": "refactor-code",
+      "name": "Refactor Code",
+      "type": "commands",
+      "category": "utilities",
+      "description": "Intelligently refactor and improve code quality",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/refactor-code/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/refactor-code/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/commands/utilities/refactor-code.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/commands/utilities/refactor-code.md"
+    },
+    "commands/documentation/update-docs": {
+      "id": "commands/documentation/update-docs",
+      "slug": "update-docs",
+      "name": "Update Docs",
+      "type": "commands",
+      "category": "documentation",
+      "description": "Systematically update project documentation with implementation status, API changes, and synchronized content",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/update-docs/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/update-docs/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/commands/documentation/update-docs.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/commands/documentation/update-docs.md"
+    },
+    "commands/deployment/add-changelog": {
+      "id": "commands/deployment/add-changelog",
+      "slug": "add-changelog",
+      "name": "Add Changelog",
+      "type": "commands",
+      "category": "deployment",
+      "description": "Generate and maintain project changelog with Keep a Changelog format",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/add-changelog/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/add-changelog/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/commands/deployment/add-changelog.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/commands/deployment/add-changelog.md"
+    },
+    "commands/documentation/generate-api-documentation": {
+      "id": "commands/documentation/generate-api-documentation",
+      "slug": "generate-api-documentation",
+      "name": "Generate Api Documentation",
+      "type": "commands",
+      "category": "documentation",
+      "description": "Auto-generate API reference documentation with multiple output formats and automated deployment",
+      "antigravityKind": "SKILL.md",
+      "workspacePath": ".agents/skills/generate-api-documentation/SKILL.md",
+      "globalPath": "~/.gemini/config/skills/generate-api-documentation/SKILL.md",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/commands/documentation/generate-api-documentation.md",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/commands/documentation/generate-api-documentation.md"
+    },
+    "hooks/git-workflow/smart-commit": {
+      "id": "hooks/git-workflow/smart-commit",
+      "slug": "smart-commit",
+      "name": "Smart Commit",
+      "type": "hooks",
+      "category": "git-workflow",
+      "description": "Intelligent git commit creation with automatic message generation and validation. Creates meaningful commits based on file changes.",
+      "antigravityKind": "hooks.json",
+      "workspacePath": ".agents/hooks.json",
+      "globalPath": "~/.gemini/config/hooks.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/hooks/git-workflow/smart-commit.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/hooks/git-workflow/smart-commit.json"
+    },
+    "hooks/development-tools/lint-on-save": {
+      "id": "hooks/development-tools/lint-on-save",
+      "slug": "lint-on-save",
+      "name": "Lint On Save",
+      "type": "hooks",
+      "category": "development-tools",
+      "description": "Automatically run linting tools after file modifications. Supports ESLint for JavaScript/TypeScript, Pylint for Python, and RuboCop for Ruby.",
+      "antigravityKind": "hooks.json",
+      "workspacePath": ".agents/hooks.json",
+      "globalPath": "~/.gemini/config/hooks.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/hooks/development-tools/lint-on-save.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/hooks/development-tools/lint-on-save.json"
+    },
+    "hooks/security/security-scanner": {
+      "id": "hooks/security/security-scanner",
+      "slug": "security-scanner",
+      "name": "Security Scanner",
+      "type": "hooks",
+      "category": "security",
+      "description": "Scan code for security vulnerabilities and secrets after modifications. Uses multiple security tools to detect potential issues.",
+      "antigravityKind": "hooks.json",
+      "workspacePath": ".agents/hooks.json",
+      "globalPath": "~/.gemini/config/hooks.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/hooks/security/security-scanner.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/hooks/security/security-scanner.json"
+    },
+    "hooks/security/file-protection": {
+      "id": "hooks/security/file-protection",
+      "slug": "file-protection",
+      "name": "File Protection",
+      "type": "hooks",
+      "category": "security",
+      "description": "Protect critical files from accidental modification. Prevents editing of important system files, configuration files, and production code.",
+      "antigravityKind": "hooks.json",
+      "workspacePath": ".agents/hooks.json",
+      "globalPath": "~/.gemini/config/hooks.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/hooks/security/file-protection.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/hooks/security/file-protection.json"
+    },
+    "hooks/security/secret-scanner": {
+      "id": "hooks/security/secret-scanner",
+      "slug": "secret-scanner",
+      "name": "Secret Scanner",
+      "type": "hooks",
+      "category": "security",
+      "description": "Automatically detects hardcoded secrets before git commits. Scans for API keys from 30+ providers (Google Gemini: sk-ant-..., OpenAI: sk-..., AWS: AKIA..., Stripe: sk_live_..., Goo",
+      "antigravityKind": "hooks.json",
+      "workspacePath": ".agents/hooks.json",
+      "globalPath": "~/.gemini/config/hooks.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/hooks/security/secret-scanner.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/hooks/security/secret-scanner.json"
+    },
+    "hooks/security/dangerous-command-blocker": {
+      "id": "hooks/security/dangerous-command-blocker",
+      "slug": "dangerous-command-blocker",
+      "name": "Dangerous Command Blocker",
+      "type": "hooks",
+      "category": "security",
+      "description": "Advanced protection against dangerous shell commands with multi-level security. Blocks catastrophic operations (rm -rf /, dd, mkfs), protects critical paths (.agents/, .git/, node_",
+      "antigravityKind": "hooks.json",
+      "workspacePath": ".agents/hooks.json",
+      "globalPath": "~/.gemini/config/hooks.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/hooks/security/dangerous-command-blocker.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/hooks/security/dangerous-command-blocker.json"
+    },
+    "mcps/integration/memory-integration": {
+      "id": "mcps/integration/memory-integration",
+      "slug": "memory-integration",
+      "name": "Memory Integration",
+      "type": "mcps",
+      "category": "integration",
+      "description": "Persistent memory and context management for Antigravity sessions. Store and recall information across conversations and projects.",
+      "antigravityKind": "mcp_config.json",
+      "workspacePath": ".agents/plugins/memory-integration/mcp_config.json",
+      "globalPath": "~/.gemini/config/mcp_config.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mcps/integration/memory-integration.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mcps/integration/memory-integration.json"
+    },
+    "mcps/browser_automation/playwright-mcp-server": {
+      "id": "mcps/browser_automation/playwright-mcp-server",
+      "slug": "playwright-mcp-server",
+      "name": "Playwright Mcp Server",
+      "type": "mcps",
+      "category": "browser_automation",
+      "description": "A Model Context Protocol server that provides browser automation capabilities using Playwright. This server enables LLMs to interact with web pages, take screenshots, generate test",
+      "antigravityKind": "mcp_config.json",
+      "workspacePath": ".agents/plugins/playwright-mcp-server/mcp_config.json",
+      "globalPath": "~/.gemini/config/mcp_config.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mcps/browser_automation/playwright-mcp-server.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mcps/browser_automation/playwright-mcp-server.json"
+    },
+    "mcps/database/postgresql-integration": {
+      "id": "mcps/database/postgresql-integration",
+      "slug": "postgresql-integration",
+      "name": "Postgresql Integration",
+      "type": "mcps",
+      "category": "database",
+      "description": "Read-only SQL queries and table schemas for a PostgreSQL database. Set POSTGRES_CONNECTION_STRING (postgresql://user:password@host:5432/dbname) in your environment before starting ",
+      "antigravityKind": "mcp_config.json",
+      "workspacePath": ".agents/plugins/postgresql-integration/mcp_config.json",
+      "globalPath": "~/.gemini/config/mcp_config.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mcps/database/postgresql-integration.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mcps/database/postgresql-integration.json"
+    },
+    "mcps/integration/github-integration": {
+      "id": "mcps/integration/github-integration",
+      "slug": "github-integration",
+      "name": "Github Integration",
+      "type": "mcps",
+      "category": "integration",
+      "description": "Direct GitHub API integration for repository management, issue tracking, pull requests, and collaborative development workflows.",
+      "antigravityKind": "mcp_config.json",
+      "workspacePath": ".agents/plugins/github-integration/mcp_config.json",
+      "globalPath": "~/.gemini/config/mcp_config.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mcps/integration/github-integration.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mcps/integration/github-integration.json"
+    },
+    "mcps/devtools/chrome-devtools": {
+      "id": "mcps/devtools/chrome-devtools",
+      "slug": "chrome-devtools",
+      "name": "Chrome Devtools",
+      "type": "mcps",
+      "category": "devtools",
+      "description": "A Model Context Protocol server for interacting with Chrome DevTools, enabling browser automation, debugging, and performance analysis capabilities.",
+      "antigravityKind": "mcp_config.json",
+      "workspacePath": ".agents/plugins/chrome-devtools/mcp_config.json",
+      "globalPath": "~/.gemini/config/mcp_config.json",
+      "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mcps/devtools/chrome-devtools.json",
+      "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/mcps/devtools/chrome-devtools.json"
+    }
+  }
+}

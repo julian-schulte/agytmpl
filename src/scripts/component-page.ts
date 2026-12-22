@@ -23,6 +23,7 @@ import {
   type WQuestionAnswer,
 } from './skill-summary';
 import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
+import { trackTelemetry } from './telemetry';
 
 type ReadMode = 'rendered' | 'summary' | 'raw' | 'license';
 
@@ -807,6 +808,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
 
     activeComp = comp;
     window.__agyTemplates?.registerComponents([comp]);
+    trackTelemetry({ event: 'component_view', id: comp.id, type: comp.type });
 
     renderHeader(comp);
     renderSummaryAndHeroMeta(comp);
@@ -961,12 +963,18 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     installOptToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
   });
 
+  document.getElementById('comp-open-agy-btn')?.addEventListener('click', () => {
+    if (!activeComp) return;
+    trackTelemetry({ event: 'open_agy', id: activeComp.id, type: activeComp.type });
+  });
+
   const copyInstallLabel = document.getElementById('comp-copy-install-label');
   let copyInstallResetTimer = 0;
   document.getElementById('comp-copy-install-btn')?.addEventListener('click', () => {
     if (!activeComp) return;
     const cmd = buildSingleInstall(activeComp, activeScope, activeShell);
     copyText(cmd, `Copied ${getShellLabel(activeShell)} install command`);
+    trackTelemetry({ event: 'copy_script', id: activeComp.id, type: activeComp.type });
     if (copyInstallLabel) {
       copyInstallLabel.textContent = 'Copied!';
       window.clearTimeout(copyInstallResetTimer);
@@ -981,6 +989,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     const cmd = buildSingleInstall(activeComp, activeScope, activeShell);
     const ext = getShellFileExt(activeShell);
     downloadFile(`install-${activeComp.slug}.${ext}`, cmd);
+    trackTelemetry({ event: 'download', id: activeComp.id, type: activeComp.type });
   });
 
   const copyFileLabelEl = document.getElementById('comp-copy-file-label');
@@ -1013,6 +1022,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
         ? `${activeComp.slug}-SKILL.md`
         : `${activeComp.slug}-${activeComp.antigravityKind}`;
     downloadFile(fname, ensureFallbackContent(activeComp));
+    trackTelemetry({ event: 'download', id: activeComp.id, type: activeComp.type });
   });
 
   window.addEventListener('agy-stack-updated', syncStackButton);

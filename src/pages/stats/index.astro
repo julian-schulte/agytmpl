@@ -1,0 +1,261 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { CATALOG_MANIFEST } from '../../data/catalog';
+import { CURATED_COLLECTIONS } from '../../data/collections';
+import { withBase } from '../../config/site';
+
+const manifestAny = CATALOG_MANIFEST as Record<string, unknown>;
+const quality = (manifestAny.quality || {}) as {
+  verifiedRawUrls?: number;
+  externalResolved?: number;
+  unresolvedRawUrls?: number;
+};
+const repoStats = (manifestAny.repoStats || {}) as { stars?: number; forks?: number };
+const commitShort = String(manifestAny.sourceCommitShort || '');
+---
+
+<DashboardLayout
+  title="Statistics — AGY TEMPLATES"
+  description="Live views, script copies, downloads, and complete catalog analytics across all Antigravity templates and collections."
+  activeNav="stats"
+>
+  <!-- Hero Band -->
+  <div
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-0 sm:min-h-[173px] flex items-center"
+    style="background: linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 ry-hero-stagger">
+      <div class="flex items-center gap-4 sm:gap-5">
+        <div
+          class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
+          style="background-color: rgba(0, 254, 0, 0.1); border-color: var(--ry-green-border); color: var(--ry-green);"
+        >
+          <svg width="32" height="32" class="sm:w-[38px] sm:h-[38px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-[34px] sm:text-[46px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.95]">
+            Registry Statistics
+          </h1>
+          <p class="text-[13px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1">
+            Anonymous live usage telemetry (zero cookies, zero PII) combined with complete catalog health across {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} components.
+          </p>
+        </div>
+      </div>
+
+      <div id="stats-live-status" class="inline-flex items-center gap-2 self-start sm:self-center px-3 py-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-1)] font-ui-mono text-[11.5px] text-[var(--color-text-secondary)] shrink-0">
+        <span id="stats-live-dot" class="w-2 h-2 rounded-full bg-[var(--color-text-tertiary)]"></span>
+        <span id="stats-live-label">Checking live telemetry...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Analytics Canvas -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-12 space-y-6">
+    <!-- 1. Live Site Activity Overview -->
+    <section aria-labelledby="stats-activity-heading" class="rounded-2xl border ry-glass overflow-hidden">
+      <div class="px-5 py-4 sm:px-6 border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="stats-activity-heading" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Live Usage Telemetry
+          </h2>
+          <p class="text-[12.5px] text-[var(--color-text-tertiary)] mt-0.5">
+            Real-time anonymous counters recorded on this host — views, script copies, file downloads &amp; Antigravity launches
+          </p>
+        </div>
+        <span id="stats-updated-at" class="font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]"></span>
+      </div>
+
+      <!-- Key Usage Strip (Clean Typographic Metrics, Zero Box Spam) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)] border-b border-[var(--color-border)]">
+        <div class="p-4 sm:p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Page Views</div>
+          <div id="stat-page-views" class="mt-1.5 font-display text-[38px] leading-[0.88] font-bold text-[var(--color-text-primary)] tabular-nums">—</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Template Views</div>
+          <div id="stat-comp-views" class="mt-1.5 font-display text-[38px] leading-[0.88] font-bold text-[var(--color-text-primary)] tabular-nums">—</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Script Copies</div>
+          <div id="stat-script-copies" class="mt-1.5 font-display text-[38px] leading-[0.88] font-bold text-[var(--ry-green)] tabular-nums">—</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Downloads</div>
+          <div id="stat-downloads" class="mt-1.5 font-display text-[38px] leading-[0.88] font-bold text-[var(--ry-green)] tabular-nums">—</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Open in AGY</div>
+          <div id="stat-open-agy" class="mt-1.5 font-display text-[38px] leading-[0.88] font-bold text-[var(--ry-green)] tabular-nums">—</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Collection Copies</div>
+          <div id="stat-col-copies" class="mt-1.5 font-display text-[38px] leading-[0.88] font-bold text-[var(--color-text-primary)] tabular-nums">—</div>
+        </div>
+      </div>
+
+      <!-- 14-Day Activity Chart -->
+      <div class="p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-ui-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-secondary)]">
+            Last 14 Days Activity (UTC)
+          </h3>
+          <div class="flex items-center gap-4 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-xs bg-[var(--color-text-secondary)]/55"></span>
+              <span>Views</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-xs bg-[var(--ry-green)]"></span>
+              <span>Installs &amp; Copies</span>
+            </span>
+          </div>
+        </div>
+
+        <div id="stats-daily-chart" class="h-44 flex items-end gap-1.5 sm:gap-2.5 pt-4 pb-1 border-b border-[var(--color-border)]/70">
+          {Array.from({ length: 14 }).map(() => (
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1">
+              <div class="skel w-full h-10 rounded-t"></div>
+            </div>
+          ))}
+        </div>
+        <div id="stats-daily-labels" class="flex items-center gap-1.5 sm:gap-2.5 font-ui-mono text-[10px] text-[var(--color-text-tertiary)] tabular-nums"></div>
+      </div>
+    </section>
+
+    <!-- 2. Top Viewed & Top Installed Leaderboards -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section aria-labelledby="stats-top-viewed-heading" class="rounded-2xl border ry-glass overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--color-border)] flex items-center justify-between gap-2">
+          <h2 id="stats-top-viewed-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Most Viewed Templates
+          </h2>
+          <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">Live views</span>
+        </div>
+        <div id="stats-top-viewed-list" class="p-4 sm:p-5 space-y-2">
+          <div class="skel h-8 w-full"></div>
+          <div class="skel h-8 w-full"></div>
+          <div class="skel h-8 w-4/5"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="stats-top-installed-heading" class="rounded-2xl border ry-glass overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--color-border)] flex items-center justify-between gap-2">
+          <h2 id="stats-top-installed-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Most Installed &amp; Downloaded
+          </h2>
+          <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">Copies + downloads + AGY</span>
+        </div>
+        <div id="stats-top-installed-list" class="p-4 sm:p-5 space-y-2">
+          <div class="skel h-8 w-full"></div>
+          <div class="skel h-8 w-full"></div>
+          <div class="skel h-8 w-4/5"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Complete Catalog Distribution (Types & Top Categories) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section aria-labelledby="stats-types-heading" class="rounded-2xl border ry-glass overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--color-border)] flex items-center justify-between gap-2">
+          <h2 id="stats-types-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Inventory by Component Type
+          </h2>
+          <span class="font-ui-mono text-[11.5px] text-[var(--ry-green)] font-semibold tabular-nums">
+            {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} total
+          </span>
+        </div>
+        <div id="stats-types-bars" class="p-5 space-y-3">
+          {Array.from({ length: 6 }).map(() => (
+            <div class="space-y-1.5">
+              <div class="skel h-3.5 w-40"></div>
+              <div class="skel h-2.5 w-full rounded-full"></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="stats-cats-heading" class="rounded-2xl border ry-glass overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--color-border)] flex items-center justify-between gap-2">
+          <h2 id="stats-cats-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Top Categories
+          </h2>
+          <span id="stats-unique-cats" class="font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] tabular-nums"></span>
+        </div>
+        <div id="stats-categories-bars" class="p-5 space-y-2.5">
+          {Array.from({ length: 6 }).map(() => (
+            <div class="space-y-1.5">
+              <div class="skel h-3.5 w-36"></div>
+              <div class="skel h-2.5 w-full rounded-full"></div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Antigravity Formats, Collections & Sync Integrity -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <section aria-labelledby="stats-formats-heading" class="rounded-2xl border ry-glass p-5 space-y-3">
+        <h2 id="stats-formats-heading" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Antigravity Target Formats
+        </h2>
+        <div id="stats-formats-list" class="space-y-2.5 pt-1"></div>
+      </section>
+
+      <section aria-labelledby="stats-collections-heading" class="rounded-2xl border ry-glass p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="stats-collections-heading" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Curated Collections
+          </h2>
+          <a href={withBase('/collections')} class="font-ui-mono text-[11.5px] text-[var(--ry-green)] hover:underline">
+            Browse all {CURATED_COLLECTIONS.length} →
+          </a>
+        </div>
+        <div id="stats-collections-list" class="space-y-2 pt-1"></div>
+      </section>
+
+      <section aria-labelledby="stats-health-heading" class="rounded-2xl border ry-glass p-5 space-y-3">
+        <h2 id="stats-health-heading" class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Sync &amp; Verification Health
+        </h2>
+        <dl class="space-y-2.5 pt-1 text-[13px]">
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--color-border)]/60">
+            <dt class="text-[var(--color-text-tertiary)]">Verified Live URLs</dt>
+            <dd class="font-ui-mono font-semibold text-[var(--ry-green)] tabular-nums">
+              {(quality.verifiedRawUrls ?? CATALOG_MANIFEST.totalComponents).toLocaleString('en-US')} / {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--color-border)]/60">
+            <dt class="text-[var(--color-text-tertiary)]">External Cache Resolved</dt>
+            <dd class="font-ui-mono font-semibold text-[var(--color-text-primary)] tabular-nums">
+              {(quality.externalResolved ?? 0).toLocaleString('en-US')}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--color-border)]/60">
+            <dt class="text-[var(--color-text-tertiary)]">Unresolved Links</dt>
+            <dd class="font-ui-mono font-semibold text-[var(--ry-green)] tabular-nums">
+              {quality.unresolvedRawUrls ?? 0}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--color-border)]/60">
+            <dt class="text-[var(--color-text-tertiary)]">GitHub Stars / Forks</dt>
+            <dd class="font-ui-mono font-semibold text-[var(--color-text-primary)] tabular-nums">
+              {repoStats.stars ?? 0} / {repoStats.forks ?? 0}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-2 py-1">
+            <dt class="text-[var(--color-text-tertiary)]">Source Commit</dt>
+            <dd class="font-ui-mono font-semibold text-[var(--ry-green)]">
+              {commitShort ? `#${commitShort}` : 'main'}
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </div>
+
+  <script src="../../scripts/stats-page.ts"></script>
+</DashboardLayout>

@@ -8,16 +8,16 @@
     "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
     "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
     "targetSite": "ryzone.de",
-    "syncedAt": "2026-12-20T20:10:49.178Z",
-    "sourceCommitSha": "e91df4fb103ca249186403051f702418ac5f130b",
-    "sourceCommitShort": "e91df4f",
-    "sourceCommitDate": "2026-12-20T15:02:36Z",
+    "syncedAt": "2026-12-22T11:05:31.324Z",
+    "sourceCommitSha": "ab51299514b05a9f85972951b98f197d4eecfbb8",
+    "sourceCommitShort": "ab51299",
+    "sourceCommitDate": "2026-12-22T03:13:40Z",
     "repoStats": {
       "stars": 2,
       "forks": 0,
       "watchers": 2,
       "openIssues": 0,
-      "pushedAt": "2026-12-20T16:16:44Z"
+      "pushedAt": "2026-12-22T10:56:38Z"
     },
     "cronSchedule": "0 2 * * * (Europe/Berlin)",
     "totalComponents": 2175,
@@ -2889,24 +2889,6 @@
         "fileContent": "{\n  \"name\": \"pet\",\n  \"displayName\": \"Pet\",\n  \"description\": \"A virtual pet above the Antigravity prompt that grows as Gemini works: passing tests, commits and edits grant XP and mood, failing tests cost mood, idling drains it; egg → baby → kid → adult → legend. Zero tokens. Split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/pet\"\n  }\n}"
       },
       {
-        "id": "mods/ui/git-sidebar",
-        "slug": "git-sidebar",
-        "name": "Git Sidebar",
-        "type": "mods",
-        "category": "ui",
-        "description": "A lazygit-style side pane: every worktree of the repository and its local branches as rows you click. A worktree row moves the session there with /cd; a branch row shows its last commits and offers switch (clean tree only) or open worktree. Docked floor to ceiling beside the transcript in the fullscreen layout, above the prompt otherwise.",
-        "downloads": 0,
-        "author": "antigravity-templates",
-        "license": "MIT",
-        "repoPath": "cli-tool/components/mods/ui/git-sidebar/README.md",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/ui/git-sidebar/README.md",
-        "githubUrl": "https://github.com/davila7/claude-code-templates",
-        "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/git-sidebar/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/git-sidebar/plugin.json",
-        "fileContent": "{\n  \"name\": \"git-sidebar\",\n  \"displayName\": \"Git Sidebar\",\n  \"description\": \"A lazygit-style side pane: every worktree of the repository and its local branches as rows you click. A worktree row moves the session there with /cd; a branch row shows its last commits and offers switch (clean tree only) or open worktree. Docked floor to ceiling beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/git-sidebar\"\n  }\n}"
-      },
-      {
         "id": "mods/security/human-gate",
         "slug": "human-gate",
         "name": "Human Gate",
@@ -2923,6 +2905,24 @@
         "workspacePath": ".agents/plugins/human-gate/plugin.json",
         "globalPath": "~/.gemini/config/plugins/human-gate/plugin.json",
         "fileContent": "{\n  \"name\": \"human-gate\",\n  \"displayName\": \"Human Gate\",\n  \"description\": \"Holds irreversible tool calls (deploy, publish, push to main, money, outbound messages, destructive SQL) for a person, so auto mode and allow rules cannot approve them, and lets read-only calls through without a prompt.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/human-gate\"\n  }\n}"
+      },
+      {
+        "id": "mods/ui/git-sidebar",
+        "slug": "git-sidebar",
+        "name": "Git Sidebar",
+        "type": "mods",
+        "category": "ui",
+        "description": "A lazygit-style side pane: every worktree of the repository and its local branches as rows you click. A worktree row moves the session there with /cd; a branch row shows its last commits and offers switch (clean tree only) or open worktree. Docked floor to ceiling beside the transcript in the fullscreen layout, above the prompt otherwise.",
+        "downloads": 0,
+        "author": "antigravity-templates",
+        "license": "MIT",
+        "repoPath": "cli-tool/components/mods/ui/git-sidebar/README.md",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/ui/git-sidebar/README.md",
+        "githubUrl": "https://github.com/davila7/claude-code-templates",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/git-sidebar/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/git-sidebar/plugin.json",
+        "fileContent": "{\n  \"name\": \"git-sidebar\",\n  \"displayName\": \"Git Sidebar\",\n  \"description\": \"A lazygit-style side pane: every worktree of the repository and its local branches as rows you click. A worktree row moves the session there with /cd; a branch row shows its last commits and offers switch (clean tree only) or open worktree. Docked floor to ceiling beside the transcript in the fullscreen layout, above the prompt otherwise.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/git-sidebar\"\n  }\n}"
       },
       {
         "id": "mods/productivity/jev-skill-typeahead",

@@ -512,7 +512,127 @@ async function main() {
       name: cleanDisplayName(slug, slug),
       count,
     }));
+  const topCategories14 = Object.entries(globalCategoryCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 14)
+    .map(([slug, count]) => ({ slug, count }));
   const totalUniqueCategories = Object.keys(globalCategoryCounts).length;
+
+  const formatCounts = {};
+  const licenseCounts = {};
+  const allItemsFlat = [];
+  for (const t of TYPES) {
+    for (const item of itemsByType[t] || []) {
+      const k = item.antigravityKind || 'SKILL.md';
+      formatCounts[k] = (formatCounts[k] || 0) + 1;
+      const lic = (item.license || 'MIT / Upstream').trim() || 'MIT / Upstream';
+      licenseCounts[lic] = (licenseCounts[lic] || 0) + 1;
+      allItemsFlat.push(item);
+    }
+  }
+
+  let aiSummariesCount = 0;
+  const summariesDir = path.join(outPublicDir, 'summaries');
+  if (fs.existsSync(summariesDir)) {
+    for (const f of fs.readdirSync(summariesDir)) {
+      if (!f.endsWith('.json')) continue;
+      try {
+        const d = JSON.parse(fs.readFileSync(path.join(summariesDir, f), 'utf8'));
+        aiSummariesCount += Object.keys(d.items || {}).length;
+      } catch {}
+    }
+  }
+
+  const COLLECTION_ITEM_IDS = new Set([
+    'skills/creative-design/frontend-design',
+    'skills/creative-design/ui-ux-pro-max',
+    'skills/creative-design/ui-design-system',
+    'skills/development/senior-frontend',
+    'agents/development-team/frontend-developer',
+    'skills/development/senior-security',
+    'agents/security/security-auditor',
+    'hooks/security/security-scanner',
+    'hooks/security/secret-scanner',
+    'hooks/security/file-protection',
+    'hooks/security/dangerous-command-blocker',
+    'skills/development/clean-code',
+    'skills/development/code-reviewer',
+    'agents/development-tools/test-engineer',
+    'commands/testing/generate-tests',
+    'commands/utilities/refactor-code',
+    'hooks/development-tools/lint-on-save',
+    'skills/development/senior-fullstack',
+    'skills/development/typescript-pro',
+    'skills/web-development/react-best-practices',
+    'skills/development/webapp-testing',
+    'skills/ai-research/context7-auto-research',
+    'mcps/browser_automation/playwright-mcp-server',
+    'skills/development/senior-backend',
+    'skills/development/senior-architect',
+    'agents/database/database-architect',
+    'mcps/database/postgresql-integration',
+    'commands/documentation/create-architecture-documentation',
+    'commands/documentation/generate-api-documentation',
+    'skills/development/senior-prompt-engineer',
+    'agents/data-ai/ai-engineer',
+    'skills/development/skill-creator',
+    'mcps/integration/memory-integration',
+    'agents/development-tools/context-manager',
+    'skills/productivity/humanizer',
+    'skills/business-marketing/copywriting',
+    'skills/business-marketing/seo-optimizer',
+    'skills/business-marketing/content-research-writer',
+    'commands/documentation/update-docs',
+    'agents/devops-infrastructure/devops-engineer',
+    'mcps/integration/github-integration',
+    'skills/development/git-commit-helper',
+    'hooks/git-workflow/smart-commit',
+    'commands/deployment/add-changelog',
+    'skills/productivity/debugger',
+    'agents/development-tools/error-detective',
+    'skills/development/brainstorming',
+    'mcps/devtools/chrome-devtools',
+  ]);
+
+  const collectionItemsMap = {};
+  for (const item of allItemsFlat) {
+    if (COLLECTION_ITEM_IDS.has(item.id)) {
+      collectionItemsMap[item.id] = {
+        id: item.id,
+        slug: item.slug,
+        name: item.name,
+        type: item.type,
+        category: item.category,
+        description: item.description.slice(0, 180),
+        antigravityKind: item.antigravityKind,
+        workspacePath: item.workspacePath,
+        globalPath: item.globalPath,
+        rawUrl: item.rawUrl,
+        githubUrl: item.githubUrl,
+      };
+    }
+  }
+
+  fs.writeFileSync(
+    path.join(APP_ROOT, 'src', 'data', 'catalog-stats.json'),
+    JSON.stringify(
+      {
+        totalUniqueCategories,
+        aiSummariesCount,
+        topCategories: topCategories14,
+        formats: Object.entries(formatCounts)
+          .sort((a, b) => b[1] - a[1])
+          .map(([kind, count]) => ({ kind, count })),
+        licenses: Object.entries(licenseCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8)
+          .map(([name, count]) => ({ name, count })),
+        collectionItems: collectionItemsMap,
+      },
+      null,
+      2,
+    ),
+  );
 
   const syncedAt = new Date().toISOString();
   const manifest = {
@@ -636,6 +756,8 @@ async function main() {
     ...TYPES.map(
       (t) => `- [${typeTitles[t]} (${counts[t] || 0})](${SITE_ORIGIN}/${t}): Browse all ${counts[t] || 0} Antigravity ${typeTitles[t].toLowerCase()}.`,
     ),
+    `- [Curated Collections](${SITE_ORIGIN}/collections): Harmonious multi-skill workflow stacks installable in one script.`,
+    `- [Registry Statistics](${SITE_ORIGIN}/stats): Live anonymous usage telemetry and complete catalog breakdown.`,
     `- [Complete Component Directory (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt): Full markdown index of all ${totalComponents} components with direct URLs and descriptions.`,
     '',
     '## Popular Antigravity Skills',
@@ -700,6 +822,8 @@ async function main() {
   const sitemapEntries = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'daily' },
     ...TYPES.map((t) => ({ loc: `${SITE_ORIGIN}/${t}`, priority: '0.9', changefreq: 'daily' })),
+    { loc: `${SITE_ORIGIN}/collections`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/stats`, priority: '0.7', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/licenses`, priority: '0.4', changefreq: 'monthly' },
   ];
   const seenSitemapLocs = new Set(sitemapEntries.map((e) => e.loc));

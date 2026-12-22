@@ -2,11 +2,11 @@ import type { APIRoute } from 'astro';
 import { HOME_TAB_ORDER } from '../../data/typeMeta';
 import {
   COMPONENTS_BY_TYPE,
-  COLLECTIONS,
   FEATURED_SPOTLIGHT_IDS,
   RECENT_FORK_IDS,
   getComponentById,
 } from '../../data/catalog';
+import { CURATED_COLLECTIONS } from '../../data/collections';
 import { SITE_CONFIG } from '../../config/site';
 import type { CatalogComponent } from '../../data/antigravity';
 
@@ -43,16 +43,17 @@ export const GET: APIRoute = () => {
     .filter((c): c is CatalogComponent => Boolean(c))
     .map(toLightItem);
 
-  const collections = COLLECTIONS.map((col) => ({
+  const collections = CURATED_COLLECTIONS.slice(0, 3).map((col) => ({
     slug: col.slug,
     title: col.title,
+    focus: col.focus,
     description: col.description,
     commandPreview: col.commandPreview,
     componentIds: col.componentIds,
-    items: col.componentIds
-      .map((id) => getComponentById(id))
-      .filter((c): c is CatalogComponent => Boolean(c))
-      .map(toLightItem),
+    items: col.items.map((item) => ({
+      ...item,
+      downloads: 0,
+    })),
   }));
 
   return new Response(

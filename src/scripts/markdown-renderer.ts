@@ -72,7 +72,7 @@ function renderInline(text: string): string {
 
   // Links [label](url)
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label: string, url: string) => {
-    const safe = sanitizeHref(url);
+    const safe = sanitizeHref(url.replace(/&amp;/g, '&'));
     if (!safe) return label;
     const isExternal = /^https?:\/\//i.test(safe);
     return isExternal

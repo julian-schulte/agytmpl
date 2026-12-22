@@ -69,10 +69,18 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
         </a>
       );
     })}
+    <a
+      href={TYPE_META.skills.href.replace(/\/skills$/, '/collections')}
+      class="shrink-0 px-3.5 py-1.5 rounded-full font-ui-mono text-[12px] font-bold border transition-colors whitespace-nowrap bg-[var(--color-surface-2)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+    >
+      Collections
+    </a>
   </nav>
 
   <!-- Main Catalog Container -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
+    <slot name="before-filters" />
+
     <!-- Filter Controls Bar -->
     <div class="flex flex-wrap items-center gap-2.5 mb-5 sm:mb-6">
       <div class="hidden sm:block relative flex-1 min-w-[120px] max-w-md">

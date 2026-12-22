@@ -137,7 +137,9 @@ interface HomePayload {
       '<ul class="flex flex-wrap gap-1.5 list-none p-0 m-0">' +
       pills +
       '</ul>' +
-      '<button type="button" data-collection-copy="' +
+      '<button type="button" data-collection-slug="' +
+      escapeHtml(col.slug) +
+      '" data-collection-copy="' +
       escapeHtml(col.componentIds.join(',')) +
       '" aria-label="Copy the Antigravity install script for ' +
       escapeHtml(col.title) +
@@ -226,145 +228,6 @@ interface HomePayload {
   }
 
   loadHomeShelves();
-
-  // Official Featured Plugin: AGYTMPL Skill Advisor (1-click install scripts & Open in Antigravity)
-  (function initAdvisorPluginCard() {
-    const codeEl = document.getElementById('advisor-install-code');
-    const copyBtn = document.getElementById('advisor-copy-btn');
-    const previewToggle = document.getElementById('advisor-preview-toggle');
-    const previewPanel = document.getElementById('advisor-preview-panel');
-    const openAgyBtn = document.getElementById('advisor-open-agy-btn') as HTMLAnchorElement | null;
-    if (!codeEl || !copyBtn) return;
-
-    let advScope: 'global' | 'workspace' = 'global';
-    let advShell: 'macos' | 'powershell' | 'bash' = detectDefaultShell();
-    const pluginBaseUrl =
-      window.location.hostname.toLowerCase() === 'staging.ryzone.de'
-        ? 'https://staging.ryzone.de/agytmpl/plugins/agytmpl-advisor'
-        : 'https://agytmpl.ryzone.de/plugins/agytmpl-advisor';
-
-    function buildAdvisorScript(scope: 'global' | 'workspace', shell: 'macos' | 'powershell' | 'bash'): string {
-      if (shell === 'powershell') {
-        const root =
-          scope === 'global'
-            ? '$HOME\\.gemini\\config\\plugins\\agytmpl-advisor'
-            : '.agents\\plugins\\agytmpl-advisor';
-        return [
-          '# AGYTMPL Skill Advisor Plugin for Antigravity (Windows PowerShell)',
-          `$base = "${root}"`,
-          'New-Item -ItemType Directory -Force -Path "$base\\rules", "$base\\skills\\agytmpl-advisor" | Out-Null',
-          `Invoke-WebRequest -UseBasicParsing "${pluginBaseUrl}/plugin.json" -OutFile "$base\\plugin.json"`,
-          `Invoke-WebRequest -UseBasicParsing "${pluginBaseUrl}/rules/AGENTS.md" -OutFile "$base\\rules\\AGENTS.md"`,
-          `Invoke-WebRequest -UseBasicParsing "${pluginBaseUrl}/skills/agytmpl-advisor/SKILL.md" -OutFile "$base\\skills\\agytmpl-advisor\\SKILL.md"`,
-          'Write-Host "Installed agytmpl-advisor plugin -> $base" -ForegroundColor Green',
-        ].join('\n');
-      }
-
-      const root =
-        scope === 'global'
-          ? '$HOME/.gemini/config/plugins/agytmpl-advisor'
-          : '.agents/plugins/agytmpl-advisor';
-      const header =
-        shell === 'macos'
-          ? '# AGYTMPL Skill Advisor Plugin for Antigravity (macOS Zsh)'
-          : '# AGYTMPL Skill Advisor Plugin for Antigravity (Linux Bash)';
-      const doneLine =
-        shell === 'macos'
-          ? 'print -P "%F{green}✓ Installed agytmpl-advisor plugin -> $base%f"'
-          : 'echo "✓ Installed agytmpl-advisor plugin -> $base"';
-
-      return [
-        header,
-        `base="${root}"`,
-        'mkdir -p "$base/rules" "$base/skills/agytmpl-advisor"',
-        `curl -fsSL "${pluginBaseUrl}/plugin.json" -o "$base/plugin.json"`,
-        `curl -fsSL "${pluginBaseUrl}/rules/AGENTS.md" -o "$base/rules/AGENTS.md"`,
-        `curl -fsSL "${pluginBaseUrl}/skills/agytmpl-advisor/SKILL.md" -o "$base/skills/agytmpl-advisor/SKILL.md"`,
-        doneLine,
-      ].join('\n');
-    }
-
-    function buildAdvisorDeepLink(scope: 'global' | 'workspace'): string {
-      const targetRoot =
-        scope === 'global'
-          ? '~/.gemini/config/plugins/agytmpl-advisor'
-          : '.agents/plugins/agytmpl-advisor';
-      const prompt = [
-        `Install the official "agytmpl-advisor" plugin from AGY TEMPLATES into ${targetRoot}/:`,
-        `- ${pluginBaseUrl}/plugin.json -> ${targetRoot}/plugin.json`,
-        `- ${pluginBaseUrl}/rules/AGENTS.md -> ${targetRoot}/rules/AGENTS.md`,
-        `- ${pluginBaseUrl}/skills/agytmpl-advisor/SKILL.md -> ${targetRoot}/skills/agytmpl-advisor/SKILL.md`,
-        'Fetch and inspect all 3 files first, summarize what the plugin does, and ask for my confirmation before writing them.',
-      ].join('\n');
-      return `antigravity://open?prompt=${encodeURIComponent(prompt)}`;
-    }
-
-    function syncAdvisorUi() {
-      if (codeEl) codeEl.textContent = buildAdvisorScript(advScope, advShell);
-      if (openAgyBtn) openAgyBtn.href = buildAdvisorDeepLink(advScope);
-
-      document.querySelectorAll('.adv-scope-btn').forEach((b) => {
-        const on = b.getAttribute('data-adv-scope') === advScope;
-        b.className =
-          'adv-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer ' +
-          (on
-            ? 'bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs'
-            : 'text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]');
-      });
-
-      document.querySelectorAll('.adv-shell-btn').forEach((b) => {
-        const on = b.getAttribute('data-adv-shell') === advShell;
-        b.className =
-          'adv-shell-btn px-2.5 py-1 rounded-lg border font-semibold transition-colors cursor-pointer ' +
-          (on
-            ? 'border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)]'
-            : 'border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]');
-      });
-    }
-
-    document.querySelectorAll('.adv-scope-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        advScope = (btn.getAttribute('data-adv-scope') as 'global' | 'workspace') || 'global';
-        syncAdvisorUi();
-      });
-    });
-
-    document.querySelectorAll('.adv-shell-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        advShell = (btn.getAttribute('data-adv-shell') as 'macos' | 'powershell' | 'bash') || 'macos';
-        syncAdvisorUi();
-      });
-    });
-
-    previewToggle?.addEventListener('click', () => {
-      if (!previewPanel) return;
-      const nextOpen = previewPanel.dataset.open !== 'true';
-      previewPanel.dataset.open = nextOpen ? 'true' : 'false';
-      previewPanel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
-      previewToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-    });
-
-    const copyLabel = document.getElementById('advisor-copy-label');
-    let copyResetTimer = 0;
-    copyBtn.addEventListener('click', () => {
-      const script = buildAdvisorScript(advScope, advShell);
-      const label = getShellLabel(advShell);
-      if (window.__agyTemplates?.copyText) {
-        window.__agyTemplates.copyText(script, `Copied agytmpl-advisor install script (${label})`);
-      } else {
-        navigator.clipboard?.writeText(script).catch(() => {});
-      }
-      if (copyLabel) {
-        copyLabel.textContent = 'Copied!';
-        window.clearTimeout(copyResetTimer);
-        copyResetTimer = window.setTimeout(() => {
-          copyLabel.textContent = 'Copy Script';
-        }, 1600);
-      }
-    });
-
-    syncAdvisorUi();
-  })();
 
   // Animated RYZONE Count-Up for Hero Telemetry Counters
   const prefersReducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);

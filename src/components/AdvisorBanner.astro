@@ -1,0 +1,144 @@
+---
+import { withBase } from '../config/site';
+
+interface Props {
+  headingId?: string;
+  sectionId?: string;
+  compact?: boolean;
+}
+
+const {
+  headingId = 'advisor-banner-heading',
+  sectionId = 'advisor-plugin',
+  compact = false,
+} = Astro.props;
+---
+
+<section id={sectionId} aria-labelledby={headingId} class={compact ? 'mb-6' : ''}>
+  <div
+    data-advisor-banner="true"
+    class="ry-advisor-card relative rounded-2xl border ry-glass px-5 py-5 sm:px-6 sm:py-5 overflow-hidden"
+  >
+    <div class="ry-advisor-glow" aria-hidden="true"></div>
+
+    <div class="relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+        <!-- Left: Icon + Title + Simple Clear Pitch -->
+        <div class="flex items-center gap-4 min-w-0">
+          <span class="w-11 h-11 rounded-xl border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] flex items-center justify-center shrink-0 shadow-[0_0_20px_var(--ry-green-glow)]">
+            <img
+              src={withBase('/brand/agy-ryzone-logo.svg')}
+              alt=""
+              width="26"
+              height="26"
+              class="w-6.5 h-6.5 object-contain"
+            />
+          </span>
+          <div class="min-w-0">
+            <h2
+              id={headingId}
+              class="font-display text-[26px] sm:text-[28px] leading-none font-bold uppercase text-[var(--color-text-primary)] tracking-wide pt-0.5"
+            >
+              AGYTMPL Skill Advisor
+            </h2>
+            <p class="mt-1.5 text-[13.5px] leading-snug text-[var(--color-text-secondary)]">
+              Auto-checks for matching templates before bigger tasks and suggests the best ones with pros &amp; cons.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Unified 3-Button Action Group -->
+        <div class="ry-action-group md:shrink-0">
+          <a
+            data-adv-open-agy
+            href="antigravity://open"
+            class="ry-action-brand"
+            title="Install the AGYTMPL Skill Advisor plugin via the Antigravity desktop app"
+          >
+            <img
+              src={withBase('/brand/open_dark_32.svg')}
+              alt="Open in Antigravity"
+              width="168"
+              height="32"
+              class="agy-open-btn-dark h-8 w-auto block"
+            />
+            <img
+              src={withBase('/brand/open_light_32.svg')}
+              alt="Open in Antigravity"
+              width="168"
+              height="32"
+              class="agy-open-btn-light h-8 w-auto"
+            />
+          </a>
+
+          <button
+            type="button"
+            data-adv-copy
+            class="ry-action-btn ry-action-btn--primary"
+          >
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span data-adv-copy-label>Copy Script</span>
+          </button>
+
+          <button
+            type="button"
+            data-adv-toggle
+            aria-expanded="false"
+            class="ry-action-btn ry-action-btn--secondary"
+          >
+            <span>Options</span>
+            <svg class="ry-action-chevron" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Install Options, Script Preview & Files -->
+      <div data-adv-panel class="ry-options-wrap" data-open="false" aria-hidden="true">
+        <div class="ry-options-inner">
+          <div class="mt-4 pt-4 border-t border-[var(--color-border)]/70 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-ui-mono text-[11.5px]">
+              <div class="inline-flex items-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-0.5">
+                <button type="button" data-adv-scope="global" class="adv-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs">
+                  Global
+                </button>
+                <button type="button" data-adv-scope="workspace" class="adv-scope-btn px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--color-text-tertiary)]">
+                  Workspace
+                </button>
+              </div>
+
+              <div class="inline-flex flex-wrap items-center gap-1">
+                <button type="button" data-adv-shell="macos" class="adv-shell-btn px-2.5 py-1 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+                  macOS
+                </button>
+                <button type="button" data-adv-shell="powershell" class="adv-shell-btn px-2.5 py-1 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+                  Windows
+                </button>
+                <button type="button" data-adv-shell="bash" class="adv-shell-btn px-2.5 py-1 rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] cursor-pointer">
+                  Linux
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-0)] overflow-hidden">
+              <pre data-adv-code class="p-3.5 text-[11.5px] font-ui-mono leading-relaxed text-[var(--color-text-primary)] overflow-x-auto max-h-[28vh] whitespace-pre"></pre>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">
+              <span>Files:</span>
+              <a href={withBase('/plugins/agytmpl-advisor/plugin.json')} target="_blank" rel="noopener noreferrer" class="text-[var(--ry-green)] hover:underline">plugin.json ↗</a>
+              <a href={withBase('/plugins/agytmpl-advisor/rules/AGENTS.md')} target="_blank" rel="noopener noreferrer" class="text-[var(--ry-green)] hover:underline">rules/AGENTS.md ↗</a>
+              <a href={withBase('/plugins/agytmpl-advisor/skills/agytmpl-advisor/SKILL.md')} target="_blank" rel="noopener noreferrer" class="text-[var(--ry-green)] hover:underline">SKILL.md ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/advisor-banner.ts"></script>

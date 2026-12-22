@@ -12,6 +12,7 @@ import {
   type InstallScope,
   type ShellKind,
 } from './component-utils';
+import { trackTelemetry } from './telemetry';
 
 export type { ClientCatalogItem };
 
@@ -663,6 +664,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
         btn.textContent = prevText;
       }
     });
+    trackTelemetry({ event: 'copy_script', id: state.stack[0], type: state.stack[0]?.split('/')[0] });
   });
 
   document.getElementById('download-stack-script-btn')?.addEventListener('click', async (ev) => {
@@ -681,6 +683,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       if (script) {
         const ext = getShellFileExt(state.stackShell);
         downloadFile('install-antigravity-stack.' + ext, script);
+        trackTelemetry({ event: 'download', id: state.stack[0], type: state.stack[0]?.split('/')[0] });
       }
     } finally {
       if (btn) {
@@ -768,6 +771,7 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
           return buildSingleInstall(qcomp, state.stackScope, shell);
         });
         copyAsyncText(scriptPromise, 'Copied ' + shellName + ' install command');
+        trackTelemetry({ event: 'copy_script', id: qid, type: qid.split('/')[0] });
       }
       return;
     }
@@ -802,11 +806,15 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       copyCollection.disabled = true;
 
       const scriptPromise = buildStackInstallScript(colIds, state.stackScope, shell);
+      const colSlug = copyCollection.getAttribute('data-collection-slug') || '';
       copyAsyncText(
         scriptPromise,
         'Copied ' + shellLabel + ' bundle (' + colIds.length + ' components)',
       )
         .then((ok) => {
+          if (ok) {
+            trackTelemetry({ event: 'collection_copy', id: colSlug || colIds[0], type: 'collections' });
+          }
           if (labelEl) {
             labelEl.textContent = ok ? 'Copied!' : 'Copy';
             if (ok) {
@@ -899,6 +907,13 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
   };
 
   updateStackBadges();
+
+  // Privacy-first anonymous page view counter (component pages track component_view directly)
+  if (!document.getElementById('comp-main-body')) {
+    const seg = window.location.pathname.replace(BASE, '').replace(/^\/+|\/+$/g, '').split('/')[0] || '';
+    const pageType = ALLOWED_TYPES.has(seg) || seg === 'collections' ? seg : undefined;
+    trackTelemetry({ event: 'page_view', type: pageType });
+  }
 
   // Sticky header depth + Scroll Reveal
   const mainScroller = document.getElementById('main-content');
