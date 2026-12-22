@@ -122,21 +122,8 @@ function renderTable(lines: string[]): string {
 }
 
 export function renderStyledMarkdown(raw: string): string {
-  const { meta, body } = parseFrontmatter(raw);
+  const { body } = parseFrontmatter(raw);
   const blocks: string[] = [];
-
-  // Render clean YAML frontmatter bar if present
-  const metaKeys = Object.keys(meta).filter((k) => meta[k] && k !== 'description');
-  if (metaKeys.length > 0) {
-    const pills = metaKeys
-      .slice(0, 6)
-      .map(
-        (k) =>
-          `<span class="agy-fm-chip"><span class="agy-fm-key">${escapeHtml(k)}:</span> <span class="agy-fm-val">${escapeHtml(meta[k])}</span></span>`,
-      )
-      .join('');
-    blocks.push(`<div class="agy-fm-bar">${pills}</div>`);
-  }
 
   const lines = body.split('\n');
   let i = 0;

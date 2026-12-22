@@ -24,7 +24,7 @@ import {
 } from './skill-summary';
 import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
 
-type ReadMode = 'rendered' | 'raw' | 'license';
+type ReadMode = 'rendered' | 'summary' | 'raw' | 'license';
 
 interface RepoLicense {
   filename: string;
@@ -516,37 +516,23 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
   function syncStackButton() {
     if (!activeComp) return;
     const btn = document.getElementById('comp-stack-toggle');
+    const label = document.getElementById('comp-stack-label');
     if (!btn) return;
     const inStack = window.__agyTemplates?.isInStack(activeComp.id) ?? false;
-    btn.textContent = inStack ? '✓ In Stack' : '+ Add to Stack';
+    btn.dataset.active = inStack ? 'true' : 'false';
+    if (label) label.textContent = inStack ? 'In Stack' : 'Add to Stack';
   }
 
   function renderSummaryAndHeroMeta(comp: ClientCatalogItem) {
     const summary = generateWQuestionsSummary(comp, comp.fileContent, preGeneratedSummary);
 
     const descEl = document.getElementById('comp-desc');
-    const heroTagsEl = document.getElementById('comp-hero-tags');
     const outcomeEl = document.getElementById('comp-w-outcome');
     const useCasesEl = document.getElementById('comp-w-usecases');
     const requirementsEl = document.getElementById('comp-w-requirements');
     const workflowEl = document.getElementById('comp-w-workflow');
 
     if (descEl) descEl.textContent = summary.shortDescription;
-
-    if (heroTagsEl) {
-      heroTagsEl.innerHTML = summary.tags
-        .map((t) => {
-          const cls =
-            t.tone === 'accent'
-              ? 'border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)]'
-              : t.tone === 'tool'
-                ? 'border-[var(--color-border-strong)] bg-[var(--color-surface-2)] text-[var(--color-text-primary)]'
-                : 'border-[var(--color-border)] bg-[var(--color-surface-1)] text-[var(--color-text-secondary)]';
-          return `<span class="px-2.5 py-0.5 rounded-full border font-ui-mono text-[11px] font-medium ${cls}">${escapeHtml(t.label)}</span>`;
-        })
-        .join('');
-    }
-
     if (outcomeEl) outcomeEl.innerHTML = renderWAnswerHtml(summary.outcome);
     if (useCasesEl) useCasesEl.innerHTML = renderWAnswerHtml(summary.useCases);
     if (requirementsEl) requirementsEl.innerHTML = renderWAnswerHtml(summary.requirements);
@@ -588,14 +574,16 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
 
   function renderReadView(comp: ClientCatalogItem) {
     const renderedEl = document.getElementById('comp-rendered-view');
+    const summaryWrap = document.getElementById('comp-summary-view');
     const rawWrap = document.getElementById('comp-raw-view');
     const rawCode = document.getElementById('comp-raw-code');
     const licenseWrap = document.getElementById('comp-license-view');
     const licenseFilenameEl = document.getElementById('comp-license-filename');
     const licenseGhLink = document.getElementById('comp-license-gh-link') as HTMLAnchorElement | null;
     const licenseCodeEl = document.getElementById('comp-license-code');
-    const copyFileBtn = document.getElementById('comp-copy-file-btn');
-    const dlFileBtn = document.getElementById('comp-download-file-btn');
+    const readerActions = document.getElementById('comp-reader-actions');
+    const copyFileLabel = document.getElementById('comp-copy-file-label');
+    const dlFileLabel = document.getElementById('comp-download-file-label');
     const content = ensureFallbackContent(comp);
 
     if (activeReadMode === 'license' && !activeLicense) {
@@ -617,26 +605,25 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     }
 
     if (renderedEl) renderedEl.classList.toggle('hidden', activeReadMode !== 'rendered');
+    if (summaryWrap) summaryWrap.classList.toggle('hidden', activeReadMode !== 'summary');
     if (rawWrap) rawWrap.classList.toggle('hidden', activeReadMode !== 'raw');
     if (licenseWrap) licenseWrap.classList.toggle('hidden', activeReadMode !== 'license' || !activeLicense);
+    if (readerActions) readerActions.classList.toggle('hidden', activeReadMode === 'summary');
 
-    if (copyFileBtn) {
-      copyFileBtn.textContent = activeReadMode === 'license' ? 'Copy License' : 'Copy File';
+    if (copyFileLabel) {
+      copyFileLabel.textContent = activeReadMode === 'license' ? 'Copy License' : 'Copy';
     }
-    if (dlFileBtn) {
-      dlFileBtn.textContent = activeReadMode === 'license' ? 'Download License' : 'Download File';
+    if (dlFileLabel) {
+      dlFileLabel.textContent = activeReadMode === 'license' ? 'Download License' : 'Download';
     }
 
     document.querySelectorAll('.cp-read-btn').forEach((b) => {
       const mode = b.getAttribute('data-cp-read');
       const hideLicense = mode === 'license' && !activeLicense;
       const on = mode === activeReadMode;
-      b.className =
-        'cp-read-btn px-2.5 py-1 rounded-md font-medium cursor-pointer ' +
-        (hideLicense ? 'hidden ' : '') +
-        (on
-          ? 'bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs'
-          : 'text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]');
+      b.classList.toggle('hidden', hideLicense);
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
   }
 
@@ -678,6 +665,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
   function renderAuthorBadge(comp: ClientCatalogItem) {
     const authorLink = document.getElementById('comp-author-link') as HTMLAnchorElement | null;
     const authorName = document.getElementById('comp-author-name');
+    const authorSep = document.getElementById('comp-author-sep');
     if (!authorLink || !authorName) return;
 
     const explicit = getExplicitAuthorName(comp, comp.fileContent);
@@ -693,6 +681,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     if (!info) {
       authorLink.classList.add('hidden');
       authorLink.classList.remove('inline-flex');
+      authorSep?.classList.add('hidden');
       return;
     }
 
@@ -701,6 +690,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     authorName.textContent = info.name;
     authorLink.classList.remove('hidden');
     authorLink.classList.add('inline-flex');
+    authorSep?.classList.remove('hidden');
   }
 
   function updateComponentSeoMeta(comp: ClientCatalogItem) {
@@ -775,12 +765,16 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     const backLabel = document.getElementById('comp-back-label');
     const iconBox = document.getElementById('comp-type-icon');
     const titleEl = document.getElementById('comp-title');
+    const metaCategory = document.getElementById('comp-meta-category');
+    const metaKind = document.getElementById('comp-meta-kind');
     const ghLink = document.getElementById('comp-github-link') as HTMLAnchorElement | null;
 
     if (backLink) backLink.href = `${basePrefix}/${comp.type}`;
-    if (backLabel) backLabel.textContent = `Back to ${typeLabel}`;
-    if (iconBox) iconBox.innerHTML = renderTypeIconSvg(comp.type, 28);
+    if (backLabel) backLabel.textContent = typeLabel;
+    if (iconBox) iconBox.innerHTML = renderTypeIconSvg(comp.type, 26);
     if (titleEl) titleEl.textContent = displayName;
+    if (metaCategory) metaCategory.textContent = comp.category;
+    if (metaKind) metaKind.textContent = comp.antigravityKind;
     if (ghLink) ghLink.href = sanitizeGithubUrl(comp.githubUrl);
 
     renderAuthorBadge(comp);
@@ -880,22 +874,6 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     }
   }
 
-  // Smooth AI Summary Accordion Toggle (Green "Get AI Summary" button)
-  const summaryCard = document.getElementById('comp-summary-card');
-  const summaryToggle = document.getElementById('comp-summary-toggle');
-  const summaryLabel = document.getElementById('comp-summary-btn-label');
-  const summaryPanel = document.getElementById('comp-summary-panel');
-  summaryToggle?.addEventListener('click', () => {
-    if (!summaryCard || !summaryToggle || !summaryPanel) return;
-    const nextOpen = summaryCard.dataset.open !== 'true';
-    summaryCard.dataset.open = nextOpen ? 'true' : 'false';
-    summaryToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-    summaryPanel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
-    if (summaryLabel) {
-      summaryLabel.textContent = nextOpen ? 'Hide AI Summary' : 'Get AI Summary';
-    }
-  });
-
   // Interactive event handlers
   document.addEventListener('click', (e) => {
     const target = e.target;
@@ -938,6 +916,8 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     }
   });
 
+  const shareLabel = document.getElementById('comp-share-label');
+  let shareResetTimer = 0;
   document.getElementById('comp-share-btn')?.addEventListener('click', async () => {
     if (!activeComp) return;
     const shareUrl = getCanonicalShareUrl(activeComp.type, activeComp.slug, basePrefix);
@@ -954,13 +934,14 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
         // user cancelled or unsupported -> fall back to copy
       }
     }
-    copyText(shareUrl, 'Share link copied to clipboard');
-  });
-
-  document.getElementById('comp-copy-link-btn')?.addEventListener('click', () => {
-    if (!activeComp) return;
-    const shareUrl = getCanonicalShareUrl(activeComp.type, activeComp.slug, basePrefix);
-    copyText(shareUrl, 'Direct link copied');
+    copyText(shareUrl, 'Link copied to clipboard');
+    if (shareLabel) {
+      shareLabel.textContent = 'Link copied!';
+      window.clearTimeout(shareResetTimer);
+      shareResetTimer = window.setTimeout(() => {
+        shareLabel.textContent = 'Share';
+      }, 1600);
+    }
   });
 
   document.getElementById('comp-stack-toggle')?.addEventListener('click', () => {
@@ -1002,13 +983,23 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     downloadFile(`install-${activeComp.slug}.${ext}`, cmd);
   });
 
+  const copyFileLabelEl = document.getElementById('comp-copy-file-label');
+  let copyFileResetTimer = 0;
   document.getElementById('comp-copy-file-btn')?.addEventListener('click', () => {
     if (!activeComp) return;
-    if (activeReadMode === 'license' && activeLicense) {
+    const isLic = activeReadMode === 'license' && activeLicense;
+    if (isLic && activeLicense) {
       copyText(activeLicense.content, `Copied ${activeLicense.filename}`);
-      return;
+    } else {
+      copyText(ensureFallbackContent(activeComp), `Copied ${activeComp.antigravityKind}`);
     }
-    copyText(ensureFallbackContent(activeComp), `Copied ${activeComp.antigravityKind}`);
+    if (copyFileLabelEl) {
+      copyFileLabelEl.textContent = 'Copied!';
+      window.clearTimeout(copyFileResetTimer);
+      copyFileResetTimer = window.setTimeout(() => {
+        copyFileLabelEl.textContent = activeReadMode === 'license' ? 'Copy License' : 'Copy';
+      }, 1400);
+    }
   });
 
   document.getElementById('comp-download-file-btn')?.addEventListener('click', () => {
