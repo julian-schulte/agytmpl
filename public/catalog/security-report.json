@@ -1,0 +1,29 @@
+{
+  "enabled": true,
+  "scanner": "NVIDIA SkillSpector",
+  "version": "2.14.0",
+  "mode": "static (--no-llm)",
+  "policy": "strict",
+  "scannedAt": "2026-12-26T19:55:30.264306Z",
+  "totalScanned": 2175,
+  "passed": 1949,
+  "cleanZeroFindings": 1573,
+  "passedWithLowFindings": 376,
+  "blocked": 226,
+  "blockedByReason": {
+    "doNotInstall": 51,
+    "mediumRisk": 175,
+    "scanError": 0,
+    "unscanned": 0
+  },
+  "blockedByType": {
+    "skills": 115,
+    "agents": 16,
+    "commands": 20,
+    "settings": 7,
+    "hooks": 34,
+    "mcps": 2,
+    "mods": 30,
+    "plugins": 2
+  }
+}

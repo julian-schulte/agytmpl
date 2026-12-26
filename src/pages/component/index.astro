@@ -123,9 +123,32 @@ import { SITE_CONFIG, withBase } from '../../config/site';
             ></div>
 
             <div class="min-w-0 flex-1">
-              <h1 id="comp-title" class="font-display text-[38px] sm:text-[48px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.88] break-words">
-                Loading...
-              </h1>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <h1 id="comp-title" class="font-display text-[38px] sm:text-[48px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.88] break-words">
+                  Loading...
+                </h1>
+
+                <!-- Green SkillSpector Verified Checkmark (0 findings) with Hover/Focus Explanation -->
+                <span id="comp-sp-clean" class="hidden sp-tip-wrap">
+                  <a
+                    href={withBase('/security')}
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-ui-mono text-[11px] font-semibold hover:bg-[var(--ry-green)] hover:text-[var(--ry-ink-on-green)] transition-colors"
+                    aria-describedby="comp-sp-clean-tip"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                    <span>Verified · 0 Findings</span>
+                  </a>
+                  <span id="comp-sp-clean-tip" role="tooltip" class="sp-tip-box">
+                    <strong class="block text-[var(--ry-green)] font-ui-mono text-[11.5px] mb-1">NVIDIA SkillSpector · Score 0/100</strong>
+                    <span class="block text-[12px] leading-relaxed text-[var(--color-text-secondary)]">
+                      Scanned across 71 security patterns in 17 categories (prompt injection, data exfiltration, AST, YARA, supply chain) with 0 findings. Click to view our strict security policy.
+                    </span>
+                  </span>
+                </span>
+              </div>
 
               <!-- Clean Typographic Metadata Line (Zero Pill Spam) -->
               <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[var(--color-text-tertiary)]">
@@ -149,6 +172,59 @@ import { SITE_CONFIG, withBase } from '../../config/site';
           </div>
 
           <p id="comp-desc" class="text-[14.5px] sm:text-[15.5px] text-[var(--color-text-secondary)] leading-relaxed max-w-3xl"></p>
+
+          <!-- Prominent Transparent SkillSpector Findings Notice (shown whenever issueCount > 0) -->
+          <div
+            id="comp-sp-notice"
+            class="hidden rounded-xl border border-amber-400/35 bg-amber-400/8 px-4 py-3.5 space-y-2.5"
+            role="region"
+            aria-label="NVIDIA SkillSpector security notice"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-300 shrink-0 mt-0.5" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <div class="min-w-0">
+                  <div id="comp-sp-notice-title" class="text-[13px] font-semibold text-amber-200">
+                    NVIDIA SkillSpector noticed minor static findings
+                  </div>
+                  <p class="text-[12px] text-[var(--color-text-secondary)] leading-relaxed mt-0.5">
+                    Passed our Strict Gate (no Medium, High, or Critical risks). Shown transparently so you can inspect every static hit before installing.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  id="comp-sp-findings-toggle"
+                  aria-expanded="false"
+                  aria-controls="comp-sp-findings-panel"
+                  class="ry-action-btn ry-action-btn--secondary"
+                >
+                  <span id="comp-sp-findings-btn-label">Inspect findings</span>
+                  <svg class="ry-action-chevron" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+                <a
+                  href={withBase('/security')}
+                  class="font-ui-mono text-[11.5px] text-amber-200 hover:underline whitespace-nowrap"
+                >
+                  Policy →
+                </a>
+              </div>
+            </div>
+
+            <div id="comp-sp-findings-panel" class="ry-options-wrap" data-open="false" aria-hidden="true">
+              <div class="ry-options-inner">
+                <ul id="comp-sp-findings-list" class="pt-2.5 border-t border-amber-400/20 space-y-2 list-none p-0 m-0"></ul>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Integrated Install Bar (Primary CTA) -->

@@ -4,12 +4,13 @@
   "version": "1.2.0",
   "private": true,
   "scripts": {
+    "scan:security": "uv run --python 3.13 --with skillspector python scripts/scan-with-skillspector.py",
     "sync": "node scripts/sync-from-github.mjs",
     "sync:check": "node scripts/sync-from-github.mjs --if-changed",
     "sync:summaries": "node scripts/generate-ai-summaries.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "build:ryzone": "node scripts/sync-from-github.mjs && astro build",
+    "build:ryzone": "npm run scan:security && node scripts/sync-from-github.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

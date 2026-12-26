@@ -2015,3 +2015,81 @@ html.light .ry-advisor-glow {
     transform: translateX(-50%) scale(1.06);
   }
 }
+
+/* ==========================================================================
+   NVIDIA SkillSpector Badges, Hover Popovers & Catalog Indicators
+   ========================================================================== */
+.sp-tip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sp-tip-box {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  width: min(310px, calc(100vw - 3rem));
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ry-green-border);
+  background: rgba(14, 17, 14, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.85), 0 0 24px -8px var(--ry-green-glow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 180ms var(--ease-expo), visibility 160ms ease;
+}
+
+html.light .sp-tip-box {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 14px 32px -10px rgba(16, 17, 16, 0.22);
+}
+
+.sp-tip-wrap:hover .sp-tip-box,
+.sp-tip-wrap:focus-within .sp-tip-box {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sp-card-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ry-green);
+  flex-shrink: 0;
+  opacity: 0.92;
+  transition: transform 160ms var(--ease-expo), filter 160ms ease;
+}
+
+.sp-card-check:hover {
+  transform: scale(1.14);
+  filter: drop-shadow(0 0 6px var(--ry-green-glow));
+}
+
+.sp-card-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.1);
+  color: #fcd34d;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+html.light .sp-card-note {
+  border-color: rgba(180, 83, 9, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+}

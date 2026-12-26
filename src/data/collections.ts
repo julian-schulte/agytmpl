@@ -40,7 +40,8 @@ const CURATED_COLLECTION_DEFS: CuratedCollectionDef[] = [
     commandPreview: 'install-frontend-ui-craft',
     componentIds: [
       'skills/creative-design/frontend-design',
-      'skills/creative-design/ui-ux-pro-max',
+      'skills/creative-design/web-design-guidelines',
+      'skills/creative-design/accessibility-auditor',
       'skills/creative-design/ui-design-system',
       'skills/development/senior-frontend',
       'agents/development-team/frontend-developer',
@@ -50,17 +51,17 @@ const CURATED_COLLECTION_DEFS: CuratedCollectionDef[] = [
     slug: 'security-hardening',
     title: 'Security Hardening Suite',
     focus: 'Security',
-    harmonyNote: 'Threat review -> audit -> live secret & file-protection guardrails',
+    harmonyNote: 'Threat review -> audit -> file protection, force-push guard & sensitive-file deny rules',
     description:
-      'Combines senior AppSec guidance and an audit specialist with automated PreToolUse hooks that block secrets, sensitive file leaks, and destructive shell commands.',
+      'Combines senior AppSec guidance and an audit specialist with SkillSpector-verified security hooks and permission rules protecting sensitive files and Git history.',
     commandPreview: 'install-security-hardening',
     componentIds: [
       'skills/development/senior-security',
       'agents/security/security-auditor',
       'hooks/security/security-scanner',
-      'hooks/security/secret-scanner',
       'hooks/security/file-protection',
-      'hooks/security/dangerous-command-blocker',
+      'hooks/security/force-push-blocker',
+      'settings/permissions/deny-sensitive-files',
     ],
   },
   {

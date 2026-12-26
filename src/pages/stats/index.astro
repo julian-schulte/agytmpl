@@ -1,6 +1,7 @@
 ---
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
 import { CATALOG_MANIFEST } from '../../data/catalog';
+import catalogStats from '../../data/catalog-stats.json';
 import { CURATED_COLLECTIONS } from '../../data/collections';
 import { withBase } from '../../config/site';
 
@@ -10,6 +11,7 @@ const quality = (manifestAny.quality || {}) as {
   externalResolved?: number;
   unresolvedRawUrls?: number;
 };
+const sec = catalogStats.security;
 const repoStats = (manifestAny.repoStats || {}) as { stars?: number; forks?: number };
 const commitShort = String(manifestAny.sourceCommitShort || '');
 ---
@@ -244,6 +246,20 @@ const commitShort = String(manifestAny.sourceCommitShort || '');
             <dt class="text-[var(--color-text-tertiary)]">GitHub Stars / Forks</dt>
             <dd class="font-ui-mono font-semibold text-[var(--color-text-primary)] tabular-nums">
               {repoStats.stars ?? 0} / {repoStats.forks ?? 0}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--color-border)]/60">
+            <dt class="text-[var(--color-text-tertiary)]">SkillSpector Clean (0 findings)</dt>
+            <dd class="font-ui-mono font-semibold text-[var(--ry-green)] tabular-nums">
+              {sec.cleanZeroFindings.toLocaleString('en-US')}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--color-border)]/60">
+            <dt class="text-[var(--color-text-tertiary)]">SkillSpector Blocked (Strict)</dt>
+            <dd class="font-ui-mono font-semibold text-red-400 tabular-nums">
+              <a href={withBase('/security')} class="hover:underline">
+                {sec.blocked.toLocaleString('en-US')} filtered →
+              </a>
             </dd>
           </div>
           <div class="flex items-center justify-between gap-2 py-1">

@@ -7,7 +7,7 @@
   "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
   "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
   "targetSite": "ryzone.de",
-  "syncedAt": "2026-12-22T11:05:31.324Z",
+  "syncedAt": "2026-12-26T19:56:50.773Z",
   "sourceCommitSha": "ab51299514b05a9f85972951b98f197d4eecfbb8",
   "sourceCommitShort": "ab51299",
   "sourceCommitDate": "2026-12-22T03:13:40Z",
@@ -19,23 +19,52 @@
     "pushedAt": "2026-12-22T10:56:38Z"
   },
   "cronSchedule": "0 2 * * * (Europe/Berlin)",
-  "totalComponents": 2175,
-  "totalUniqueCategories": 107,
+  "totalComponents": 1949,
+  "totalUniqueCategories": 105,
   "counts": {
-    "skills": 1036,
-    "agents": 424,
-    "commands": 288,
-    "settings": 90,
-    "hooks": 66,
-    "mcps": 200,
-    "mods": 54,
-    "plugins": 17
+    "skills": 921,
+    "agents": 408,
+    "commands": 268,
+    "settings": 83,
+    "hooks": 32,
+    "mcps": 198,
+    "mods": 24,
+    "plugins": 15
   },
   "quality": {
     "treeValidated": true,
-    "verifiedRawUrls": 2175,
-    "externalResolved": 136,
+    "verifiedRawUrls": 1949,
+    "externalResolved": 130,
     "unresolvedRawUrls": 0
+  },
+  "security": {
+    "enabled": true,
+    "scanner": "NVIDIA SkillSpector",
+    "version": "2.14.0",
+    "mode": "static (--no-llm)",
+    "policy": "strict",
+    "scannedAt": "2026-12-26T19:55:30.264306Z",
+    "totalScanned": 2175,
+    "passed": 1949,
+    "cleanZeroFindings": 1573,
+    "passedWithLowFindings": 376,
+    "blocked": 226,
+    "blockedByReason": {
+      "doNotInstall": 51,
+      "mediumRisk": 175,
+      "scanError": 0,
+      "unscanned": 0
+    },
+    "blockedByType": {
+      "skills": 115,
+      "agents": 16,
+      "commands": 20,
+      "settings": 7,
+      "hooks": 34,
+      "mcps": 2,
+      "mods": 30,
+      "plugins": 2
+    }
   },
   "endpoints": {
     "manifest": "/catalog/manifest.json",

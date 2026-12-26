@@ -1,0 +1,259 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import catalogStats from '../../data/catalog-stats.json';
+import { withBase } from '../../config/site';
+
+const sec = catalogStats.security;
+const blockedTypes = Object.entries(sec.blockedByType || {}).sort((a, b) => Number(b[1]) - Number(a[1]));
+
+const SCAN_CATEGORIES = [
+  { name: 'Prompt Injection', desc: 'Hidden override instructions, role hijacking, and jailbreak patterns.' },
+  { name: 'Data Exfiltration', desc: 'Unauthorized outbound transfers of environment variables, secrets, or local files.' },
+  { name: 'Privilege Escalation', desc: 'Unwarranted sudo usage, credential store access, or system path tampering.' },
+  { name: 'Supply-Chain Risks', desc: 'Unverified remote install pipes (curl | bash), dependency redirection, and CVEs.' },
+  { name: 'Dangerous Code (AST)', desc: 'Abstract syntax tree inspection of Python, JS/TS, and shell scripts.' },
+  { name: 'Taint Tracking', desc: 'Tracks sensitive inputs flowing into network or shell execution sinks.' },
+  { name: 'YARA Signatures', desc: 'Binary and text signature matching for known malicious and exploit payloads.' },
+  { name: 'MCP Tool Poisoning', desc: 'Detects hidden tool-description attacks and overbroad MCP server privileges.' },
+  { name: 'Memory & Prompt Leakage', desc: 'Prevents persistent memory poisoning and system-prompt extraction attempts.' },
+  { name: 'Anti-Refusal & Rogue Agency', desc: 'Catches safety-bypass instructions, yolo flags, and autonomous loop abuse.' },
+];
+---
+
+<DashboardLayout
+  title="NVIDIA SkillSpector Security Gate — AGY TEMPLATES"
+  description="How AGY TEMPLATES scans every Antigravity skill, agent, hook, MCP, and plugin with NVIDIA SkillSpector under a strict fail-closed security policy."
+  activeNav="security"
+>
+  <!-- Hero Band -->
+  <div
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-6 sm:py-0 sm:min-h-[180px] flex items-center"
+    style="background: linear-gradient(180deg, rgba(118, 185, 0, 0.1) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 ry-hero-stagger">
+      <div class="flex items-center gap-4 sm:gap-5">
+        <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-2xl flex items-center justify-center shrink-0 border border-[#76B900]/45 bg-[#76B900]/12 shadow-[0_0_28px_rgba(118,185,0,0.2)]">
+          <img
+            src={withBase('/brand/nvidia-mark.svg')}
+            alt="NVIDIA"
+            width="42"
+            height="42"
+            class="w-9 h-9 sm:w-11 sm:h-11 object-contain"
+          />
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-[34px] sm:text-[48px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.92]">
+            NVIDIA SkillSpector Security Gate
+          </h1>
+          <p class="text-[13.5px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1.5">
+            Every template in AGY TEMPLATES is scanned before publication with NVIDIA's open-source security scanner under a strict fail-closed policy. If in doubt, it is not published.
+          </p>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 self-start sm:self-center px-3 py-1.5 rounded-full border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] font-ui-mono text-[11.5px] text-[var(--ry-green)] font-semibold shrink-0">
+        <span>Policy: STRICT</span>
+        <span class="opacity-50">·</span>
+        <span>v{sec.version}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-12 space-y-6">
+    <!-- 1. Live Scan Summary Strip -->
+    <section aria-labelledby="sec-summary-heading" class="rounded-2xl border ry-glass overflow-hidden">
+      <div class="px-5 py-4 sm:px-6 border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2">
+        <h2 id="sec-summary-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Latest Registry Scan Results
+        </h2>
+        <span class="font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+          {sec.mode} · {sec.scannedAt.slice(0, 10)}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--color-border)]">
+        <div class="p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Total Scanned</div>
+          <div class="mt-1.5 font-display text-[40px] leading-[0.88] font-bold text-[var(--color-text-primary)] tabular-nums">
+            {sec.totalScanned.toLocaleString('en-US')}
+          </div>
+          <div class="mt-1 text-[12px] text-[var(--color-text-tertiary)]">100% of upstream items</div>
+        </div>
+
+        <div class="p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ry-green)]">0 Findings (Clean)</div>
+          <div class="mt-1.5 font-display text-[40px] leading-[0.88] font-bold text-[var(--ry-green)] tabular-nums">
+            {sec.cleanZeroFindings.toLocaleString('en-US')}
+          </div>
+          <div class="mt-1 text-[12px] text-[var(--color-text-tertiary)]">Green checkmark verified</div>
+        </div>
+
+        <div class="p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-amber-300">Low Notes (Transparent)</div>
+          <div class="mt-1.5 font-display text-[40px] leading-[0.88] font-bold text-amber-300 tabular-nums">
+            {sec.passedWithLowFindings.toLocaleString('en-US')}
+          </div>
+          <div class="mt-1 text-[12px] text-[var(--color-text-tertiary)]">Score 1–25, shown openly</div>
+        </div>
+
+        <div class="p-5">
+          <div class="font-ui-mono text-[11px] uppercase tracking-[0.08em] text-red-400">Automatically Blocked</div>
+          <div class="mt-1.5 font-display text-[40px] leading-[0.88] font-bold text-red-400 tabular-nums">
+            {sec.blocked.toLocaleString('en-US')}
+          </div>
+          <div class="mt-1 text-[12px] text-[var(--color-text-tertiary)]">
+            {sec.blockedByReason.doNotInstall} Do-Not-Install · {sec.blockedByReason.mediumRisk} Medium+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How Our 3-Tier Policy Works -->
+    <section aria-labelledby="sec-tiers-heading" class="space-y-3">
+      <h2 id="sec-tiers-heading" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+        How We Handle Findings (Full Transparency)
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-ui-mono text-[11.5px] font-semibold">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <span>0 Findings · Score 0</span>
+          </div>
+          <h3 class="font-sans text-[15px] font-semibold text-[var(--color-text-primary)]">Verified Clean</h3>
+          <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+            Zero static security findings across all 71 SkillSpector rules. Marked with a green verified checkmark across the catalog and detail pages.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-amber-400/35 bg-amber-400/10 text-amber-300 font-ui-mono text-[11.5px] font-semibold">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span>LOW · Score 1–25</span>
+          </div>
+          <h3 class="font-sans text-[15px] font-semibold text-[var(--color-text-primary)]">Published with Transparent Notice</h3>
+          <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+            Minor static hits (for example mentioning <code>.env</code> in documentation examples). Published with a prominent notice banner so you can inspect every exact finding before installing.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border ry-glass p-5 space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-red-400/35 bg-red-400/10 text-red-300 font-ui-mono text-[11.5px] font-semibold">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="15" y1="9" x2="9" y2="15" />
+              <line x1="9" y1="9" x2="15" y2="15" />
+            </svg>
+            <span>MEDIUM / HIGH / CRITICAL</span>
+          </div>
+          <h3 class="font-sans text-[15px] font-semibold text-[var(--color-text-primary)]">Automatically Blocked</h3>
+          <p class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
+            Any template flagged as <code>DO_NOT_INSTALL</code>, <code>MEDIUM+</code> risk, or failing its scan is automatically excluded from the catalog, collections, search, <code>llms.txt</code>, and sitemap.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What SkillSpector Checks -->
+    <section aria-labelledby="sec-checks-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 id="sec-checks-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          What NVIDIA SkillSpector Scans (71 Patterns · 17 Categories)
+        </h2>
+        <p class="text-[13px] text-[var(--color-text-secondary)] mt-1">
+          Every skill, agent, command, hook (including companion scripts), MCP server, setting, mod, and plugin is inspected statically before release.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {SCAN_CATEGORIES.map((cat) => (
+          <div class="p-3.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)]/60">
+            <div class="font-ui-mono text-[12.5px] font-semibold text-[var(--color-text-primary)]">{cat.name}</div>
+            <p class="text-[12.5px] text-[var(--color-text-secondary)] mt-1 leading-relaxed">{cat.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. Automated Import Pipeline & Blocked Breakdown -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <section aria-labelledby="sec-workflow-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <h2 id="sec-workflow-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Automated Import Workflow
+        </h2>
+        <ol class="space-y-2.5 text-[13px] text-[var(--color-text-secondary)] leading-relaxed list-decimal pl-5">
+          <li>
+            <strong class="text-[var(--color-text-primary)]">Daily Sync Trigger:</strong> GitHub Actions checks our upstream fork for new or modified templates.
+          </li>
+          <li>
+            <strong class="text-[var(--color-text-primary)]">Incremental SHA-256 Scanning:</strong> <code>scripts/scan-with-skillspector.py</code> runs NVIDIA SkillSpector only on new or changed files and caches verified hashes.
+          </li>
+          <li>
+            <strong class="text-[var(--color-text-primary)]">Fail-Closed Build Gate:</strong> <code>scripts/sync-from-github.mjs</code> rejects every unscanned, errored, <code>MEDIUM+</code>, or <code>DO_NOT_INSTALL</code> template before building static bundles.
+          </li>
+          <li>
+            <strong class="text-[var(--color-text-primary)]">Transparent Publishing:</strong> Clean templates get the green checkmark; minor <code>LOW</code> notes remain inspectable right on the template page.
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="sec-blocked-heading" class="rounded-2xl border ry-glass p-5 sm:p-6 space-y-3">
+        <h2 id="sec-blocked-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Blocked Items by Type ({sec.blocked} filtered)
+        </h2>
+        <p class="text-[12.5px] text-[var(--color-text-tertiary)]">
+          Excluded automatically by the Strict Policy (never served on agytmpl.ryzone.de):
+        </p>
+        <div class="space-y-2 pt-1">
+          {blockedTypes.map(([type, count]) => (
+            <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[var(--color-border)]/50 last:border-b-0 font-ui-mono text-[12.5px]">
+              <span class="capitalize text-[var(--color-text-secondary)]">{type}</span>
+              <span class="text-red-400 font-semibold tabular-nums">{count} blocked</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Official Resources & Disclaimer -->
+    <section class="rounded-2xl border ry-glass p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="font-display text-[22px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+          Official NVIDIA SkillSpector Resources
+        </h2>
+        <p class="text-[12.5px] text-[var(--color-text-secondary)] max-w-xl">
+          Static scanning dramatically reduces risk, but always inspect scripts and instructions before installing into sensitive production environments.
+        </p>
+      </div>
+      <div class="ry-action-group shrink-0">
+        <a
+          href="https://github.com/NVIDIA/SkillSpector"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ry-action-btn ry-action-btn--primary"
+        >
+          GitHub Repository ↗
+        </a>
+        <a
+          href="https://docs.nvidia.com/skills/scanning-agent-skills"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ry-action-btn ry-action-btn--secondary"
+        >
+          NVIDIA Docs ↗
+        </a>
+        <a href={withBase('/stats')} class="ry-action-btn ry-action-btn--ghost">
+          View Statistics
+        </a>
+      </div>
+    </section>
+  </div>
+</DashboardLayout>

@@ -11,6 +11,7 @@ import { SITE_CONFIG } from '../../config/site';
 import type { CatalogComponent } from '../../data/antigravity';
 
 function toLightItem(c: CatalogComponent) {
+  const sec = (c as unknown as { security?: { status: string; score: number; issueCount: number } }).security;
   return {
     id: c.id,
     slug: c.slug,
@@ -19,6 +20,7 @@ function toLightItem(c: CatalogComponent) {
     category: c.category,
     description: c.description.slice(0, 180),
     downloads: c.downloads,
+    ...(sec ? { security: { status: sec.status, score: sec.score, issueCount: sec.issueCount } } : {}),
     antigravityKind: c.antigravityKind,
     workspacePath: c.workspacePath,
     globalPath: c.globalPath,

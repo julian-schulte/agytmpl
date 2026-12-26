@@ -5,6 +5,25 @@ export interface SupportingFile {
   executable?: boolean;
 }
 
+export interface SecurityFinding {
+  id: string;
+  category: string;
+  pattern: string;
+  severity: string;
+  finding: string;
+}
+
+export interface ComponentSecurityInfo {
+  status: 'clean' | 'low';
+  score: number;
+  severity?: string;
+  recommendation?: string;
+  issueCount: number;
+  scannedAt?: string;
+  version?: string;
+  issues?: SecurityFinding[];
+}
+
 export interface ClientCatalogItem {
   id: string;
   slug: string;
@@ -15,6 +34,7 @@ export interface ClientCatalogItem {
   author?: string;
   license?: string;
   downloads?: number;
+  security?: ComponentSecurityInfo;
   antigravityKind: string;
   workspacePath: string;
   globalPath: string;

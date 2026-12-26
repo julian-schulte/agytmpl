@@ -784,7 +784,61 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     if (ghLink) ghLink.href = sanitizeGithubUrl(comp.githubUrl);
 
     renderAuthorBadge(comp);
+    renderSecurityStatus(comp);
     syncStackButton();
+  }
+
+  function renderSecurityStatus(comp: ClientCatalogItem) {
+    const cleanBadge = document.getElementById('comp-sp-clean');
+    const noticeBox = document.getElementById('comp-sp-notice');
+    const noticeTitle = document.getElementById('comp-sp-notice-title');
+    const findingsList = document.getElementById('comp-sp-findings-list');
+    const findingsBtnLabel = document.getElementById('comp-sp-findings-btn-label');
+    const sec = comp.security;
+
+    if (!sec) {
+      cleanBadge?.classList.add('hidden');
+      noticeBox?.classList.add('hidden');
+      return;
+    }
+
+    if (sec.status === 'clean' && sec.issueCount === 0) {
+      cleanBadge?.classList.remove('hidden');
+      noticeBox?.classList.add('hidden');
+      return;
+    }
+
+    cleanBadge?.classList.add('hidden');
+    noticeBox?.classList.remove('hidden');
+
+    const count = sec.issueCount || sec.issues?.length || 1;
+    const plural = count === 1 ? 'finding' : 'findings';
+    if (noticeTitle) {
+      noticeTitle.textContent = `NVIDIA SkillSpector: ${count} low-severity static ${plural} (Risk Score ${sec.score}/100)`;
+    }
+    if (findingsBtnLabel) {
+      findingsBtnLabel.textContent = `Inspect ${count} ${plural}`;
+    }
+    if (findingsList) {
+      const list = sec.issues || [];
+      findingsList.innerHTML = list.length
+        ? list
+            .map(
+              (iss) =>
+                `<li class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-0)]/85 px-3 py-2 text-[12px]">` +
+                `<div class="flex flex-wrap items-center gap-2 font-ui-mono text-[11px]">` +
+                `<span class="font-bold text-amber-300">${escapeHtml(iss.id || 'NOTE')}</span>` +
+                `<span class="text-[var(--color-text-primary)] font-semibold">${escapeHtml(iss.category)}</span>` +
+                `<span class="text-[var(--color-text-tertiary)]">· ${escapeHtml(iss.pattern)}</span>` +
+                `</div>` +
+                (iss.finding
+                  ? `<code class="block mt-1 font-ui-mono text-[11px] text-[var(--color-text-secondary)] truncate">${escapeHtml(iss.finding)}</code>`
+                  : '') +
+                `</li>`,
+            )
+            .join('')
+        : `<li class="text-[12px] text-[var(--color-text-secondary)]">Low-severity static pattern match (Score ${sec.score}/100). No Medium, High, or Critical issues detected.</li>`;
+    }
   }
 
   async function boot() {
@@ -955,6 +1009,17 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     if (!activeComp) return;
     window.__agyTemplates?.toggleStack(activeComp.id, activeComp.name);
     syncStackButton();
+  });
+
+  // Smooth SkillSpector Findings Drawer Toggle
+  const spFindingsToggle = document.getElementById('comp-sp-findings-toggle');
+  const spFindingsPanel = document.getElementById('comp-sp-findings-panel');
+  spFindingsToggle?.addEventListener('click', () => {
+    if (!spFindingsPanel) return;
+    const nextOpen = spFindingsPanel.dataset.open !== 'true';
+    spFindingsPanel.dataset.open = nextOpen ? 'true' : 'false';
+    spFindingsPanel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+    spFindingsToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
   });
 
   // Smooth Install Options Drawer Toggle (Unified 3-button install bar)

@@ -34,9 +34,38 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
   let fullList: ClientCatalogItem[] | null = null;
   const typeIconSvg = renderTypeIconSvg(pageType, 20);
 
+  function renderCardSecurityBadge(item: ClientCatalogItem): string {
+    const sec = item.security;
+    if (!sec) return '';
+    if (sec.status === 'clean' && sec.issueCount === 0) {
+      return (
+        '<span class="sp-card-check" title="Verified by NVIDIA SkillSpector — 0 findings across 71 security patterns (Score 0/100)" aria-label="SkillSpector Verified: 0 findings">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />' +
+        '<polyline points="22 4 12 14.01 9 11.01" />' +
+        '</svg>' +
+        '</span>'
+      );
+    }
+    const n = sec.issueCount || 1;
+    const tip = `NVIDIA SkillSpector: ${n} low-severity static ${n === 1 ? 'note' : 'notes'} (Score ${sec.score}/100) — open page to inspect`;
+    return (
+      '<span class="sp-card-note" title="' +
+      escapeHtml(tip) +
+      '" aria-label="' +
+      escapeHtml(tip) +
+      '">' +
+      n +
+      ' low ' +
+      (n === 1 ? 'note' : 'notes') +
+      '</span>'
+    );
+  }
+
   function buildCardHtml(item: ClientCatalogItem): string {
     const displayName = formatAcronyms(item.name);
     const detailHref = getComponentUrl(item.type, item.slug, basePrefix);
+    const secBadge = renderCardSecurityBadge(item);
     return (
       '<div data-comp-card="true" data-open-comp="' +
       escapeHtml(item.id) +
@@ -48,12 +77,13 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
       '</div>' +
       '<div class="min-w-0 flex-1">' +
       '<div class="flex items-start justify-between gap-2">' +
-      '<h3 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug">' +
+      '<h3 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug inline-flex items-center gap-1.5 flex-wrap">' +
       '<a href="' +
       escapeHtml(detailHref) +
       '" class="hover:underline focus-visible:outline-none">' +
       escapeHtml(displayName) +
       '</a>' +
+      secBadge +
       '</h3>' +
       '<div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">' +
       '<a href="#copy-' +

@@ -42,6 +42,33 @@ interface HomePayload {
   let activeTabType = tabs[0]?.dataset.homeTab || 'skills';
   let homeData: HomePayload | null = null;
 
+  function renderHomeSecIndicator(item: ClientCatalogItem): string {
+    const sec = item.security;
+    if (!sec) return '';
+    if (sec.status === 'clean' && sec.issueCount === 0) {
+      return (
+        '<span class="sp-card-check" title="Verified by NVIDIA SkillSpector — 0 findings (Score 0/100)">' +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />' +
+        '<polyline points="22 4 12 14.01 9 11.01" />' +
+        '</svg>' +
+        '</span>'
+      );
+    }
+    const n = sec.issueCount || 1;
+    return (
+      '<span class="sp-card-note" title="NVIDIA SkillSpector: ' +
+      n +
+      ' low-severity static ' +
+      (n === 1 ? 'note' : 'notes') +
+      ' (Score ' +
+      sec.score +
+      '/100)">' +
+      n +
+      ' low</span>'
+    );
+  }
+
   function renderFeaturedCard(item: ClientCatalogItem, rankIdx: number): string {
     const detailHref = getComponentUrl(item.type, item.slug, basePrefix);
     return (
@@ -55,6 +82,7 @@ interface HomePayload {
       '<span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">' +
       escapeHtml(item.slug) +
       '</span>' +
+      renderHomeSecIndicator(item) +
       '<span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)] group-hover:text-[var(--ry-green)]">' +
       renderTypeIconSvg(item.type, 15) +
       '</span>' +
@@ -85,6 +113,7 @@ interface HomePayload {
       '<span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] truncate min-w-0">' +
       escapeHtml(item.slug) +
       '</span>' +
+      renderHomeSecIndicator(item) +
       '<span class="ml-auto shrink-0 inline-flex text-[var(--color-text-tertiary)]">' +
       renderTypeIconSvg(item.type, 15) +
       '</span>' +

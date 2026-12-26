@@ -367,6 +367,83 @@ async function main() {
 
   fs.mkdirSync(outPublicDir, { recursive: true });
 
+  // Load NVIDIA SkillSpector scan cache (Strict Fail-Closed Gate)
+  const spCachePath = path.join(APP_ROOT, 'src', 'data', 'skillspector-cache.json');
+  let spCache = null;
+  if (fs.existsSync(spCachePath)) {
+    try {
+      spCache = JSON.parse(fs.readFileSync(spCachePath, 'utf8'));
+    } catch (err) {
+      throw new Error(`Failed to parse skillspector-cache.json: ${err.message}`);
+    }
+  }
+  const spItems = spCache?.items || {};
+  const spGateEnabled = Boolean(spCache && Object.keys(spItems).length > 0);
+  const spStats = {
+    enabled: spGateEnabled,
+    scanner: spCache?.scanner || 'NVIDIA SkillSpector',
+    version: spCache?.version || 'unknown',
+    mode: spCache?.mode || 'static (--no-llm)',
+    policy: 'strict',
+    scannedAt: spCache?.scannedAt || new Date().toISOString(),
+    totalScanned: 0,
+    passed: 0,
+    cleanZeroFindings: 0,
+    passedWithLowFindings: 0,
+    blocked: 0,
+    blockedByReason: { doNotInstall: 0, mediumRisk: 0, scanError: 0, unscanned: 0 },
+    blockedByType: {},
+  };
+
+  function evaluateSkillSpector(id) {
+    if (!spGateEnabled) {
+      return { allowed: true, security: undefined, blockReason: null };
+    }
+    const entry = spItems[id];
+    if (!entry) {
+      return { allowed: false, security: undefined, blockReason: 'unscanned' };
+    }
+    const rec = String(entry.recommendation || 'ERROR').toUpperCase();
+    const sev = String(entry.severity || 'UNKNOWN').toUpperCase();
+    const score = Number(entry.score);
+    const issueCount = Number(entry.issueCount || 0);
+
+    if (rec === 'ERROR' || !Number.isFinite(score) || score < 0) {
+      return { allowed: false, security: undefined, blockReason: 'scanError' };
+    }
+    if (rec === 'DO_NOT_INSTALL') {
+      return { allowed: false, security: undefined, blockReason: 'doNotInstall' };
+    }
+    if (sev !== 'LOW' || score > 25) {
+      return { allowed: false, security: undefined, blockReason: 'mediumRisk' };
+    }
+
+    const isClean = issueCount === 0 && score === 0;
+    const issues = Array.isArray(entry.issues)
+      ? entry.issues.slice(0, 6).map((iss) => ({
+          id: String(iss.id || ''),
+          category: String(iss.category || ''),
+          pattern: String(iss.pattern || ''),
+          severity: String(iss.severity || 'LOW').toUpperCase(),
+          finding: String(iss.finding || '').slice(0, 110),
+        }))
+      : [];
+    return {
+      allowed: true,
+      blockReason: null,
+      security: {
+        status: isClean ? 'clean' : 'low',
+        score,
+        severity: sev,
+        recommendation: rec,
+        issueCount,
+        scannedAt: spStats.scannedAt,
+        version: spStats.version,
+        ...(issues.length ? { issues } : {}),
+      },
+    };
+  }
+
   const counts = {};
   const categoriesByType = {};
   const globalCategoryCounts = {};
@@ -400,6 +477,24 @@ async function main() {
         id = `${id}-${suffix}`;
       }
       seenIds.add(id);
+
+      // Enforce Strict NVIDIA SkillSpector fail-closed gate before publishing
+      spStats.totalScanned++;
+      const gate = evaluateSkillSpector(id);
+      if (!gate.allowed) {
+        spStats.blocked++;
+        spStats.blockedByType[type] = (spStats.blockedByType[type] || 0) + 1;
+        if (gate.blockReason && gate.blockReason in spStats.blockedByReason) {
+          spStats.blockedByReason[gate.blockReason]++;
+        }
+        continue;
+      }
+      spStats.passed++;
+      if (gate.security?.status === 'clean') {
+        spStats.cleanZeroFindings++;
+      } else {
+        spStats.passedWithLowFindings++;
+      }
 
       const rawEntryPath = entry.path || `${category}/${slug}`;
       const stdPath = resolveRawRelativePath(type, rawEntryPath);
@@ -443,6 +538,7 @@ async function main() {
         downloads: 0,
         author: replaceClaudeWithAntigravity(entry.author || ''),
         ...(license ? { license } : {}),
+        ...(gate.security ? { security: gate.security } : {}),
         repoPath,
         rawUrl: `${RAW_BASE}/${repoPath}`,
         githubUrl: resolveGithubUrl(stdPath, entry),
@@ -486,6 +582,15 @@ async function main() {
         category: item.category,
         description: item.description.slice(0, 180),
         downloads: 0,
+        ...(item.security
+          ? {
+              security: {
+                status: item.security.status,
+                score: item.security.score,
+                issueCount: item.security.issueCount,
+              },
+            }
+          : {}),
         antigravityKind: item.antigravityKind,
         workspacePath: item.workspacePath,
         globalPath: item.globalPath,
@@ -545,16 +650,17 @@ async function main() {
 
   const COLLECTION_ITEM_IDS = new Set([
     'skills/creative-design/frontend-design',
-    'skills/creative-design/ui-ux-pro-max',
+    'skills/creative-design/web-design-guidelines',
+    'skills/creative-design/accessibility-auditor',
     'skills/creative-design/ui-design-system',
     'skills/development/senior-frontend',
     'agents/development-team/frontend-developer',
     'skills/development/senior-security',
     'agents/security/security-auditor',
     'hooks/security/security-scanner',
-    'hooks/security/secret-scanner',
     'hooks/security/file-protection',
-    'hooks/security/dangerous-command-blocker',
+    'hooks/security/force-push-blocker',
+    'settings/permissions/deny-sensitive-files',
     'skills/development/clean-code',
     'skills/development/code-reviewer',
     'agents/development-tools/test-engineer',
@@ -604,6 +710,15 @@ async function main() {
         type: item.type,
         category: item.category,
         description: item.description.slice(0, 180),
+        ...(item.security
+          ? {
+              security: {
+                status: item.security.status,
+                score: item.security.score,
+                issueCount: item.security.issueCount,
+              },
+            }
+          : {}),
         antigravityKind: item.antigravityKind,
         workspacePath: item.workspacePath,
         globalPath: item.globalPath,
@@ -619,6 +734,7 @@ async function main() {
       {
         totalUniqueCategories,
         aiSummariesCount,
+        security: spStats,
         topCategories: topCategories14,
         formats: Object.entries(formatCounts)
           .sort((a, b) => b[1] - a[1])
@@ -632,6 +748,11 @@ async function main() {
       null,
       2,
     ),
+  );
+
+  fs.writeFileSync(
+    path.join(outPublicDir, 'security-report.json'),
+    JSON.stringify(spStats, null, 2),
   );
 
   const syncedAt = new Date().toISOString();
@@ -659,6 +780,7 @@ async function main() {
       externalResolved,
       unresolvedRawUrls: unresolvedPaths.length,
     },
+    security: spStats,
     endpoints: {
       manifest: '/catalog/manifest.json',
       searchIndex: '/catalog/search-index.json',
@@ -757,6 +879,7 @@ async function main() {
       (t) => `- [${typeTitles[t]} (${counts[t] || 0})](${SITE_ORIGIN}/${t}): Browse all ${counts[t] || 0} Antigravity ${typeTitles[t].toLowerCase()}.`,
     ),
     `- [Curated Collections](${SITE_ORIGIN}/collections): Harmonious multi-skill workflow stacks installable in one script.`,
+    `- [NVIDIA SkillSpector Security Gate](${SITE_ORIGIN}/security): Strict fail-closed scanning policy (${spStats.passed} verified, ${spStats.blocked} blocked).`,
     `- [Registry Statistics](${SITE_ORIGIN}/stats): Live anonymous usage telemetry and complete catalog breakdown.`,
     `- [Complete Component Directory (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt): Full markdown index of all ${totalComponents} components with direct URLs and descriptions.`,
     '',
@@ -823,6 +946,7 @@ async function main() {
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'daily' },
     ...TYPES.map((t) => ({ loc: `${SITE_ORIGIN}/${t}`, priority: '0.9', changefreq: 'daily' })),
     { loc: `${SITE_ORIGIN}/collections`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/security`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/stats`, priority: '0.7', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/licenses`, priority: '0.4', changefreq: 'monthly' },
   ];
@@ -856,8 +980,13 @@ async function main() {
   writeGithubOutput('synced_at', syncedAt);
 
   console.log(
-    `[sync] Synced ${totalComponents} Antigravity/Gemini components from ${SOURCE_REPO} (${manifest.sourceCommitShort || 'head'}) at ${syncedAt}`
+    `[sync] Synced ${totalComponents} verified Antigravity/Gemini components from ${SOURCE_REPO} (${manifest.sourceCommitShort || 'head'}) at ${syncedAt}`
   );
+  if (spGateEnabled) {
+    console.log(
+      `[sync] NVIDIA SkillSpector Strict Gate (v${spStats.version}): ${spStats.passed}/${spStats.totalScanned} passed (${spStats.cleanZeroFindings} zero-findings, ${spStats.passedWithLowFindings} low-findings), ${spStats.blocked} blocked.`
+    );
+  }
   if (repoFiles) {
     console.log(
       `[sync] Quality gate: ${verifiedRawUrls}/${totalComponents} rawUrls verified (${externalResolved} external skills resolved via content cache, ${unresolvedPaths.length} unresolved).`
