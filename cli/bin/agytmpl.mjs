@@ -4,7 +4,13 @@ import os from 'node:os';
 import path from 'node:path';
 
 const CATALOG_BASE = 'https://agytmpl.ryzone.de/catalog';
-const ALLOWED_RAW_PREFIX = 'https://raw.githubusercontent.com/julian-schulte/antigravity-templates/';
+const ALLOWED_RAW_PREFIXES = [
+  'https://raw.githubusercontent.com/julian-schulte/antigravity-templates/',
+  'https://raw.githubusercontent.com/julian-schulte/MiraLite-Plugins/',
+];
+function isAllowedRawUrl(url) {
+  return Boolean(url) && ALLOWED_RAW_PREFIXES.some((p) => String(url).startsWith(p));
+}
 const ALLOWED_TYPES = new Set([
   'skills',
   'agents',
@@ -350,7 +356,7 @@ async function loadShard(type) {
 }
 
 function deriveFallbackRawUrl(rawUrl) {
-  if (!rawUrl || !String(rawUrl).startsWith(ALLOWED_RAW_PREFIX)) return null;
+  if (!isAllowedRawUrl(rawUrl)) return null;
   const m = String(rawUrl).match(
     /^(https:\/\/raw\.githubusercontent\.com\/julian-schulte\/antigravity-templates\/[^/]+)\/cli-tool\/components\/([^/]+)\/(.+)$/,
   );
@@ -378,7 +384,7 @@ function extractRawPayload(url, rawText) {
 }
 
 async function fetchHookSupportingFiles(comp, rawText, baseRawUrl) {
-  if (comp.antigravityKind !== 'hooks.json' || !String(baseRawUrl || '').startsWith(ALLOWED_RAW_PREFIX)) {
+  if (comp.antigravityKind !== 'hooks.json' || !isAllowedRawUrl(baseRawUrl)) {
     return [];
   }
   const baseDir = String(baseRawUrl).replace(/\/[^/]+$/, '');
@@ -405,7 +411,7 @@ async function fetchHookSupportingFiles(comp, rawText, baseRawUrl) {
   const fetched = [];
   for (const spec of specs.values()) {
     const url = `${baseDir}/${spec.source}`;
-    if (!url.startsWith(ALLOWED_RAW_PREFIX)) continue;
+    if (!isAllowedRawUrl(url)) continue;
     try {
       const r = await fetch(url);
       if (!r.ok) continue;
@@ -424,7 +430,7 @@ async function fetchHookSupportingFiles(comp, rawText, baseRawUrl) {
 
 async function fetchLiveFile(comp) {
   const candidates = [];
-  if (comp.rawUrl && String(comp.rawUrl).startsWith(ALLOWED_RAW_PREFIX)) {
+  if (isAllowedRawUrl(comp.rawUrl)) {
     candidates.push(comp.rawUrl);
   }
   const fallback = deriveFallbackRawUrl(comp.rawUrl);

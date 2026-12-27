@@ -119,6 +119,11 @@ export function getCanonicalShareUrl(type: string, slug: string, basePrefix = ''
   return `${window.location.origin}/${cleanType}/${cleanSlug}`;
 }
 
+const ALLOWED_RAW_REPO_PREFIXES = [
+  '/julian-schulte/antigravity-templates/',
+  '/julian-schulte/MiraLite-Plugins/',
+];
+
 export function isAllowedRawUrl(url?: string): url is string {
   if (!url) return false;
   try {
@@ -126,7 +131,7 @@ export function isAllowedRawUrl(url?: string): url is string {
     return (
       parsed.protocol === 'https:' &&
       parsed.hostname === 'raw.githubusercontent.com' &&
-      parsed.pathname.startsWith('/julian-schulte/antigravity-templates/')
+      ALLOWED_RAW_REPO_PREFIXES.some((prefix) => parsed.pathname.startsWith(prefix))
     );
   } catch {
     return false;
