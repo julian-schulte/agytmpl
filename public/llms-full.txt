@@ -1,11 +1,12 @@
 # AGY TEMPLATES — Full Component Directory
 
-> Complete index of all 1,949 Antigravity & Gemini components at https://agytmpl.ryzone.de (synced 2026-12-26T19:56:50.773Z).
+> Complete index of all 1,950 Antigravity & Gemini components at https://agytmpl.ryzone.de (synced 2026-12-27T13:47:29.239Z).
 
 Install any component via `npx agytmpl add <type>/<slug>` or open its direct page URL below.
 
-## Skills (921)
+## Skills (922)
 
+- [MiraLite Theme Creator](https://agytmpl.ryzone.de/skills/miralite-theme-creator) | `creative-design` | `SKILL.md` — Create, validate, preview, and package custom display themes for MiraLite (Mirabox D69 / D69SE USB-HID desk display) compatible with the MiraLite-Plugins regis…
 - [Frontend Design](https://agytmpl.ryzone.de/skills/frontend-design) | `creative-design` | `SKILL.md` — Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making c…
 - [Code Reviewer](https://agytmpl.ryzone.de/skills/code-reviewer) | `development` | `SKILL.md` — You MUST use this when asked to review code: a pull request, a branch, a commit, staged or uncommitted changes, or "check this before I merge". Scopes the revi…
 - [Senior Frontend](https://agytmpl.ryzone.de/skills/senior-frontend) | `development` | `SKILL.md` — You MUST use this whenever you build, change or review user interface code, including small UI tweaks and when the user is in a hurry: pages, components, forms…

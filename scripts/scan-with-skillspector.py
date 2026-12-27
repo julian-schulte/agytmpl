@@ -21,12 +21,14 @@ import shutil
 import subprocess
 import tempfile
 import time
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 APP_ROOT = Path(__file__).resolve().parent.parent
 CATALOG_DIR = APP_ROOT / "public" / "catalog"
 CACHE_PATH = APP_ROOT / "src" / "data" / "skillspector-cache.json"
+CUSTOM_COMPONENTS_PATH = APP_ROOT / "src" / "data" / "custom-components.json"
 DEFAULT_SOURCE_REPO = os.environ.get("SOURCE_REPO", "julian-schulte/antigravity-templates")
 DEFAULT_SOURCE_BRANCH = os.environ.get("SOURCE_BRANCH", "main")
 TYPES = ["skills", "agents", "commands", "settings", "hooks", "mcps", "mods", "plugins"]
@@ -130,16 +132,76 @@ def load_source_items(repo_dir: Path) -> list[dict]:
                 "antigravityKind": antigravity_kind,
             })
 
+    if CUSTOM_COMPONENTS_PATH.is_file():
+        try:
+            custom_list = json.loads(CUSTOM_COMPONENTS_PATH.read_text(encoding="utf-8"))
+            if isinstance(custom_list, list):
+                for entry in custom_list:
+                    comp_type = str(entry.get("type") or "skills").strip().lower()
+                    if comp_type not in TYPES:
+                        continue
+                    slug = clean_slug(entry.get("slug") or entry.get("name", ""), "")
+                    category = clean_category(entry.get("category", "general"))
+                    cid = f"{comp_type}/{category}/{slug}"
+                    antigravity_kind = (
+                        "SKILL.md" if comp_type in ("skills", "agents", "commands")
+                        else "hooks.json" if comp_type == "hooks"
+                        else "mcp_config.json" if comp_type == "mcps"
+                        else "config.json" if comp_type == "settings"
+                        else "plugin.json"
+                    )
+                    items.append({
+                        "id": cid,
+                        "slug": slug,
+                        "type": comp_type,
+                        "category": category,
+                        "repoPath": "",
+                        "rawUrl": str(entry.get("rawUrl") or "").strip(),
+                        "supportingFiles": entry.get("supportingFiles") or [],
+                        "antigravityKind": antigravity_kind,
+                        "isCustom": True,
+                    })
+        except Exception as exc:
+            print(f"[skillspector] Warning: could not load {CUSTOM_COMPONENTS_PATH.name}: {exc}", flush=True)
+
     return items
 
 
 def prepare_scan_target(item: dict, repo_dir: Path, work_dir: Path) -> tuple[str | None, str]:
+    safe_key = re.sub(r"[^A-Za-z0-9._-]+", "_", item["id"])
+
+    if item.get("isCustom") and item.get("rawUrl"):
+        try:
+            out_dir = work_dir / safe_key
+            out_dir.mkdir(parents=True, exist_ok=True)
+            fname = "SKILL.md" if item["antigravityKind"] == "SKILL.md" else "README.md"
+            req = urllib.request.Request(item["rawUrl"], headers={"User-Agent": "agy-templates-skillspector"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                main_bytes = resp.read()
+            main_file = out_dir / fname
+            main_file.write_bytes(main_bytes)
+            files = [main_file]
+            for sf in item.get("supportingFiles") or []:
+                rel = str(sf.get("source") or "").strip().replace("\\", "/")
+                sf_url = str(sf.get("rawUrl") or "").strip()
+                if not rel or ".." in rel or rel.startswith("/") or not sf_url.startswith("https://"):
+                    continue
+                sf_req = urllib.request.Request(sf_url, headers={"User-Agent": "agy-templates-skillspector"})
+                with urllib.request.urlopen(sf_req, timeout=20) as sf_resp:
+                    sf_bytes = sf_resp.read()
+                dest = out_dir / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(sf_bytes)
+                files.append(dest)
+            return (str(out_dir) if len(files) > 1 else str(main_file)), sha256_files(files)
+        except Exception as exc:
+            print(f"[skillspector] Failed to fetch custom item {item['id']}: {exc}", flush=True)
+            return None, ""
+
     repo_rel = item["repoPath"]
     full_path = repo_dir / Path(repo_rel)
     if not full_path.is_file():
         return None, ""
-
-    safe_key = re.sub(r"[^A-Za-z0-9._-]+", "_", item["id"])
 
     if "dashboard/public/component-content/" in repo_rel.replace("\\", "/"):
         try:
@@ -181,7 +243,7 @@ def prepare_scan_target(item: dict, repo_dir: Path, work_dir: Path) -> tuple[str
                         dest = out_dir / fn
                         shutil.copy2(cand, dest)
                         files.append(dest)
-                return str(out_dir), sha256_files(files)
+                return (str(out_dir) if len(files) > 1 else str(main_file)), sha256_files(files)
         except Exception:
             pass
 

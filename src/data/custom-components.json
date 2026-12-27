@@ -1,0 +1,13 @@
+[
+  {
+    "type": "skills",
+    "category": "creative-design",
+    "slug": "miralite-theme-creator",
+    "name": "MiraLite Theme Creator",
+    "author": "julian-schulte",
+    "license": "MIT",
+    "description": "Create, validate, preview, and package custom display themes for MiraLite (Mirabox D69 / D69SE USB-HID desk display) compatible with the MiraLite-Plugins registry.",
+    "rawUrl": "https://raw.githubusercontent.com/julian-schulte/MiraLite-Plugins/main/skills/miralite-theme-creator/SKILL.md",
+    "githubUrl": "https://github.com/julian-schulte/MiraLite-Plugins/tree/main/skills/miralite-theme-creator"
+  }
+]

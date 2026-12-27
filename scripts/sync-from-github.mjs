@@ -455,6 +455,17 @@ async function main() {
   let externalResolved = 0;
   const unresolvedPaths = [];
 
+  const customComponentsPath = path.join(APP_ROOT, 'src', 'data', 'custom-components.json');
+  let customComponents = [];
+  if (fs.existsSync(customComponentsPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(customComponentsPath, 'utf8'));
+      if (Array.isArray(parsed)) customComponents = parsed;
+    } catch (err) {
+      console.warn('[sync] Could not parse custom-components.json:', err?.message || err);
+    }
+  }
+
   for (const type of TYPES) {
     const sourceList = Array.isArray(raw[type]) ? [...raw[type]] : [];
     if (type === 'plugins' && Array.isArray(raw.componentsMarketplace)) {
@@ -466,6 +477,54 @@ async function main() {
 
     const seenIds = new Set();
     const normalized = [];
+
+    // First-party / curated custom components (e.g. MiraLite skills)
+    for (const c of customComponents) {
+      if (String(c.type || 'skills').toLowerCase() !== type) continue;
+      const slug = cleanSlug(c.slug || c.name, '');
+      const category = cleanCategory(c.category || 'general');
+      const id = `${type}/${category}/${slug}`;
+      if (seenIds.has(id)) continue;
+      seenIds.add(id);
+
+      spStats.totalScanned++;
+      const gate = evaluateSkillSpector(id);
+      if (!gate.allowed) {
+        spStats.blocked++;
+        spStats.blockedByType[type] = (spStats.blockedByType[type] || 0) + 1;
+        if (gate.blockReason && gate.blockReason in spStats.blockedByReason) {
+          spStats.blockedByReason[gate.blockReason]++;
+        }
+        continue;
+      }
+      spStats.passed++;
+      if (gate.security?.status === 'clean') {
+        spStats.cleanZeroFindings++;
+      } else {
+        spStats.passedWithLowFindings++;
+      }
+
+      const targets = resolveAntigravityTargets(type, slug);
+      const item = {
+        id,
+        slug,
+        name: String(c.name || cleanDisplayName(slug, slug)).trim(),
+        type,
+        category,
+        description: String(c.description || '').trim(),
+        downloads: 0,
+        author: String(c.author || 'julian-schulte').trim(),
+        ...(c.license ? { license: String(c.license).trim() } : {}),
+        ...(gate.security ? { security: gate.security } : {}),
+        repoPath: `custom/${slug}`,
+        rawUrl: String(c.rawUrl || '').trim(),
+        githubUrl: String(c.githubUrl || '').trim(),
+        ...targets,
+      };
+      verifiedRawUrls++;
+      globalCategoryCounts[category] = (globalCategoryCounts[category] || 0) + 1;
+      normalized.push({ ...item, _upstreamRank: 999_999 });
+    }
 
     for (const entry of sourceList) {
       const slug = cleanSlug(entry.name, entry.path);

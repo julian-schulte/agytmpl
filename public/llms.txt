@@ -1,8 +1,8 @@
 # AGY TEMPLATES
 
-> Open component registry of 1,949 Antigravity & Gemini-ready skills, agents, workflow commands, hooks, MCP servers, settings, mods, and plugins hosted at https://agytmpl.ryzone.de.
+> Open component registry of 1,950 Antigravity & Gemini-ready skills, agents, workflow commands, hooks, MCP servers, settings, mods, and plugins hosted at https://agytmpl.ryzone.de.
 
-Last synced: 2026-12-26T19:56:50.773Z (commit `ab51299` from https://github.com/julian-schulte/antigravity-templates).
+Last synced: 2026-12-27T13:47:29.239Z (commit `ab51299` from https://github.com/julian-schulte/antigravity-templates).
 
 ## Quick Install
 - CLI (macOS, Windows, Linux): `npx agytmpl add <type>/<slug>` (add `--global` for `~/.gemini/config/`)
@@ -10,7 +10,7 @@ Last synced: 2026-12-26T19:56:50.773Z (commit `ab51299` from https://github.com/
 - Native paths: Workspace `.agents/skills/<slug>/SKILL.md` | Global `~/.gemini/config/skills/<slug>/SKILL.md`
 
 ## Browse Hubs
-- [Skills (921)](https://agytmpl.ryzone.de/skills): Browse all 921 Antigravity skills.
+- [Skills (922)](https://agytmpl.ryzone.de/skills): Browse all 922 Antigravity skills.
 - [Agents (408)](https://agytmpl.ryzone.de/agents): Browse all 408 Antigravity agents.
 - [Commands (268)](https://agytmpl.ryzone.de/commands): Browse all 268 Antigravity commands.
 - [Settings (83)](https://agytmpl.ryzone.de/settings): Browse all 83 Antigravity settings.
@@ -19,11 +19,12 @@ Last synced: 2026-12-26T19:56:50.773Z (commit `ab51299` from https://github.com/
 - [Mods (24)](https://agytmpl.ryzone.de/mods): Browse all 24 Antigravity mods.
 - [Plugins (15)](https://agytmpl.ryzone.de/plugins): Browse all 15 Antigravity plugins.
 - [Curated Collections](https://agytmpl.ryzone.de/collections): Harmonious multi-skill workflow stacks installable in one script.
-- [NVIDIA SkillSpector Security Gate](https://agytmpl.ryzone.de/security): Strict fail-closed scanning policy (1949 verified, 226 blocked).
+- [NVIDIA SkillSpector Security Gate](https://agytmpl.ryzone.de/security): Strict fail-closed scanning policy (1950 verified, 226 blocked).
 - [Registry Statistics](https://agytmpl.ryzone.de/stats): Live anonymous usage telemetry and complete catalog breakdown.
-- [Complete Component Directory (llms-full.txt)](https://agytmpl.ryzone.de/llms-full.txt): Full markdown index of all 1949 components with direct URLs and descriptions.
+- [Complete Component Directory (llms-full.txt)](https://agytmpl.ryzone.de/llms-full.txt): Full markdown index of all 1950 components with direct URLs and descriptions.
 
 ## Popular Antigravity Skills
+- [MiraLite Theme Creator](https://agytmpl.ryzone.de/skills/miralite-theme-creator) (`creative-design`): Create, validate, preview, and package custom display themes for MiraLite (Mirabox D69 / D69SE USB-HID desk display) compatible with the MiraLite-Plu…
 - [Frontend Design](https://agytmpl.ryzone.de/skills/frontend-design) (`creative-design`): Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, an…
 - [Code Reviewer](https://agytmpl.ryzone.de/skills/code-reviewer) (`development`): You MUST use this when asked to review code: a pull request, a branch, a commit, staged or uncommitted changes, or "check this before I merge". Scope…
 - [Senior Frontend](https://agytmpl.ryzone.de/skills/senior-frontend) (`development`): You MUST use this whenever you build, change or review user interface code, including small UI tweaks and when the user is in a hurry: pages, compone…
@@ -83,7 +84,6 @@ Last synced: 2026-12-26T19:56:50.773Z (commit `ab51299` from https://github.com/
 - [Workflow Automation](https://agytmpl.ryzone.de/skills/workflow-automation) (`workflow-automation`): Workflow automation is the infrastructure that makes AI agents reliable. Without durable execution, a network hiccup during a 10-step payment flow me…
 - [Marketing Ideas](https://agytmpl.ryzone.de/skills/marketing-ideas) (`business-marketing`): When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product. Also use when the user asks for 'marketing ideas,…
 - [Email Composer](https://agytmpl.ryzone.de/skills/email-composer) (`enterprise-communication`): Draft professional emails for various contexts including business, technical, and customer communication. Use when the user needs help writing emails…
-- [Humanizer](https://agytmpl.ryzone.de/skills/humanizer) (`productivity`): Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedi…
 
 ## Popular Agents
 - [Frontend Developer](https://agytmpl.ryzone.de/agents/frontend-developer) (`development-team`): Use when building complete frontend applications across React, Vue, and Angular frameworks requiring multi-framework expertise and full-sta…
@@ -126,8 +126,8 @@ Last synced: 2026-12-26T19:56:50.773Z (commit `ab51299` from https://github.com/
 
 ## Machine-Readable Catalog API
 - [Catalog Manifest](https://agytmpl.ryzone.de/catalog/manifest.json): Sync timestamp, commit hash, quality stats, and counts by type.
-- [Full Search Index](https://agytmpl.ryzone.de/catalog/search-index.json): Lightweight JSON array of all 1949 components.
-- [Skills JSON Shard](https://agytmpl.ryzone.de/catalog/skills.json): Complete metadata for all 921 skills.
+- [Full Search Index](https://agytmpl.ryzone.de/catalog/search-index.json): Lightweight JSON array of all 1950 components.
+- [Skills JSON Shard](https://agytmpl.ryzone.de/catalog/skills.json): Complete metadata for all 922 skills.
 - [Agents JSON Shard](https://agytmpl.ryzone.de/catalog/agents.json): Complete metadata for all 408 agents.
 - [Commands JSON Shard](https://agytmpl.ryzone.de/catalog/commands.json): Complete metadata for all 268 commands.
 - [Settings JSON Shard](https://agytmpl.ryzone.de/catalog/settings.json): Complete metadata for all 83 settings.
