@@ -8,7 +8,7 @@
     "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
     "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
     "targetSite": "ryzone.de",
-    "syncedAt": "2026-12-26T19:56:50.773Z",
+    "syncedAt": "2026-12-27T13:47:29.239Z",
     "sourceCommitSha": "ab51299514b05a9f85972951b98f197d4eecfbb8",
     "sourceCommitShort": "ab51299",
     "sourceCommitDate": "2026-12-22T03:13:40Z",
@@ -20,10 +20,10 @@
       "pushedAt": "2026-12-22T10:56:38Z"
     },
     "cronSchedule": "0 2 * * * (Europe/Berlin)",
-    "totalComponents": 1949,
+    "totalComponents": 1950,
     "totalUniqueCategories": 105,
     "counts": {
-      "skills": 921,
+      "skills": 922,
       "agents": 408,
       "commands": 268,
       "settings": 83,
@@ -34,7 +34,7 @@
     },
     "quality": {
       "treeValidated": true,
-      "verifiedRawUrls": 1949,
+      "verifiedRawUrls": 1950,
       "externalResolved": 130,
       "unresolvedRawUrls": 0
     },
@@ -44,10 +44,10 @@
       "version": "2.14.0",
       "mode": "static (--no-llm)",
       "policy": "strict",
-      "scannedAt": "2026-12-26T19:55:30.264306Z",
-      "totalScanned": 2175,
-      "passed": 1949,
-      "cleanZeroFindings": 1573,
+      "scannedAt": "2026-12-27T13:47:23.231968Z",
+      "totalScanned": 2176,
+      "passed": 1950,
+      "cleanZeroFindings": 1574,
       "passedWithLowFindings": 376,
       "blocked": 226,
       "blockedByReason": {
@@ -278,6 +278,33 @@
   "topByType": {
     "skills": [
       {
+        "id": "skills/creative-design/miralite-theme-creator",
+        "slug": "miralite-theme-creator",
+        "name": "MiraLite Theme Creator",
+        "type": "skills",
+        "category": "creative-design",
+        "description": "Create, validate, preview, and package custom display themes for MiraLite (Mirabox D69 / D69SE USB-HID desk display) compatible with the MiraLite-Plugins registry.",
+        "downloads": 0,
+        "author": "julian-schulte",
+        "license": "MIT",
+        "security": {
+          "status": "clean",
+          "score": 0,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 0,
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "version": "2.14.0"
+        },
+        "repoPath": "custom/miralite-theme-creator",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/MiraLite-Plugins/main/skills/miralite-theme-creator/SKILL.md",
+        "githubUrl": "https://github.com/julian-schulte/MiraLite-Plugins/tree/main/skills/miralite-theme-creator",
+        "antigravityKind": "SKILL.md",
+        "workspacePath": ".agents/skills/miralite-theme-creator/SKILL.md",
+        "globalPath": "~/.gemini/config/skills/miralite-theme-creator/SKILL.md",
+        "fileContent": "---\nname: miralite-theme-creator\ndescription: >-\n  Create, validate, preview, and package custom display themes for MiraLite (Mirabox D69 / D69SE USB-HID desk display) compatible with the MiraLite-Plugins registry.\n---\n\n# MiraLite Theme Creator\n\nAntigravity & Gemini skill synchronized from `julian-schulte/antigravity-templates` for **AGY TEMPLATES (ryzone.de)**.\n\n## Instructions\n\nCreate, validate, preview, and package custom display themes for MiraLite (Mirabox D69 / D69SE USB-HID desk display) compatible with the MiraLite-Plugins registry.\n\n## Antigravity Tooling\n\n- Use `read_file` to inspect files before making changes.\n- Use `edit_file` / `write_file` for clean, minimal updates.\n- Use `run_command` to run tests, linters, and production builds.\n"
+      },
+      {
         "id": "skills/creative-design/frontend-design",
         "slug": "frontend-design",
         "name": "Frontend Design",
@@ -293,7 +320,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -329,7 +356,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/code-reviewer/SKILL.md",
@@ -356,7 +383,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/senior-frontend/SKILL.md",
@@ -382,7 +409,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -417,7 +444,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -452,7 +479,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/creative-design/ui-design-system/SKILL.md",
@@ -478,7 +505,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -514,7 +541,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/web-development/react-best-practices/SKILL.md",
@@ -540,7 +567,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -575,7 +602,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/business-marketing/seo-optimizer/SKILL.md",
@@ -602,7 +629,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/brainstorming/SKILL.md",
@@ -629,7 +656,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/creative-design/canvas-design/SKILL.md",
@@ -656,7 +683,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/webapp-testing/SKILL.md",
@@ -682,7 +709,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/creative-design/mobile-design/SKILL.md",
@@ -708,7 +735,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -743,7 +770,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/senior-prompt-engineer/SKILL.md",
@@ -769,7 +796,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -804,7 +831,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/git-commit-helper/SKILL.md",
@@ -831,7 +858,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -866,7 +893,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/productivity/file-organizer/SKILL.md",
@@ -892,7 +919,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/document-processing/pdf-processing-pro/SKILL.md",
@@ -918,7 +945,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/react-best-practices/SKILL.md",
@@ -945,7 +972,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -964,32 +991,6 @@
         "workspacePath": ".agents/skills/mcp-builder/SKILL.md",
         "globalPath": "~/.gemini/config/skills/mcp-builder/SKILL.md",
         "fileContent": "---\nname: mcp-builder\ndescription: >-\n  Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).\n---\n\n# Mcp Builder\n\nAntigravity & Gemini skill synchronized from `julian-schulte/antigravity-templates` for **AGY TEMPLATES (ryzone.de)**.\n\n## Instructions\n\nGuide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).\n\n## Antigravity Tooling\n\n- Use `read_file` to inspect files before making changes.\n- Use `edit_file` / `write_file` for clean, minimal updates.\n- Use `run_command` to run tests, linters, and production builds.\n"
-      },
-      {
-        "id": "skills/creative-design/3d-web-experience",
-        "slug": "3d-web-experience",
-        "name": "3d Web Experience",
-        "type": "skills",
-        "category": "creative-design",
-        "description": "Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D scenes. Covers product configurators, 3D portfolios, immersive websites, and bringing depth to web experiences. Use when: 3D website, three.js, WebGL, react three fiber, 3D experience.",
-        "downloads": 0,
-        "author": "",
-        "security": {
-          "status": "clean",
-          "score": 0,
-          "severity": "LOW",
-          "recommendation": "SAFE",
-          "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
-          "version": "2.14.0"
-        },
-        "repoPath": "cli-tool/components/skills/creative-design/3d-web-experience/SKILL.md",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/skills/creative-design/3d-web-experience/SKILL.md",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/skills/creative-design/3d-web-experience/SKILL.md",
-        "antigravityKind": "SKILL.md",
-        "workspacePath": ".agents/skills/3d-web-experience/SKILL.md",
-        "globalPath": "~/.gemini/config/skills/3d-web-experience/SKILL.md",
-        "fileContent": "---\nname: 3d-web-experience\ndescription: >-\n  Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D scenes. Covers product configurators, 3D portfolios, immersive websites, and bringing depth to web experiences. Use when: 3D website, three.js, WebGL, react three fiber, 3D experience.\n---\n\n# 3d Web Experience\n\nAntigravity & Gemini skill synchronized from `julian-schulte/antigravity-templates` for **AGY TEMPLATES (ryzone.de)**.\n\n## Instructions\n\nExpert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D scenes. Covers product configurators, 3D portfolios, immersive websites, and bringing depth to web experiences. Use when: 3D website, three.js, WebGL, react three fiber, 3D experience.\n\n## Antigravity Tooling\n\n- Use `read_file` to inspect files before making changes.\n- Use `edit_file` / `write_file` for clean, minimal updates.\n- Use `run_command` to run tests, linters, and production builds.\n"
       }
     ],
     "agents": [
@@ -1008,7 +1009,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-team/frontend-developer.md",
@@ -1034,7 +1035,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-tools/code-reviewer.md",
@@ -1060,7 +1061,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-team/backend-architect.md",
@@ -1086,7 +1087,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-team/fullstack-developer.md",
@@ -1112,7 +1113,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/ai-specialists/prompt-engineer.md",
@@ -1138,7 +1139,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-tools/debugger.md",
@@ -1164,7 +1165,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/database/database-architect.md",
@@ -1190,7 +1191,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/programming-languages/python-pro.md",
@@ -1216,7 +1217,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/security/security-auditor.md",
@@ -1242,7 +1243,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-tools/context-manager.md",
@@ -1268,7 +1269,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 4,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1324,7 +1325,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/programming-languages/typescript-pro.md",
@@ -1350,7 +1351,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/expert-advisors/architect-review.md",
@@ -1376,7 +1377,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1411,7 +1412,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/data-ai/ai-engineer.md",
@@ -1437,7 +1438,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-tools/error-detective.md",
@@ -1463,7 +1464,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/expert-advisors/documentation-expert.md",
@@ -1489,7 +1490,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/ai-specialists/task-decomposition-expert.md",
@@ -1515,7 +1516,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/documentation/api-documenter.md",
@@ -1541,7 +1542,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/devops-infrastructure/deployment-engineer.md",
@@ -1567,7 +1568,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1609,7 +1610,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/web-tools/nextjs-architecture-expert.md",
@@ -1635,7 +1636,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/web-tools/seo-analyzer.md",
@@ -1661,7 +1662,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/documentation/technical-writer.md",
@@ -1689,7 +1690,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/testing/generate-tests.md",
@@ -1715,7 +1716,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/ultra-think.md",
@@ -1741,7 +1742,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/documentation/create-architecture-documentation.md",
@@ -1767,7 +1768,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/code-review.md",
@@ -1793,7 +1794,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/refactor-code.md",
@@ -1819,7 +1820,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/documentation/update-docs.md",
@@ -1845,7 +1846,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/team/architecture-review.md",
@@ -1871,7 +1872,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/project-management/todo.md",
@@ -1897,7 +1898,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/explain-code.md",
@@ -1923,7 +1924,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/project-management/create-prd.md",
@@ -1949,7 +1950,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1984,7 +1985,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2026,7 +2027,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/documentation/generate-api-documentation.md",
@@ -2052,7 +2053,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git/feature.md",
@@ -2078,7 +2079,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git/finish.md",
@@ -2104,7 +2105,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git/release.md",
@@ -2130,7 +2131,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2165,7 +2166,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/security/security-audit.md",
@@ -2191,7 +2192,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git/flow-status.md",
@@ -2217,7 +2218,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/database/supabase-schema-sync.md",
@@ -2243,7 +2244,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/all-tools.md",
@@ -2269,7 +2270,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/project-management/init-project.md",
@@ -2295,7 +2296,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/deployment/containerize-application.md",
@@ -2321,7 +2322,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git-workflow/create-pr.md",
@@ -2349,7 +2350,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/context-monitor.json",
@@ -2375,7 +2376,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/environment/performance-optimization.json",
@@ -2401,7 +2402,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/environment/development-utils.json",
@@ -2427,7 +2428,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/colorful-statusline.json",
@@ -2453,7 +2454,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/permissions/development-mode.json",
@@ -2479,7 +2480,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/permissions/allow-npm-commands.json",
@@ -2505,7 +2506,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/global/git-commit-settings.json",
@@ -2531,7 +2532,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/git-branch-statusline.json",
@@ -2557,7 +2558,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/permissions/allow-git-operations.json",
@@ -2583,7 +2584,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/api/vertex-configuration.json",
@@ -2609,7 +2610,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/telemetry/disable-telemetry.json",
@@ -2635,7 +2636,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/mcp/enable-all-project-servers.json",
@@ -2661,7 +2662,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/model/sonnet-opus-advisor-haiku-subagents.json",
@@ -2687,7 +2688,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/environment/bash-timeouts.json",
@@ -2713,7 +2714,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/permissions/additional-directories.json",
@@ -2739,7 +2740,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/project-info-statusline.json",
@@ -2765,7 +2766,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/mcp/mcp-timeouts.json",
@@ -2791,7 +2792,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/environment/privacy-focused.json",
@@ -2817,7 +2818,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2852,7 +2853,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2887,7 +2888,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/cleanup/retention-90-days.json",
@@ -2913,7 +2914,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2948,7 +2949,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2983,7 +2984,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/time-statusline.json",
@@ -3011,7 +3012,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/automation/simple-notifications.json",
@@ -3037,7 +3038,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/git-workflow/smart-commit.json",
@@ -3063,7 +3064,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/pre-tool/update-search-year.json",
@@ -3089,7 +3090,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3131,7 +3132,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3166,7 +3167,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3201,7 +3202,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/security/security-scanner.json",
@@ -3227,7 +3228,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/development-tools/nextjs-code-quality-enforcer.json",
@@ -3253,7 +3254,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3288,7 +3289,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/security/file-protection.json",
@@ -3314,7 +3315,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/development-tools/change-tracker.json",
@@ -3340,7 +3341,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/automation/agents-md-loader.json",
@@ -3366,7 +3367,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/post-tool/format-python-files.json",
@@ -3392,7 +3393,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/pre-tool/backup-before-edit.json",
@@ -3418,7 +3419,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/git-workflow/auto-git-add.json",
@@ -3444,7 +3445,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3479,7 +3480,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 5,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3542,7 +3543,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/development-tools/file-backup.json",
@@ -3568,7 +3569,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/development-tools/command-logger.json",
@@ -3594,7 +3595,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/automation/build-on-change.json",
@@ -3620,7 +3621,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 3,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3669,7 +3670,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/post-tool/git-add-changes.json",
@@ -3695,7 +3696,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3737,7 +3738,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/performance/performance-budget-guard.json",
@@ -3765,7 +3766,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/context7.json",
@@ -3791,7 +3792,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/integration/memory-integration.json",
@@ -3817,7 +3818,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/playwright-mcp-server.json",
@@ -3843,7 +3844,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/database/postgresql-integration.json",
@@ -3869,7 +3870,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/web/web-fetch.json",
@@ -3895,7 +3896,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/integration/github-integration.json",
@@ -3921,7 +3922,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/chrome-devtools.json",
@@ -3947,7 +3948,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/database/supabase.json",
@@ -3973,7 +3974,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/filesystem/filesystem-access.json",
@@ -3999,7 +4000,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/browser-use-mcp-server.json",
@@ -4025,7 +4026,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/playwright-mcp.json",
@@ -4051,7 +4052,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/database/mysql-integration.json",
@@ -4077,7 +4078,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/figma-dev-mode.json",
@@ -4103,7 +4104,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4138,7 +4139,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/deepgraph/deepgraph-nextjs.json",
@@ -4164,7 +4165,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/deepgraph/deepgraph-react.json",
@@ -4190,7 +4191,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/ios-simulator-mcp.json",
@@ -4216,7 +4217,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/deepgraph/deepgraph-typescript.json",
@@ -4242,7 +4243,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/serena.json",
@@ -4268,7 +4269,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/mcp-server-playwright.json",
@@ -4294,7 +4295,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/browsermcp.json",
@@ -4320,7 +4321,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/marketing/facebook-ads-mcp-server.json",
@@ -4346,7 +4347,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/productivity/notion.json",
@@ -4372,7 +4373,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/marketing/google-ads-mcp-server.json",
@@ -4401,7 +4402,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4444,7 +4445,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4480,7 +4481,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4516,7 +4517,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4559,7 +4560,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4595,7 +4596,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4631,7 +4632,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4667,7 +4668,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4703,7 +4704,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4739,7 +4740,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4782,7 +4783,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4818,7 +4819,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4854,7 +4855,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4890,7 +4891,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4926,7 +4927,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4962,7 +4963,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5005,7 +5006,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5041,7 +5042,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5077,7 +5078,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5113,7 +5114,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5149,7 +5150,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5185,7 +5186,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5221,7 +5222,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5264,7 +5265,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5302,7 +5303,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/design/stitch-design.json",
@@ -5329,7 +5330,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/design/stitch-build.json",
@@ -5356,7 +5357,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5399,7 +5400,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5435,7 +5436,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 7,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5506,7 +5507,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 3,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5556,7 +5557,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/design/stitch-utilities.json",
@@ -5583,7 +5584,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/quality-gates/ratchet.json",
@@ -5610,7 +5611,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/productivity/household-quality-advisor.json",
@@ -5637,7 +5638,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/productivity/o-plus-plus.json",
@@ -5664,7 +5665,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/quality-gates/red-first-review.json",
@@ -5691,7 +5692,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5727,7 +5728,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5763,7 +5764,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/finance/senpi-agent.json",
@@ -5790,7 +5791,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-26T19:55:30.264306Z",
+          "scannedAt": "2026-12-27T13:47:23.231968Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/sports/soccer-data.json",
