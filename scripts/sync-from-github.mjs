@@ -960,6 +960,14 @@ async function main() {
         `- [${m.name}](${SITE_ORIGIN}/mcps/${encodeURIComponent(m.slug)}) (\`${m.category}\`): ${shortLine(m.description, 140)}`,
     ),
     '',
+    '## Browse by Category',
+    `- [All ${totalUniqueCategories} Categories](${SITE_ORIGIN}/categories): Topic directory across all component types.`,
+    ...Object.entries(globalCategoryCounts)
+      .filter(([, count]) => count >= 15)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 20)
+      .map(([slug, count]) => `- [${cleanDisplayName(slug, slug)}](${SITE_ORIGIN}/categories/${encodeURIComponent(slug)}): ${count} verified components`),
+    '',
     '## Machine-Readable Catalog API',
     `- [Catalog Manifest](${SITE_ORIGIN}/catalog/manifest.json): Sync timestamp, commit hash, quality stats, and counts by type.`,
     `- [Full Search Index](${SITE_ORIGIN}/catalog/search-index.json): Lightweight JSON array of all ${totalComponents} components.`,
@@ -1004,6 +1012,15 @@ async function main() {
   const sitemapEntries = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'daily' },
     ...TYPES.map((t) => ({ loc: `${SITE_ORIGIN}/${t}`, priority: '0.9', changefreq: 'daily' })),
+    { loc: `${SITE_ORIGIN}/categories`, priority: '0.9', changefreq: 'daily' },
+    ...Object.entries(globalCategoryCounts)
+      .filter(([, count]) => count >= 15)
+      .sort((a, b) => b[1] - a[1])
+      .map(([slug]) => ({
+        loc: `${SITE_ORIGIN}/categories/${encodeURIComponent(slug)}`,
+        priority: '0.85',
+        changefreq: 'weekly',
+      })),
     { loc: `${SITE_ORIGIN}/collections`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/security`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/stats`, priority: '0.7', changefreq: 'daily' },

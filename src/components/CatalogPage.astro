@@ -2,7 +2,14 @@
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TypeIcon from './TypeIcon.astro';
 import { TYPE_META } from '../data/typeMeta';
-import { CATEGORIES_BY_TYPE } from '../data/catalog';
+import { COMPONENTS_BY_TYPE } from '../data/catalog';
+import {
+  getAllGlobalCategories,
+  getCategoryStatsForType,
+  TYPE_SEO_GUIDES,
+} from '../data/categories';
+import { CURATED_COLLECTIONS } from '../data/collections';
+import { SITE_CONFIG, withBase } from '../config/site';
 import type { ComponentType } from '../data/antigravity';
 
 interface Props {
@@ -11,45 +18,94 @@ interface Props {
 
 const { type } = Astro.props;
 const meta = TYPE_META[type];
-const categories = CATEGORIES_BY_TYPE[type] || [];
+const categoryStats = getCategoryStatsForType(type);
+const totalGlobalCategories = getAllGlobalCategories().length;
+const INLINE_LIMIT = 8;
+const topInlineCats = categoryStats.slice(0, INLINE_LIMIT);
+const overflowCats = categoryStats.slice(INLINE_LIMIT);
+const seoGuide = TYPE_SEO_GUIDES[type];
+const sampleItems = (COMPONENTS_BY_TYPE[type] || []).slice(0, 12);
+
 const CORE_MOBILE_TYPES: ComponentType[] = ['skills', 'agents', 'commands', 'settings', 'hooks'];
 const mobilePillTypes: ComponentType[] = CORE_MOBILE_TYPES.includes(type)
   ? CORE_MOBILE_TYPES
   : [...CORE_MOBILE_TYPES.slice(0, 4), type];
 const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
+
+const relatedCollections = CURATED_COLLECTIONS.filter((col) =>
+  col.componentIds.some((id) => id.startsWith(`${type}:`)),
+).slice(0, 3);
+
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${meta.pageTitle} — AGY TEMPLATES`,
+  description: `${meta.subtitle}. ${seoGuide.summary}`,
+  url: `${SITE_CONFIG.siteUrl}/${type}`,
+  isPartOf: {
+    '@id': `${SITE_CONFIG.siteUrl}/#website`,
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: meta.displayCount,
+    itemListElement: sampleItems.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      url: `${SITE_CONFIG.siteUrl}/${type}/${encodeURIComponent(item.slug)}`,
+    })),
+  },
+};
 ---
 
 <DashboardLayout
   title={`${meta.pageTitle} — AGY TEMPLATES`}
-  description={meta.subtitle}
+  description={`${meta.subtitle} Browse ${meta.displayCount.toLocaleString('en-US')} verified templates across ${categoryStats.length} categories for Google Antigravity & Gemini.`}
   activeNav={type}
+  extraJsonLd={collectionJsonLd}
 >
   <!-- Category Hero Band (RYZONE Dark Glass) -->
   <div
-    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-0 sm:min-h-[173px] flex items-center"
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-5 sm:py-7 flex items-center"
     style={`background: ${meta.heroGradient};`}
   >
-    <div class="w-full max-w-7xl mx-auto flex items-center gap-4 sm:gap-5 ry-hero-stagger">
+    <div class="w-full max-w-7xl mx-auto flex items-start sm:items-center gap-4 sm:gap-5 ry-hero-stagger">
       <div
-        class="w-12 h-12 sm:w-[72px] sm:h-[72px] rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
+        class="w-12 h-12 sm:w-[68px] sm:h-[68px] rounded-xl flex items-center justify-center shrink-0 border shadow-[0_0_24px_var(--ry-green-glow)]"
         style={`background-color: ${meta.tintBg}; border-color: var(--ry-green-border); color: var(--ry-green);`}
       >
-        <TypeIcon type={type} size={32} class="sm:w-[38px] sm:h-[38px]" />
+        <TypeIcon type={type} size={30} class="sm:w-[34px] sm:h-[34px]" />
       </div>
-      <div class="min-w-0">
+      <div class="min-w-0 flex-1">
         <h1 class="font-display text-[34px] sm:text-[46px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.95]">
           {meta.pageTitle}
         </h1>
-        <p class="text-[13px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1">
+        <p class="text-[13px] sm:text-[14.5px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1">
           {meta.subtitle}
         </p>
+        <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+          <span class="text-[var(--ry-green)] font-semibold">
+            {meta.displayCount.toLocaleString('en-US')} verified
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{categoryStats.length} categories</span>
+          <span aria-hidden="true">·</span>
+          <code class="text-[var(--color-text-secondary)]">{meta.antigravityTarget}</code>
+          <span aria-hidden="true" class="hidden sm:inline">·</span>
+          <a
+            href={withBase('/security')}
+            class="hidden sm:inline hover:text-[var(--ry-green)] transition-colors"
+          >
+            NVIDIA SkillSpector Gate
+          </a>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Mobile Horizontal Category Pills -->
+  <!-- Mobile Horizontal Type Pills -->
   <nav
-    aria-label="Component categories"
+    aria-label="Component types"
     class="md:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4 pt-3 pb-0"
   >
     {mobilePillTypes.map((bt) => {
@@ -70,28 +126,144 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
       );
     })}
     <a
-      href={TYPE_META.skills.href.replace(/\/skills$/, '/collections')}
+      href={withBase('/categories')}
       class="shrink-0 px-3.5 py-1.5 rounded-full font-ui-mono text-[12px] font-bold border transition-colors whitespace-nowrap bg-[var(--color-surface-2)] border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
     >
-      Collections
+      Categories
     </a>
   </nav>
 
   <!-- Main Catalog Container -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-8">
     <slot name="before-filters" />
 
-    <!-- Filter Controls Bar -->
-    <div class="flex flex-wrap items-center gap-2.5 mb-5 sm:mb-6">
-      <div class="hidden sm:block relative flex-1 min-w-[120px] max-w-md">
+    <!-- Browse by Category Bar (Replaces Long Unsearchable Dropdown) -->
+    {categoryStats.length > 1 && (
+      <section class="cat-browse-bar" aria-label={`Browse ${meta.label} by category`}>
+        <div class="cat-browse-head">
+          <span class="cat-browse-title">
+            Browse by Category ({categoryStats.length})
+          </span>
+          <div class="flex items-center gap-3">
+            <a
+              id="catalog-dedicated-cat-link"
+              href={withBase('/categories')}
+              class="hidden font-ui-mono text-[11.5px] font-semibold text-[var(--ry-green)] hover:underline"
+            >
+              Open full category page →
+            </a>
+            <a
+              href={withBase('/categories')}
+              class="font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)] hover:text-[var(--ry-green)] transition-colors"
+            >
+              All {totalGlobalCategories} categories →
+            </a>
+          </div>
+        </div>
+
+        <div class="cat-browse-pills" id="catalog-category-pills" role="group" aria-label="Filter by category">
+          <button
+            type="button"
+            class="cat-pill is-active"
+            data-cat-pill="all"
+            aria-pressed="true"
+          >
+            <span>All</span>
+            <span class="cat-pill-count">{meta.displayCount}</span>
+          </button>
+
+          {topInlineCats.map((cat) => (
+            <button
+              type="button"
+              class="cat-pill"
+              data-cat-pill={cat.slug}
+              data-cat-label={cat.label}
+              data-cat-dedicated={cat.hasDedicatedPage ? 'true' : 'false'}
+              aria-pressed="false"
+            >
+              <span>{cat.label}</span>
+              <span class="cat-pill-count">{cat.count}</span>
+            </button>
+          ))}
+
+          {overflowCats.length > 0 && (
+            <button
+              type="button"
+              id="catalog-more-cats-toggle"
+              class="cat-pill cat-pill-more"
+              aria-expanded="false"
+              aria-controls="catalog-more-cats-drawer"
+            >
+              <span id="catalog-more-cats-label">More (+{overflowCats.length})</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          )}
+        </div>
+
+        {overflowCats.length > 0 && (
+          <div id="catalog-more-cats-drawer" class="cat-more-drawer hidden">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-tertiary)] pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  id="catalog-category-filter-input"
+                  type="text"
+                  placeholder="Filter categories..."
+                  aria-label="Filter categories by name"
+                  class="w-full h-8 pl-8 pr-3 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[12px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:outline-none focus:border-[var(--color-accent)]"
+                />
+              </div>
+              <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">
+                {overflowCats.length} more categories in {meta.label}
+              </span>
+            </div>
+
+            <div class="cat-browse-pills" id="catalog-overflow-pills">
+              {overflowCats.map((cat) => (
+                <button
+                  type="button"
+                  class="cat-pill"
+                  data-cat-pill={cat.slug}
+                  data-cat-label={cat.label}
+                  data-cat-search={`${cat.slug} ${cat.label.toLowerCase()}`}
+                  data-cat-dedicated={cat.hasDedicatedPage ? 'true' : 'false'}
+                  aria-pressed="false"
+                >
+                  <span>{cat.label}</span>
+                  <span class="cat-pill-count">{cat.count}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+    )}
+
+    <!-- Clean Aligned Filter Controls Bar -->
+    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+      <div class="relative flex-1 min-w-[200px] max-w-md">
         <svg
-          width="16"
-          height="16"
+          width="15"
+          height="15"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
-          class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-tertiary)] pointer-events-none"
+          class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-tertiary)] pointer-events-none"
           aria-hidden="true"
         >
           <circle cx="11" cy="11" r="8" />
@@ -100,31 +272,20 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
         <input
           id="catalog-search-input"
           type="text"
-          placeholder="Search components..."
-          aria-label="Search components in this section"
-          class="w-full h-[42px] pl-9 pr-3 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
+          placeholder={`Search ${meta.label.toLowerCase()}...`}
+          aria-label={`Search ${meta.label.toLowerCase()} in this section`}
+          class="w-full h-[40px] pl-10 pr-3.5 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
         />
       </div>
-
-      <select
-        id="catalog-category-select"
-        aria-label="Filter by category"
-        class="flex-1 sm:flex-none min-w-0 sm:min-w-[140px] lg:min-w-[190px] h-[42px] px-3 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] font-medium text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
-      >
-        <option value="all">All categories</option>
-        {categories.map((cat) => (
-          <option value={cat}>{cat}</option>
-        ))}
-      </select>
 
       <button
         id="catalog-filters-toggle"
         type="button"
-        class="shrink-0 flex h-[42px] items-center gap-2 px-3 text-[13px] font-ui-mono font-semibold rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+        class="shrink-0 flex h-[40px] items-center gap-2 px-3.5 text-[12.5px] font-ui-mono font-semibold rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
         aria-expanded="false"
         aria-controls="catalog-extra-filters"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="4" y1="21" x2="4" y2="14" />
           <line x1="4" y1="10" x2="4" y2="3" />
           <line x1="12" y1="21" x2="12" y2="12" />
@@ -135,18 +296,18 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
           <line x1="9" y1="8" x2="15" y2="8" />
           <line x1="17" y1="16" x2="23" y2="16" />
         </svg>
-        <span class="hidden sm:inline">Filters</span>
+        <span>Filters</span>
       </button>
 
-      <div class="hidden sm:inline-flex items-center h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-1">
+      <div class="hidden sm:inline-flex items-center gap-0.5 h-[40px] rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-1">
         <button
           type="button"
           id="view-grid-btn"
-          class="p-1.5 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer"
+          class="h-full px-2 rounded-md bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer inline-flex items-center justify-center"
           aria-label="Grid view"
           title="Grid view"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" />
             <rect x="14" y="3" width="7" height="7" />
             <rect x="14" y="14" width="7" height="7" />
@@ -156,11 +317,11 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
         <button
           type="button"
           id="view-list-btn"
-          class="p-1.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+          class="h-full px-2 rounded-md text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer inline-flex items-center justify-center"
           aria-label="List view"
           title="List view"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="8" y1="6" x2="21" y2="6" />
             <line x1="8" y1="12" x2="21" y2="12" />
             <line x1="8" y1="18" x2="21" y2="18" />
@@ -172,16 +333,23 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
       </div>
 
       <div class="hidden sm:flex items-center gap-2 ml-auto">
-        <span class="text-[12.5px] text-[var(--color-text-tertiary)] whitespace-nowrap">Sort by</span>
-        <select
-          id="catalog-sort-select"
-          aria-label="Sort components"
-          class="h-[42px] px-3 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] font-medium text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
-        >
-          <option value="featured">Featured</option>
-          <option value="name">Alphabetical</option>
-          <option value="category">By Category</option>
-        </select>
+        <label for="catalog-sort-select" class="text-[12.5px] text-[var(--color-text-tertiary)] whitespace-nowrap">
+          Sort by
+        </label>
+        <div class="cat-select-wrap">
+          <select
+            id="catalog-sort-select"
+            aria-label="Sort components"
+            class="h-[40px] pl-3.5 bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-lg text-[13px] font-medium text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
+          >
+            <option value="featured">Featured</option>
+            <option value="name">Alphabetical</option>
+            <option value="category">By Category</option>
+          </select>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" class="cat-select-chevron" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
       </div>
     </div>
 
@@ -197,12 +365,6 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
         </span>
       </div>
       <div class="flex items-center gap-2">
-        <input
-          id="mobile-catalog-search"
-          type="text"
-          placeholder="Filter by keyword..."
-          class="sm:hidden h-8 px-2.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-0)] text-[12px] text-[var(--color-text-primary)]"
-        />
         <button
           type="button"
           id="catalog-reset-filters"
@@ -214,15 +376,15 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
     </div>
 
     <!-- Sub-toolbar -->
-    <div class="flex items-center justify-between gap-3 mb-5 sm:mb-6">
-      <div class="flex items-center gap-3">
-        <span id="catalog-count-label" class="text-[13px] text-[var(--color-text-secondary)]">
+    <div class="flex items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span id="catalog-count-label" class="text-[13px] text-[var(--color-text-secondary)] tabular-nums">
           {meta.displayCount.toLocaleString('en-US')} components
         </span>
         <button
           id="add-page-to-stack-btn"
           type="button"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[12px] font-medium text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-3)] transition-colors cursor-pointer"
+          class="hidden sm:inline-flex items-center gap-1.5 h-[32px] px-3 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[12px] font-medium text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-3)] transition-colors cursor-pointer"
         >
           + Add Page to Stack
         </button>
@@ -267,7 +429,7 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
         No components match your filter
       </p>
       <p class="text-[12.5px] text-[var(--color-text-tertiary)] mt-1">
-        Try clearing your keyword or selecting "All categories".
+        Try clearing your keyword or selecting "All".
       </p>
     </div>
 
@@ -293,6 +455,72 @@ const skeletonCount = Math.min(8, Math.max(4, meta.displayCount));
         </button>
       </div>
     )}
+
+    <!-- Server-Rendered SEO Context & Internal Category Links -->
+    <section
+      aria-labelledby="catalog-seo-heading"
+      class="mt-12 pt-8 border-t border-[var(--color-border)] grid grid-cols-1 lg:grid-cols-12 gap-6 text-[13px] leading-relaxed text-[var(--color-text-secondary)]"
+    >
+      <div class="lg:col-span-7 space-y-2.5">
+        <h2
+          id="catalog-seo-heading"
+          class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]"
+        >
+          About Antigravity {meta.label}
+        </h2>
+        <p>{seoGuide.summary}</p>
+        <p>{seoGuide.howItWorks}</p>
+        <p class="text-[12px] text-[var(--color-text-tertiary)]">
+          Install target: <code class="font-ui-mono text-[var(--color-text-primary)]">{seoGuide.installPath}</code> ·
+          Every entry passes the strict{' '}
+          <a href={withBase('/security')} class="text-[var(--ry-green)] hover:underline">
+            NVIDIA SkillSpector Security Gate
+          </a>{' '}
+          before publication.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 space-y-3">
+        <h3 class="font-ui-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[var(--color-text-tertiary)]">
+          Popular {meta.label} Categories
+        </h3>
+        <div class="flex flex-wrap gap-1.5">
+          {categoryStats.slice(0, 12).map((cat) => (
+            <a
+              href={
+                cat.hasDedicatedPage
+                  ? withBase(`/categories/${encodeURIComponent(cat.slug)}`)
+                  : withBase(`/${type}?category=${encodeURIComponent(cat.slug)}`)
+              }
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-1)] text-[12px] text-[var(--color-text-secondary)] hover:border-[var(--ry-green-border)] hover:text-[var(--ry-green)] transition-colors"
+            >
+              <span>{cat.label}</span>
+              <span class="font-ui-mono text-[10.5px] text-[var(--color-text-tertiary)]">
+                {cat.count}
+              </span>
+            </a>
+          ))}
+        </div>
+
+        {relatedCollections.length > 0 && (
+          <div class="pt-1">
+            <h3 class="font-ui-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[var(--color-text-tertiary)] mb-1.5">
+              Related Bundles
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {relatedCollections.map((col) => (
+                <a
+                  href={withBase(`/collections#${col.slug}`)}
+                  class="text-[12px] font-medium text-[var(--ry-green)] hover:underline"
+                >
+                  {col.title} →
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
   </div>
 
   <script src="../scripts/catalog-page.ts"></script>

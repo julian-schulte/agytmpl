@@ -129,7 +129,7 @@ const categoryBadge = (name: string) => {
           </a>
 
           <a
-            href="#categories"
+            href={withBase('/categories')}
             class="ry-stat-card group relative rounded-2xl border ry-glass ry-card-interactive px-3 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-center text-center overflow-hidden"
             title="Unique categories across all component types on GitHub"
           >
@@ -183,17 +183,17 @@ const categoryBadge = (name: string) => {
             </p>
           </div>
           <a
-            href={withBase('/skills')}
+            href={withBase('/categories')}
             class="font-ui-mono text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--ry-green)] whitespace-nowrap transition-colors"
           >
-            Browse all →
+            Browse all {totalUniqueCategories} →
           </a>
         </div>
 
         <div class="home-grid">
           {TOP_CATEGORIES.map((cat) => (
             <a
-              href={withBase(`/skills?category=${encodeURIComponent(cat.slug)}`)}
+              href={withBase(`/categories/${encodeURIComponent(cat.slug)}`)}
               class="home-card group flex items-center gap-3 min-w-0 rounded-xl border ry-glass ry-card-interactive px-3.5 py-3"
             >
               <span class="w-10 h-10 rounded-lg border border-[var(--ry-green-border)] bg-[var(--ry-green-subtle)] text-[var(--ry-green)] font-ui-mono text-[12px] font-bold tracking-[0.06em] flex items-center justify-center shrink-0 transition-shadow group-hover:shadow-[0_0_16px_var(--ry-green-glow)]">

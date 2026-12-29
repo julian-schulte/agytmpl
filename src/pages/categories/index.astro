@@ -1,0 +1,168 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import { getAllGlobalCategories } from '../../data/categories';
+import { CATALOG_MANIFEST } from '../../data/catalog';
+import { TYPE_META } from '../../data/typeMeta';
+import { SITE_CONFIG, withBase } from '../../config/site';
+import type { ComponentType } from '../../data/antigravity';
+
+const allCategories = getAllGlobalCategories();
+const featuredCategories = allCategories.filter((c) => c.hasDedicatedPage);
+const compactCategories = allCategories.filter((c) => !c.hasDedicatedPage);
+
+const categoriesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Browse Antigravity Templates by Category — AGY TEMPLATES',
+  description: `Explore ${allCategories.length} categories covering ${CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} verified Antigravity & Gemini skills, agents, commands, hooks, MCPs, and plugins.`,
+  url: `${SITE_CONFIG.siteUrl}/categories`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: featuredCategories.length,
+    itemListElement: featuredCategories.slice(0, 20).map((cat, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: cat.label,
+      url: `${SITE_CONFIG.siteUrl}/categories/${encodeURIComponent(cat.slug)}`,
+    })),
+  },
+};
+---
+
+<DashboardLayout
+  title={`Browse by Category (${allCategories.length}) — AGY TEMPLATES`}
+  description={`Browse ${CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} NVIDIA SkillSpector-verified Antigravity & Gemini templates organized into ${allCategories.length} categories across skills, agents, commands, hooks, MCPs, and plugins.`}
+  activeNav="categories"
+  extraJsonLd={categoriesJsonLd}
+>
+  <div
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-6 sm:py-8"
+    style="background: linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-7xl mx-auto ry-hero-stagger">
+      <h1 class="font-display text-[36px] sm:text-[48px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.94]">
+        Browse by Category
+      </h1>
+      <p class="text-[13.5px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1.5">
+        {allCategories.length} topic categories across {CATALOG_MANIFEST.totalComponents.toLocaleString('en-US')} NVIDIA SkillSpector-verified skills, agents, commands, hooks, MCP servers, settings, mods, and plugins.
+      </p>
+
+      <div class="mt-4 max-w-md relative">
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-tertiary)] pointer-events-none"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="categories-index-search"
+          type="text"
+          placeholder="Filter categories (e.g. security, database, design)..."
+          aria-label="Filter categories"
+          class="w-full h-[40px] pl-10 pr-3.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[13px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:outline-none focus:border-[var(--color-accent)]"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
+    <!-- Featured Categories with Dedicated SEO Hubs -->
+    <section aria-labelledby="featured-categories-heading">
+      <div class="flex items-baseline justify-between gap-3 mb-4">
+        <div>
+          <h2 id="featured-categories-heading" class="font-display text-[26px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            Main Category Hubs
+          </h2>
+          <p class="text-[12.5px] text-[var(--color-text-tertiary)] mt-0.5">
+            {featuredCategories.length} major topics with dedicated cross-type directory pages
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5" id="categories-featured-grid">
+        {featuredCategories.map((cat) => {
+          const typeBreakdown = (Object.entries(cat.byType) as Array<[ComponentType, number]>)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 4);
+          return (
+            <a
+              href={withBase(`/categories/${encodeURIComponent(cat.slug)}`)}
+              data-cat-card-search={`${cat.slug} ${cat.label.toLowerCase()} ${cat.description.toLowerCase()}`}
+              class="group rounded-xl border ry-glass ry-card-interactive p-4 flex flex-col gap-2.5 min-w-0"
+            >
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-ui-mono text-[14.5px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors truncate">
+                  {cat.label}
+                </h3>
+                <span class="font-ui-mono text-[11.5px] font-semibold text-[var(--ry-green)] tabular-nums shrink-0">
+                  {cat.total}
+                </span>
+              </div>
+
+              <p class="text-[12px] text-[var(--color-text-secondary)] leading-[1.55] line-clamp-2 flex-1">
+                {cat.description}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                {typeBreakdown.map(([t, count]) => (
+                  <span class="px-2 py-0.5 rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[10.5px] text-[var(--color-text-tertiary)]">
+                    {TYPE_META[t].label} {count}
+                  </span>
+                ))}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Additional Niche Categories -->
+    {compactCategories.length > 0 && (
+      <section aria-labelledby="niche-categories-heading">
+        <div class="mb-3">
+          <h2 id="niche-categories-heading" class="font-display text-[24px] leading-none font-bold uppercase text-[var(--color-text-primary)]">
+            More Specialized Topics
+          </h2>
+          <p class="text-[12.5px] text-[var(--color-text-tertiary)] mt-0.5">
+            {compactCategories.length} focused categories — opens filtered directly inside its primary component catalog
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="categories-niche-list">
+          {compactCategories.map((cat) => (
+            <a
+              href={withBase(`/${cat.primaryType}?category=${encodeURIComponent(cat.slug)}`)}
+              data-cat-card-search={`${cat.slug} ${cat.label.toLowerCase()}`}
+              class="cat-pill"
+            >
+              <span>{cat.label}</span>
+              <span class="cat-pill-count">{cat.total}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('categories-index-search');
+      if (!input) return;
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-cat-card-search]'));
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        for (var i = 0; i < items.length; i++) {
+          var hay = items[i].getAttribute('data-cat-card-search') || '';
+          items[i].classList.toggle('hidden', Boolean(q) && hay.indexOf(q) === -1);
+        }
+      });
+    })();
+  </script>
+</DashboardLayout>

@@ -13,8 +13,6 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
   const previewMode = new URLSearchParams(window.location.search).get('loading');
 
   const searchInput = document.getElementById('catalog-search-input') as HTMLInputElement | null;
-  const mobileSearch = document.getElementById('mobile-catalog-search') as HTMLInputElement | null;
-  const catSelect = document.getElementById('catalog-category-select') as HTMLSelectElement | null;
   const sortSelect = document.getElementById('catalog-sort-select') as HTMLSelectElement | null;
   const countLabel = document.getElementById('catalog-count-label');
   const emptyState = document.getElementById('catalog-empty-state');
@@ -29,10 +27,62 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
   const nextBtn = document.getElementById('catalog-next-btn') as HTMLButtonElement | null;
   const pageIndicator = document.getElementById('catalog-page-indicator');
 
+  const catPills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat-pill]'));
+  const moreToggleBtn = document.getElementById('catalog-more-cats-toggle');
+  const moreDrawer = document.getElementById('catalog-more-cats-drawer');
+  const catFilterInput = document.getElementById('catalog-category-filter-input') as HTMLInputElement | null;
+  const overflowPills = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('#catalog-overflow-pills [data-cat-pill]'),
+  );
+  const dedicatedCatLink = document.getElementById('catalog-dedicated-cat-link') as HTMLAnchorElement | null;
+
   const PAGE_SIZE = 24;
   let currentPage = 1;
+  let selectedCategory = 'all';
   let fullList: ClientCatalogItem[] | null = null;
   const typeIconSvg = renderTypeIconSvg(pageType, 20);
+
+  function syncCategoryPillUI() {
+    let activePill: HTMLButtonElement | null = null;
+    for (const pill of catPills) {
+      const isMatch = (pill.dataset.catPill || 'all') === selectedCategory;
+      pill.classList.toggle('is-active', isMatch);
+      pill.setAttribute('aria-pressed', String(isMatch));
+      if (isMatch) activePill = pill;
+    }
+
+    if (dedicatedCatLink) {
+      const hasDedicated =
+        selectedCategory !== 'all' && activePill?.dataset.catDedicated === 'true';
+      if (hasDedicated) {
+        const label = activePill?.dataset.catLabel || selectedCategory;
+        dedicatedCatLink.href = `${basePrefix}/categories/${encodeURIComponent(selectedCategory)}`;
+        dedicatedCatLink.textContent = `Open full ${label} hub →`;
+        dedicatedCatLink.classList.remove('hidden');
+      } else {
+        dedicatedCatLink.classList.add('hidden');
+      }
+    }
+
+    if (activePill && overflowPills.includes(activePill) && moreDrawer && moreToggleBtn) {
+      moreDrawer.classList.remove('hidden');
+      moreToggleBtn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  function updateCategoryQueryParam(slug: string) {
+    try {
+      const url = new URL(window.location.href);
+      if (slug === 'all') {
+        url.searchParams.delete('category');
+      } else {
+        url.searchParams.set('category', slug);
+      }
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    } catch {
+      // ignore history errors
+    }
+  }
 
   function renderCardSecurityBadge(item: ClientCatalogItem): string {
     const sec = item.security;
@@ -127,8 +177,8 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
 
   function renderFromFullList() {
     if (!fullList || !grid) return;
-    const q = (searchInput?.value || mobileSearch?.value || '').trim().toLowerCase();
-    const cat = catSelect ? catSelect.value : 'all';
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const cat = selectedCategory;
     const sortBy = sortSelect ? sortSelect.value : 'featured';
 
     const matches = fullList.filter((item) => {
@@ -199,17 +249,39 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
   }
 
   // Apply URL ?category= filter immediately so initial render matches
-  const urlCat = new URLSearchParams(window.location.search).get('category');
-  if (urlCat && catSelect) {
-    const opts = Array.from(catSelect.options);
-    if (opts.some((o) => o.value === urlCat)) {
-      catSelect.value = urlCat;
-    }
+  const urlCat = new URLSearchParams(window.location.search).get('category')?.trim().toLowerCase();
+  if (urlCat && catPills.some((p) => p.dataset.catPill === urlCat)) {
+    selectedCategory = urlCat;
+  }
+  syncCategoryPillUI();
+
+  for (const pill of catPills) {
+    pill.addEventListener('click', () => {
+      selectedCategory = pill.dataset.catPill || 'all';
+      syncCategoryPillUI();
+      updateCategoryQueryParam(selectedCategory);
+      onFilterChanged();
+    });
   }
 
+  moreToggleBtn?.addEventListener('click', () => {
+    if (!moreDrawer) return;
+    const isHidden = moreDrawer.classList.toggle('hidden');
+    moreToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+    if (!isHidden) {
+      catFilterInput?.focus();
+    }
+  });
+
+  catFilterInput?.addEventListener('input', () => {
+    const q = catFilterInput.value.trim().toLowerCase();
+    for (const pill of overflowPills) {
+      const hay = (pill.dataset.catSearch || pill.textContent || '').toLowerCase();
+      pill.classList.toggle('hidden', Boolean(q) && !hay.includes(q));
+    }
+  });
+
   searchInput?.addEventListener('input', onFilterChanged);
-  mobileSearch?.addEventListener('input', onFilterChanged);
-  catSelect?.addEventListener('change', onFilterChanged);
   sortSelect?.addEventListener('change', onFilterChanged);
 
   prevBtn?.addEventListener('click', () => {
@@ -236,8 +308,13 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
 
   resetBtn?.addEventListener('click', () => {
     if (searchInput) searchInput.value = '';
-    if (mobileSearch) mobileSearch.value = '';
-    if (catSelect) catSelect.value = 'all';
+    if (catFilterInput) {
+      catFilterInput.value = '';
+      overflowPills.forEach((p) => p.classList.remove('hidden'));
+    }
+    selectedCategory = 'all';
+    syncCategoryPillUI();
+    updateCategoryQueryParam('all');
     if (sortSelect) sortSelect.value = 'featured';
     currentPage = 1;
     if (fullList) renderFromFullList();
@@ -256,17 +333,17 @@ import { escapeHtml, formatAcronyms, renderTypeIconSvg } from './type-icons';
       grid.classList.remove('md:grid-cols-1');
       grid.classList.add('md:grid-cols-2');
       viewGridBtn.className =
-        'p-1.5 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer';
+        'h-full px-2 rounded-md bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer inline-flex items-center justify-center';
       viewListBtn.className =
-        'p-1.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer';
+        'h-full px-2 rounded-md text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer inline-flex items-center justify-center';
     });
     viewListBtn.addEventListener('click', () => {
       grid.classList.remove('md:grid-cols-2');
       grid.classList.add('md:grid-cols-1');
       viewListBtn.className =
-        'p-1.5 rounded bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer';
+        'h-full px-2 rounded-md bg-[var(--color-surface-0)] text-[var(--color-text-primary)] shadow-xs cursor-pointer inline-flex items-center justify-center';
       viewGridBtn.className =
-        'p-1.5 rounded text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer';
+        'h-full px-2 rounded-md text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer inline-flex items-center justify-center';
     });
   }
 

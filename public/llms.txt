@@ -124,6 +124,29 @@ Last synced: 2026-12-27T13:47:29.239Z (commit `ab51299` from https://github.com/
 - [Markitdown](https://agytmpl.ryzone.de/mcps/markitdown) (`devtools`): Convert various file formats (PDF, Word, Excel, images, audio) to Markdown.
 - [Deepgraph Nextjs](https://agytmpl.ryzone.de/mcps/deepgraph-nextjs) (`deepgraph`): Deep code analysis and visualization for Next.js projects. Understand component relationships, dependencies, and architecture patterns.
 
+## Browse by Category
+- [All 105 Categories](https://agytmpl.ryzone.de/categories): Topic directory across all component types.
+- [Development](https://agytmpl.ryzone.de/categories/development): 233 verified components
+- [Scientific](https://agytmpl.ryzone.de/categories/scientific): 124 verified components
+- [AI Research](https://agytmpl.ryzone.de/categories/ai-research): 109 verified components
+- [Productivity](https://agytmpl.ryzone.de/categories/productivity): 93 verified components
+- [DevTools](https://agytmpl.ryzone.de/categories/devtools): 77 verified components
+- [Business Marketing](https://agytmpl.ryzone.de/categories/business-marketing): 69 verified components
+- [Security](https://agytmpl.ryzone.de/categories/security): 58 verified components
+- [Programming Languages](https://agytmpl.ryzone.de/categories/programming-languages): 49 verified components
+- [Expert Advisors](https://agytmpl.ryzone.de/categories/expert-advisors): 49 verified components
+- [Google Workspace](https://agytmpl.ryzone.de/categories/google-workspace): 46 verified components
+- [Database](https://agytmpl.ryzone.de/categories/database): 43 verified components
+- [Development Tools](https://agytmpl.ryzone.de/categories/development-tools): 41 verified components
+- [Data AI](https://agytmpl.ryzone.de/categories/data-ai): 39 verified components
+- [DevOps Infrastructure](https://agytmpl.ryzone.de/categories/devops-infrastructure): 39 verified components
+- [Web Data](https://agytmpl.ryzone.de/categories/web-data): 37 verified components
+- [Creative Design](https://agytmpl.ryzone.de/categories/creative-design): 34 verified components
+- [Marketing](https://agytmpl.ryzone.de/categories/marketing): 34 verified components
+- [Enterprise Communication](https://agytmpl.ryzone.de/categories/enterprise-communication): 33 verified components
+- [Web Development](https://agytmpl.ryzone.de/categories/web-development): 32 verified components
+- [Utilities](https://agytmpl.ryzone.de/categories/utilities): 30 verified components
+
 ## Machine-Readable Catalog API
 - [Catalog Manifest](https://agytmpl.ryzone.de/catalog/manifest.json): Sync timestamp, commit hash, quality stats, and counts by type.
 - [Full Search Index](https://agytmpl.ryzone.de/catalog/search-index.json): Lightweight JSON array of all 1950 components.

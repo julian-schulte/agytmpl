@@ -1,0 +1,263 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import {
+  getAllGlobalCategories,
+  getDedicatedCategories,
+  type GlobalCategoryEntry,
+} from '../../data/categories';
+import { TYPE_META } from '../../data/typeMeta';
+import { SITE_CONFIG, withBase } from '../../config/site';
+import type { ComponentType } from '../../data/antigravity';
+
+export function getStaticPaths() {
+  return getDedicatedCategories().map((cat) => ({
+    params: { slug: cat.slug },
+    props: { category: cat },
+  }));
+}
+
+interface Props {
+  category: GlobalCategoryEntry;
+}
+
+const { category } = Astro.props;
+const typeEntries = (Object.entries(category.byType) as Array<[ComponentType, number]>).sort(
+  (a, b) => b[1] - a[1],
+);
+const relatedCategories = getAllGlobalCategories()
+  .filter((c) => c.hasDedicatedPage && c.slug !== category.slug)
+  .slice(0, 10);
+
+const pageUrl = `${SITE_CONFIG.siteUrl}/categories/${encodeURIComponent(category.slug)}`;
+const cleanCount = category.items.filter(
+  (i) => i.security?.status === 'clean' && i.security.issueCount === 0,
+).length;
+
+const categoryJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'AGY TEMPLATES', item: `${SITE_CONFIG.siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Categories', item: `${SITE_CONFIG.siteUrl}/categories` },
+        { '@type': 'ListItem', position: 3, name: category.label, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'CollectionPage',
+      name: `${category.label} Templates for Antigravity & Gemini`,
+      description: category.description,
+      url: pageUrl,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: category.total,
+        itemListElement: category.items.slice(0, 30).map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          url: `${SITE_CONFIG.siteUrl}/${item.type}/${encodeURIComponent(item.slug)}`,
+        })),
+      },
+    },
+  ],
+};
+---
+
+<DashboardLayout
+  title={`${category.label} Templates (${category.total}) — AGY TEMPLATES`}
+  description={`${category.description} ${category.total} NVIDIA SkillSpector-verified components ready for Google Antigravity & Gemini.`}
+  activeNav="categories"
+  extraJsonLd={categoryJsonLd}
+>
+  <!-- Category Hero -->
+  <div
+    class="border-b border-[var(--color-border)] px-4 sm:px-6 py-6 sm:py-8"
+    style="background: linear-gradient(180deg, rgba(0, 254, 0, 0.08) 0%, rgba(16, 17, 16, 0) 100%);"
+  >
+    <div class="w-full max-w-7xl mx-auto ry-hero-stagger">
+      <div class="mb-2.5 flex items-center gap-2 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+        <a href={withBase('/categories')} class="hover:text-[var(--ry-green)] transition-colors">
+          ← All Categories
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--color-text-secondary)]">{category.slug}</span>
+      </div>
+
+      <h1 class="font-display text-[36px] sm:text-[48px] font-bold uppercase text-[var(--color-text-primary)] tracking-wide leading-[0.94]">
+        {category.label}
+      </h1>
+      <p class="text-[13.5px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl mt-1.5">
+        {category.description}
+      </p>
+
+      <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-ui-mono text-[11.5px] text-[var(--color-text-tertiary)]">
+        <span class="text-[var(--ry-green)] font-semibold">{category.total} verified templates</span>
+        <span aria-hidden="true">·</span>
+        <span>{cleanCount} zero-findings</span>
+        <span aria-hidden="true">·</span>
+        <span>{typeEntries.length} component {typeEntries.length === 1 ? 'type' : 'types'}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Type Filter Bar + Search -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="cat-browse-pills" role="group" aria-label="Filter by component type">
+        <button type="button" class="cat-pill is-active" data-cat-type-filter="all" aria-pressed="true">
+          <span>All</span>
+          <span class="cat-pill-count">{category.total}</span>
+        </button>
+        {typeEntries.map(([t, count]) => (
+          <button type="button" class="cat-pill" data-cat-type-filter={t} aria-pressed="false">
+            <span>{TYPE_META[t].label}</span>
+            <span class="cat-pill-count">{count}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="relative w-full sm:w-64">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-tertiary)] pointer-events-none"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="cat-detail-search"
+          type="text"
+          placeholder={`Search in ${category.label}...`}
+          aria-label={`Search components in ${category.label}`}
+          class="w-full h-[36px] pl-9 pr-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[12.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:outline-none focus:border-[var(--color-accent)]"
+        />
+      </div>
+    </div>
+
+    <!-- Server-Rendered Verified Component Grid (100% Indexable by Search Engines & LLMs) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="cat-detail-grid">
+      {category.items.map((item) => {
+        const isClean = item.security?.status === 'clean' && item.security.issueCount === 0;
+        const issueCount = item.security?.issueCount || 0;
+        const href = withBase(`/${item.type}/${encodeURIComponent(item.slug)}`);
+        return (
+          <a
+            href={href}
+            data-cat-item-type={item.type}
+            data-cat-item-search={`${item.slug} ${item.name.toLowerCase()} ${item.description.toLowerCase()}`}
+            class="group rounded-xl border ry-glass ry-card-interactive p-4 flex flex-col gap-2 min-w-0"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug inline-flex items-center gap-1.5 flex-wrap">
+                <span>{item.name}</span>
+                {isClean ? (
+                  <span
+                    class="sp-card-check"
+                    title="Verified by NVIDIA SkillSpector — 0 findings"
+                    aria-label="Verified by NVIDIA SkillSpector"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                  </span>
+                ) : issueCount > 0 ? (
+                  <span class="sp-card-note">
+                    {issueCount} low {issueCount === 1 ? 'note' : 'notes'}
+                  </span>
+                ) : null}
+              </h2>
+
+              <span class="px-2 py-0.5 rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[10.5px] font-semibold text-[var(--color-text-secondary)] shrink-0">
+                {TYPE_META[item.type].label}
+              </span>
+            </div>
+
+            <p class="text-[12.5px] text-[var(--color-text-secondary)] line-clamp-2 leading-[1.58]">
+              {item.description}
+            </p>
+
+            <div class="mt-auto pt-1 flex items-center justify-between gap-2 font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">
+              <span class="truncate">{item.slug}</span>
+              <span class="text-[var(--ry-green)] shrink-0">Antigravity {item.antigravityKind}</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <div
+      id="cat-detail-empty"
+      class="hidden text-center py-12 px-4 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-1)]"
+    >
+      <p class="font-ui-mono text-[13.5px] font-semibold text-[var(--color-text-primary)]">
+        No matching components in {category.label}
+      </p>
+    </div>
+
+    <!-- Related Category Hubs -->
+    <section class="pt-6 border-t border-[var(--color-border)]" aria-labelledby="related-cats-heading">
+      <div class="flex items-baseline justify-between gap-2 mb-3">
+        <h2 id="related-cats-heading" class="font-ui-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[var(--color-text-tertiary)]">
+          Explore Other Categories
+        </h2>
+        <a href={withBase('/categories')} class="font-ui-mono text-[11.5px] text-[var(--ry-green)] hover:underline">
+          All categories →
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {relatedCategories.map((rel) => (
+          <a href={withBase(`/categories/${encodeURIComponent(rel.slug)}`)} class="cat-pill">
+            <span>{rel.label}</span>
+            <span class="cat-pill-count">{rel.total}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var pills = Array.prototype.slice.call(document.querySelectorAll('[data-cat-type-filter]'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cat-item-type]'));
+      var search = document.getElementById('cat-detail-search');
+      var empty = document.getElementById('cat-detail-empty');
+      var activeType = 'all';
+
+      function apply() {
+        var q = search ? search.value.trim().toLowerCase() : '';
+        var visible = 0;
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var matchType = activeType === 'all' || card.getAttribute('data-cat-item-type') === activeType;
+          var hay = card.getAttribute('data-cat-item-search') || '';
+          var matchQ = !q || hay.indexOf(q) !== -1;
+          var show = matchType && matchQ;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        }
+        if (empty) empty.classList.toggle('hidden', visible > 0);
+      }
+
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].addEventListener('click', function () {
+          activeType = this.getAttribute('data-cat-type-filter') || 'all';
+          for (var j = 0; j < pills.length; j++) {
+            var isMatch = pills[j] === this;
+            pills[j].classList.toggle('is-active', isMatch);
+            pills[j].setAttribute('aria-pressed', String(isMatch));
+          }
+          apply();
+        });
+      }
+      if (search) search.addEventListener('input', apply);
+    })();
+  </script>
+</DashboardLayout>
