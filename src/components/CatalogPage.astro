@@ -39,7 +39,7 @@ const relatedCollections = CURATED_COLLECTIONS.filter((col) =>
 const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: `${meta.pageTitle} — AGY TEMPLATES`,
+  name: `${meta.pageTitle} | AGY TEMPLATES`,
   description: `${meta.subtitle}. ${seoGuide.summary}`,
   url: `${SITE_CONFIG.siteUrl}/${type}`,
   isPartOf: {
@@ -59,7 +59,7 @@ const collectionJsonLd = {
 ---
 
 <DashboardLayout
-  title={`${meta.pageTitle} — AGY TEMPLATES`}
+  title={`${meta.pageTitle} | AGY TEMPLATES`}
   description={`${meta.subtitle} Browse ${meta.displayCount.toLocaleString('en-US')} verified templates across ${categoryStats.length} categories for Google Antigravity & Gemini.`}
   activeNav={type}
   extraJsonLd={collectionJsonLd}
@@ -377,18 +377,9 @@ const collectionJsonLd = {
 
     <!-- Sub-toolbar -->
     <div class="flex items-center justify-between gap-3 mb-5">
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <span id="catalog-count-label" class="text-[13px] text-[var(--color-text-secondary)] tabular-nums">
-          {meta.displayCount.toLocaleString('en-US')} components
-        </span>
-        <button
-          id="add-page-to-stack-btn"
-          type="button"
-          class="hidden sm:inline-flex items-center gap-1.5 h-[32px] px-3 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[12px] font-medium text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-3)] transition-colors cursor-pointer"
-        >
-          + Add Page to Stack
-        </button>
-      </div>
+      <span id="catalog-count-label" class="text-[13px] text-[var(--color-text-secondary)] tabular-nums">
+        {meta.displayCount.toLocaleString('en-US')} components
+      </span>
       <div class="hidden sm:flex items-center gap-1.5 text-[12px] text-[var(--color-text-tertiary)]">
         <kbd data-search-shortcut class="px-1.5 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface-2)] font-ui-mono text-[11px]">⌘K</kbd>
         <span>to search</span>

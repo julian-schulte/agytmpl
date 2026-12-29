@@ -499,6 +499,10 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
       const inStack = Boolean(id && state.stack.indexOf(id) !== -1);
       btn.setAttribute('data-in-stack', inStack ? 'true' : 'false');
       (btn as HTMLElement).title = inStack ? 'Remove from Stack' : 'Add to Antigravity Stack';
+      const labelEl = btn.querySelector('[data-stack-label]');
+      if (labelEl) {
+        labelEl.textContent = inStack ? 'In Stack' : 'Add to Stack';
+      }
     });
     const dockEl = document.getElementById('my-components-dock');
     if (dockEl && dockEl.dataset.open === 'true') {
@@ -816,6 +820,16 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
         });
         copyAsyncText(scriptPromise, 'Copied ' + shellName + ' install command');
         trackTelemetry({ event: 'copy_script', id: qid, type: qid.split('/')[0] });
+      }
+      return;
+    }
+
+    const openAgyCard = target.closest('[data-card-open-agy]');
+    if (openAgyCard) {
+      e.stopPropagation();
+      const aid = openAgyCard.getAttribute('data-card-open-agy') || '';
+      if (aid) {
+        trackTelemetry({ event: 'open_agy', id: aid, type: aid.split('/')[0] || 'skills' });
       }
       return;
     }

@@ -33,6 +33,19 @@ const cleanCount = category.items.filter(
   (i) => i.security?.status === 'clean' && i.security.issueCount === 0,
 ).length;
 
+function buildQuickInstallUrl(item: GlobalCategoryEntry['items'][number]): string {
+  const shareUrl = `${SITE_CONFIG.siteUrl}/${encodeURIComponent(item.type)}/${encodeURIComponent(item.slug)}`;
+  const kindLabel = item.type.replace(/s$/, '');
+  const target = item.workspacePath || `.agents/skills/${item.slug}/SKILL.md`;
+  const lines = [
+    `Install the "${item.name}" ${kindLabel} from AGY TEMPLATES (${shareUrl}).`,
+    `Target path (workspace): ${target}`,
+    item.rawUrl ? `Source: ${item.rawUrl}` : '',
+    'Fetch and inspect the component first, summarize what will be installed, and wait for my confirmation before writing files.',
+  ].filter(Boolean);
+  return `antigravity://open?prompt=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 const categoryJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -65,7 +78,7 @@ const categoryJsonLd = {
 ---
 
 <DashboardLayout
-  title={`${category.label} Templates (${category.total}) — AGY TEMPLATES`}
+  title={`${category.label} Templates (${category.total}) | AGY TEMPLATES`}
   description={`${category.description} ${category.total} NVIDIA SkillSpector-verified components ready for Google Antigravity & Gemini.`}
   activeNav="categories"
   extraJsonLd={categoryJsonLd}
@@ -147,20 +160,25 @@ const categoryJsonLd = {
         const isClean = item.security?.status === 'clean' && item.security.issueCount === 0;
         const issueCount = item.security?.issueCount || 0;
         const href = withBase(`/${item.type}/${encodeURIComponent(item.slug)}`);
+        const openAgyHref = buildQuickInstallUrl(item);
         return (
-          <a
-            href={href}
+          <div
+            data-comp-card="true"
+            data-open-comp={item.id}
+            data-comp-id={item.id}
             data-cat-item-type={item.type}
             data-cat-item-search={`${item.slug} ${item.name.toLowerCase()} ${item.description.toLowerCase()}`}
-            class="group rounded-xl border ry-glass ry-card-interactive p-4 flex flex-col gap-2 min-w-0"
+            class="group rounded-xl border ry-glass ry-card-interactive p-4 flex flex-col gap-2 min-w-0 cursor-pointer"
           >
-            <div class="flex items-start justify-between gap-2">
-              <h2 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug inline-flex items-center gap-1.5 flex-wrap">
-                <span>{item.name}</span>
+            <div class="flex items-start justify-between gap-2.5">
+              <h2 class="font-ui-mono text-[14px] font-bold text-[var(--color-text-primary)] group-hover:text-[var(--ry-green)] transition-colors leading-snug inline-flex items-center gap-1.5 flex-wrap min-w-0">
+                <a href={href} class="hover:underline focus-visible:outline-none">
+                  {item.name}
+                </a>
                 {isClean ? (
                   <span
                     class="sp-card-check"
-                    title="Verified by NVIDIA SkillSpector — 0 findings"
+                    title="Verified by NVIDIA SkillSpector | 0 findings"
                     aria-label="Verified by NVIDIA SkillSpector"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -175,7 +193,7 @@ const categoryJsonLd = {
                 ) : null}
               </h2>
 
-              <span class="px-2 py-0.5 rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[10.5px] font-semibold text-[var(--color-text-secondary)] shrink-0">
+              <span class="px-2 py-[3px] rounded bg-[var(--color-surface-2)] border border-[var(--color-border)] font-ui-mono text-[11px] font-medium text-[var(--color-text-tertiary)] shrink-0 whitespace-nowrap">
                 {TYPE_META[item.type].label}
               </span>
             </div>
@@ -184,11 +202,34 @@ const categoryJsonLd = {
               {item.description}
             </p>
 
-            <div class="mt-auto pt-1 flex items-center justify-between gap-2 font-ui-mono text-[11px] text-[var(--color-text-tertiary)]">
-              <span class="truncate">{item.slug}</span>
-              <span class="text-[var(--ry-green)] shrink-0">Antigravity {item.antigravityKind}</span>
+            <div class="cat-card-actions mt-auto pt-1">
+              <button
+                type="button"
+                data-stack-add={item.id}
+                data-in-stack="false"
+                class="cat-card-btn"
+                title="Add to Antigravity Stack"
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span data-stack-label>Add to Stack</span>
+              </button>
+
+              <a
+                href={openAgyHref}
+                data-card-open-agy={item.id}
+                class="cat-card-btn cat-card-btn-install"
+                title="Quick Install — Open directly in Antigravity"
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>Quick Install</span>
+              </a>
             </div>
-          </a>
+          </div>
         );
       })}
     </div>

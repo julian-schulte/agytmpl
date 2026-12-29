@@ -702,7 +702,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
   function updateComponentSeoMeta(comp: ClientCatalogItem) {
     const displayName = formatAcronyms(comp.name);
     const typeLabel = typeLabelMap[comp.type] || comp.type;
-    const pageTitle = `${displayName} — ${typeLabel} — AGY TEMPLATES`;
+    const pageTitle = `${displayName} | ${typeLabel} | AGY TEMPLATES`;
     const canonical = `https://agytmpl.ryzone.de/${encodeURIComponent(comp.type)}/${encodeURIComponent(comp.slug)}`;
     const cleanDesc = (comp.description || `Install ${displayName} for Antigravity & Gemini.`)
       .replace(/\s+/g, ' ')
@@ -983,7 +983,7 @@ function renderWAnswerHtml(answer: WQuestionAnswer): string {
     if (!activeComp) return;
     const shareUrl = getCanonicalShareUrl(activeComp.type, activeComp.slug, basePrefix);
     const shareData = {
-      title: `${formatAcronyms(activeComp.name)} — AGY TEMPLATES`,
+      title: `${formatAcronyms(activeComp.name)} | AGY TEMPLATES`,
       text: activeComp.description,
       url: shareUrl,
     };

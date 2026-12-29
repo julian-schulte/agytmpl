@@ -11,6 +11,8 @@ export interface CategoryItemSummary {
   category: string;
   description: string;
   antigravityKind: string;
+  workspacePath?: string;
+  rawUrl?: string;
   security?: {
     status: 'clean' | 'low';
     issueCount: number;
@@ -189,6 +191,8 @@ function loadAllShards(): void {
         category: slug,
         description: item.description || '',
         antigravityKind: item.antigravityKind || type,
+        workspacePath: item.workspacePath,
+        rawUrl: item.rawUrl,
         security: item.security,
       });
     }

@@ -330,6 +330,66 @@ html.light .cat-browse-bar {
   color: var(--color-text-tertiary);
 }
 
+/* Compact Catalog Card Action Row (Add to Stack + Quick Install) */
+.cat-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.cat-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  height: 28px;
+  padding: 0 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-expo);
+}
+
+.cat-card-btn:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-3);
+  color: var(--color-text-primary);
+}
+
+.cat-card-btn:active {
+  transform: scale(0.97);
+}
+
+.cat-card-btn[data-in-stack="true"] {
+  border-color: var(--ry-green-border);
+  background: var(--ry-green-subtle);
+  color: var(--ry-green);
+}
+
+.cat-card-btn-install {
+  border-color: var(--ry-green-border);
+  background: var(--ry-green-subtle);
+  color: var(--ry-green);
+}
+
+.cat-card-btn-install:hover {
+  border-color: var(--ry-green);
+  background: var(--ry-green);
+  color: var(--ry-ink-on-green);
+}
+
 html {
   margin: 0;
   padding: 0;
