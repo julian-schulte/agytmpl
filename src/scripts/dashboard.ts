@@ -373,17 +373,61 @@ function initBootLoader(previewMode: 'hexagon' | 'skeleton' | null) {
   }
   syncThemeIcons();
 
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  document.getElementById('theme-toggle')?.addEventListener('click', (event) => {
     const isDark = document.documentElement.classList.contains('dark');
     const next = isDark ? 'light' : 'dark';
-    document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.classList.add(next);
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {
-      // ignore
+    const applyTheme = () => {
+      document.documentElement.classList.remove('light', 'dark');
+      document.documentElement.classList.add(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // ignore
+      }
+      syncThemeIcons();
+    };
+
+    const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> };
+    };
+
+    if (reducedMotion || typeof docWithVT.startViewTransition !== 'function') {
+      applyTheme();
+      return;
     }
-    syncThemeIcons();
+
+    const trigger = event.currentTarget as HTMLElement | null;
+    const rect = trigger?.getBoundingClientRect();
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const y = rect ? rect.top + rect.height / 2 : 24;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    document.documentElement.classList.add('ry-theme-wipe');
+    const vt = docWithVT.startViewTransition(applyTheme);
+    vt.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${Math.ceil(maxRadius)}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 520,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        );
+      })
+      .catch(() => {});
+    vt.finished.finally(() => {
+      document.documentElement.classList.remove('ry-theme-wipe');
+    });
   });
 
   // Sidebar collapse & mobile toggle

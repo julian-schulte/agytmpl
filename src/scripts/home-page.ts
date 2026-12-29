@@ -258,34 +258,63 @@ interface HomePayload {
 
   loadHomeShelves();
 
-  // Animated RYZONE Count-Up for Hero Telemetry Counters
+  // Rolling Digit Odometer for Hero Telemetry Counters
   const prefersReducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const counterCurrentValues = new WeakMap<HTMLElement, number>();
 
-  function animateCounter(el: HTMLElement, target: number, durationMs = 1350, fromValue?: number) {
+  function renderOdometer(el: HTMLElement, target: number, delayMs = 0) {
     const cleanTarget = Math.max(0, Math.round(target));
-    const startVal = fromValue !== undefined ? fromValue : 0;
     el.dataset.countTarget = String(cleanTarget);
+    counterCurrentValues.set(el, cleanTarget);
+    const formatted = cleanTarget.toLocaleString('en-US');
 
-    if (prefersReducedMotion || cleanTarget === startVal) {
-      el.textContent = cleanTarget.toLocaleString('en-US');
-      counterCurrentValues.set(el, cleanTarget);
+    if (prefersReducedMotion) {
+      el.textContent = formatted;
       return;
     }
 
-    const startTime = performance.now();
-    const step = (now: number) => {
-      const progress = Math.min(1, (now - startTime) / durationMs);
-      // Smooth easeOutExpo curve
-      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const current = Math.round(startVal + (cleanTarget - startVal) * eased);
-      el.textContent = current.toLocaleString('en-US');
-      counterCurrentValues.set(el, current);
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
+    el.setAttribute('aria-label', formatted);
+    el.innerHTML = '';
+    const wrapper = document.createElement('span');
+    wrapper.className = 'ry-odo';
+    wrapper.setAttribute('aria-hidden', 'true');
+
+    const reels: Array<{ reel: HTMLElement; digit: number; colDelay: number }> = [];
+    let digitIdx = 0;
+
+    for (const ch of formatted) {
+      if (ch >= '0' && ch <= '9') {
+        const slot = document.createElement('span');
+        slot.className = 'ry-odo-digit';
+        const reel = document.createElement('span');
+        reel.className = 'ry-odo-reel';
+        for (let d = 0; d <= 9; d += 1) {
+          const cell = document.createElement('span');
+          cell.textContent = String(d);
+          reel.appendChild(cell);
+        }
+        slot.appendChild(reel);
+        wrapper.appendChild(slot);
+        reels.push({ reel, digit: Number(ch), colDelay: delayMs + digitIdx * 75 });
+        digitIdx += 1;
+      } else {
+        const sep = document.createElement('span');
+        sep.className = 'ry-odo-sep';
+        sep.textContent = ch;
+        wrapper.appendChild(sep);
       }
-    };
-    window.requestAnimationFrame(step);
+    }
+
+    el.appendChild(wrapper);
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        for (const { reel, digit, colDelay } of reels) {
+          reel.style.transitionDelay = `${colDelay}ms`;
+          reel.style.transform = `translate3d(0, -${digit}em, 0)`;
+        }
+      });
+    });
   }
 
   function startHeroCounters() {
@@ -293,17 +322,14 @@ interface HomePayload {
     counters.forEach((el, idx) => {
       const target = Number(el.dataset.countTarget || 0);
       if (!Number.isFinite(target)) return;
-      if (!prefersReducedMotion) el.textContent = '0';
-      window.setTimeout(() => {
-        animateCounter(el, target, 1250 + idx * 140, 0);
-      }, 120 + idx * 95);
+      renderOdometer(el, target, 80 + idx * 110);
     });
   }
 
-  // Trigger count-up cleanly once boot loader clears so users always see the climb
+  // Trigger odometer cleanly once boot loader clears so users always see each digit roll in
   const bootLoader = document.getElementById('boot-loader');
   if (bootLoader && !bootLoader.classList.contains('is-exiting') && bootLoader.style.display !== 'none') {
-    window.setTimeout(startHeroCounters, 320);
+    window.setTimeout(startHeroCounters, 260);
   } else {
     startHeroCounters();
   }
@@ -337,7 +363,7 @@ interface HomePayload {
       const h2 = document.getElementById('header-fork-stars');
       if (h1) {
         const cur = counterCurrentValues.get(h1) ?? Number(h1.dataset.countTarget || 0);
-        if (cur !== n) animateCounter(h1, n, 700, cur);
+        if (cur !== n) renderOdometer(h1, n, 0);
       }
       if (h2) h2.textContent = String(n);
     };

@@ -103,12 +103,11 @@ const categoryBadge = (name: string) => {
           </h1>
         </div>
 
-        <p class="mt-5 inline-flex items-center gap-2.5 font-ui-mono text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[var(--ry-green)] ry-pulse-dot" aria-hidden="true"></span>
-          <span>Antigravity &amp; Gemini Registry</span>
+        <p class="mt-4 font-ui-mono text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
+          Antigravity &amp; Gemini Registry
         </p>
 
-        <!-- Bigger RYZONE Telemetry Counters (Animated Count-Up on Load) -->
+        <!-- Bigger RYZONE Telemetry Counters (Rolling Digit Odometer on Load) -->
         <div
           class="mt-12 sm:mt-14 w-full max-w-3xl grid grid-cols-3 gap-2.5 sm:gap-4"
           aria-label="Live registry statistics"
@@ -118,7 +117,6 @@ const categoryBadge = (name: string) => {
             class="ry-stat-card group relative rounded-2xl border ry-glass ry-card-interactive px-3 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-center text-center overflow-hidden"
             title="Total components synced from julian-schulte/antigravity-templates"
           >
-            <span class="ry-stat-index" aria-hidden="true">01</span>
             <span
               class="ry-stat-value font-display text-[42px] sm:text-[62px] lg:text-[70px] leading-[0.86] font-bold text-[var(--ry-green)] tabular-nums"
               data-count-target={CATALOG_MANIFEST.totalComponents}
@@ -135,7 +133,6 @@ const categoryBadge = (name: string) => {
             class="ry-stat-card group relative rounded-2xl border ry-glass ry-card-interactive px-3 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-center text-center overflow-hidden"
             title="Unique categories across all component types on GitHub"
           >
-            <span class="ry-stat-index" aria-hidden="true">02</span>
             <span
               class="ry-stat-value font-display text-[42px] sm:text-[62px] lg:text-[70px] leading-[0.86] font-bold text-[var(--ry-green)] tabular-nums"
               data-count-target={totalUniqueCategories}
@@ -154,7 +151,6 @@ const categoryBadge = (name: string) => {
             class="ry-stat-card group relative rounded-2xl border ry-glass ry-card-interactive px-3 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-center text-center overflow-hidden"
             title="Live GitHub stars on julian-schulte/antigravity-templates"
           >
-            <span class="ry-stat-index" aria-hidden="true">03</span>
             <span
               id="hero-fork-stars"
               class="ry-stat-value font-display text-[42px] sm:text-[62px] lg:text-[70px] leading-[0.86] font-bold text-[var(--ry-green)] tabular-nums"
@@ -354,7 +350,7 @@ const categoryBadge = (name: string) => {
               Collections
             </h2>
             <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">
-              Curated skill &amp; workflow stacks that work harmoniously together · one script installs the whole set
+              Curated skill &amp; workflow bundles that fit together · one script installs the whole set
             </p>
           </div>
           <a

@@ -124,6 +124,76 @@ html.light {
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Dark-Mode Circular Ink Wipe View Transition */
+html.ry-theme-wipe::view-transition-old(root),
+html.ry-theme-wipe::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.ry-theme-wipe::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.ry-theme-wipe::view-transition-new(root) {
+  z-index: 999;
+}
+
+/* Rolling Digit Odometer for Hero Telemetry Counters */
+.ry-odo {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ry-odo-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.ry-odo-reel {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform 960ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.ry-odo-reel > span {
+  height: 1em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ry-odo-sep {
+  display: inline-block;
+  line-height: 1;
+  padding: 0 0.02em;
+}
+
+/* Staged Focus on Hover + Tactile Micro-Press */
+@media (hover: hover) {
+  .home-grid:has(.home-card:hover) .home-card:not(:hover) {
+    opacity: 0.76;
+  }
+}
+
+.ry-btn-primary:active,
+.ry-card-interactive:active {
+  transform: scale(0.985);
+}
+
 html {
   margin: 0;
   padding: 0;
