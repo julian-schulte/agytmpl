@@ -288,7 +288,7 @@ interface HomePayload {
         const reel = document.createElement('span');
         reel.className = 'ry-odo-reel';
         const digit = Number(ch);
-        reel.style.setProperty('--odo-target', `${-digit * 10}%`);
+        reel.style.setProperty('--odo-y', `${-digit}em`);
         reel.style.setProperty('--odo-delay', `${delayMs + digitIdx * 75}ms`);
         for (let d = 0; d <= 9; d += 1) {
           const cell = document.createElement('span');
