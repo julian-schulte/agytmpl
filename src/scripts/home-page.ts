@@ -279,7 +279,6 @@ interface HomePayload {
     wrapper.className = 'ry-odo';
     wrapper.setAttribute('aria-hidden', 'true');
 
-    const reels: Array<{ reel: HTMLElement; digit: number; colDelay: number }> = [];
     let digitIdx = 0;
 
     for (const ch of formatted) {
@@ -288,6 +287,9 @@ interface HomePayload {
         slot.className = 'ry-odo-digit';
         const reel = document.createElement('span');
         reel.className = 'ry-odo-reel';
+        const digit = Number(ch);
+        reel.style.setProperty('--odo-target', `${-digit * 10}%`);
+        reel.style.setProperty('--odo-delay', `${delayMs + digitIdx * 75}ms`);
         for (let d = 0; d <= 9; d += 1) {
           const cell = document.createElement('span');
           cell.textContent = String(d);
@@ -295,7 +297,6 @@ interface HomePayload {
         }
         slot.appendChild(reel);
         wrapper.appendChild(slot);
-        reels.push({ reel, digit: Number(ch), colDelay: delayMs + digitIdx * 75 });
         digitIdx += 1;
       } else {
         const sep = document.createElement('span');
@@ -306,15 +307,6 @@ interface HomePayload {
     }
 
     el.appendChild(wrapper);
-
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        for (const { reel, digit, colDelay } of reels) {
-          reel.style.transitionDelay = `${colDelay}ms`;
-          reel.style.transform = `translate3d(0, -${digit}em, 0)`;
-        }
-      });
-    });
   }
 
   function startHeroCounters() {

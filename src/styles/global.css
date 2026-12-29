@@ -163,17 +163,26 @@ html.ry-theme-wipe::view-transition-new(root) {
 .ry-odo-reel {
   display: flex;
   flex-direction: column;
-  transform: translate3d(0, 0, 0);
-  transition: transform 960ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: ryOdoRoll 980ms cubic-bezier(0.16, 1, 0.3, 1) var(--odo-delay, 0ms) both;
   will-change: transform;
 }
 
 .ry-odo-reel > span {
   height: 1em;
+  flex: 0 0 1em;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@keyframes ryOdoRoll {
+  from {
+    transform: translate3d(0, 0%, 0);
+  }
+  to {
+    transform: translate3d(0, var(--odo-target, 0%), 0);
+  }
 }
 
 .ry-odo-sep {
