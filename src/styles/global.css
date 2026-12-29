@@ -2342,21 +2342,18 @@ html.light .sp-tip-box {
 .sp-card-note {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
-  border-radius: 999px;
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  background: rgba(251, 191, 36, 0.1);
-  color: #fcd34d;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.4;
-  white-space: nowrap;
+  justify-content: center;
+  color: #fbbf24;
   flex-shrink: 0;
+  opacity: 0.94;
+  transition: transform 160ms var(--ease-expo), filter 160ms ease;
+}
+
+.sp-card-note:hover {
+  transform: scale(1.14);
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
 }
 
 html.light .sp-card-note {
-  border-color: rgba(180, 83, 9, 0.35);
-  background: rgba(245, 158, 11, 0.12);
-  color: #92400e;
+  color: #b45309;
 }

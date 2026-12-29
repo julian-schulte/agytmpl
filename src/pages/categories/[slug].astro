@@ -187,8 +187,16 @@ const categoryJsonLd = {
                     </svg>
                   </span>
                 ) : issueCount > 0 ? (
-                  <span class="sp-card-note">
-                    {issueCount} low {issueCount === 1 ? 'note' : 'notes'}
+                  <span
+                    class="sp-card-note"
+                    title={`NVIDIA SkillSpector: ${issueCount} low-severity static ${issueCount === 1 ? 'note' : 'notes'} | open page to inspect`}
+                    aria-label={`NVIDIA SkillSpector: ${issueCount} low-severity static ${issueCount === 1 ? 'note' : 'notes'}`}
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="16" x2="12" y2="12" />
+                      <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
                   </span>
                 ) : null}
               </h2>
