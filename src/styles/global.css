@@ -151,12 +151,13 @@ html.ry-theme-wipe::view-transition-new(root) {
   align-items: baseline;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  text-shadow: none;
 }
 
 .ry-odo-digit {
   display: inline-block;
   height: 1em;
-  overflow: hidden;
+  overflow: clip;
   vertical-align: top;
 }
 
@@ -164,6 +165,7 @@ html.ry-theme-wipe::view-transition-new(root) {
   display: flex;
   flex-direction: column;
   height: 10em;
+  text-shadow: none;
   will-change: transform;
 }
 
@@ -1996,7 +1998,8 @@ html.light .agy-hex-pulse {
 }
 
 .ry-stat-value {
-  text-shadow: 0 0 26px var(--ry-green-glow);
+  text-shadow: none;
+  filter: drop-shadow(0 0 18px var(--ry-green-glow));
 }
 
 .ry-stat-index {
