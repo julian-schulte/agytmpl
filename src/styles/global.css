@@ -2292,6 +2292,10 @@ html.light .ry-advisor-glow {
   align-items: center;
 }
 
+.sp-tip-wrap.hidden {
+  display: none;
+}
+
 .sp-tip-box {
   position: absolute;
   top: calc(100% + 8px);
