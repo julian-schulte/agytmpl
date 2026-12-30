@@ -1,8 +1,8 @@
 # AGY TEMPLATES
 
-> Open component registry of 1,950 Antigravity & Gemini-ready skills, agents, workflow commands, hooks, MCP servers, settings, mods, and plugins hosted at https://agytmpl.ryzone.de.
+> Open component registry of 1,993 Antigravity & Gemini-ready skills, agents, workflow commands, hooks, MCP servers, settings, mods, and plugins hosted at https://agytmpl.ryzone.de.
 
-Last synced: 2026-12-27T13:47:29.239Z (commit `ab51299` from https://github.com/julian-schulte/antigravity-templates).
+Last synced: 2026-12-30T07:38:54.703Z (commit `1548f91` from https://github.com/julian-schulte/antigravity-templates).
 
 ## Quick Install
 - CLI (macOS, Windows, Linux): `npx agytmpl add <type>/<slug>` (add `--global` for `~/.gemini/config/`)
@@ -10,18 +10,18 @@ Last synced: 2026-12-27T13:47:29.239Z (commit `ab51299` from https://github.com/
 - Native paths: Workspace `.agents/skills/<slug>/SKILL.md` | Global `~/.gemini/config/skills/<slug>/SKILL.md`
 
 ## Browse Hubs
-- [Skills (922)](https://agytmpl.ryzone.de/skills): Browse all 922 Antigravity skills.
+- [Skills (942)](https://agytmpl.ryzone.de/skills): Browse all 942 Antigravity skills.
 - [Agents (408)](https://agytmpl.ryzone.de/agents): Browse all 408 Antigravity agents.
 - [Commands (268)](https://agytmpl.ryzone.de/commands): Browse all 268 Antigravity commands.
 - [Settings (83)](https://agytmpl.ryzone.de/settings): Browse all 83 Antigravity settings.
 - [Hooks (32)](https://agytmpl.ryzone.de/hooks): Browse all 32 Antigravity hooks.
-- [MCP Servers (198)](https://agytmpl.ryzone.de/mcps): Browse all 198 Antigravity mcp servers.
+- [MCP Servers (217)](https://agytmpl.ryzone.de/mcps): Browse all 217 Antigravity mcp servers.
 - [Mods (24)](https://agytmpl.ryzone.de/mods): Browse all 24 Antigravity mods.
-- [Plugins (15)](https://agytmpl.ryzone.de/plugins): Browse all 15 Antigravity plugins.
+- [Plugins (19)](https://agytmpl.ryzone.de/plugins): Browse all 19 Antigravity plugins.
 - [Curated Collections](https://agytmpl.ryzone.de/collections): Harmonious multi-skill workflow stacks installable in one script.
-- [NVIDIA SkillSpector Security Gate](https://agytmpl.ryzone.de/security): Strict fail-closed scanning policy (1950 verified, 226 blocked).
+- [NVIDIA SkillSpector Security Gate](https://agytmpl.ryzone.de/security): Strict fail-closed scanning policy (1993 verified, 230 blocked).
 - [Registry Statistics](https://agytmpl.ryzone.de/stats): Live anonymous usage telemetry and complete catalog breakdown.
-- [Complete Component Directory (llms-full.txt)](https://agytmpl.ryzone.de/llms-full.txt): Full markdown index of all 1950 components with direct URLs and descriptions.
+- [Complete Component Directory (llms-full.txt)](https://agytmpl.ryzone.de/llms-full.txt): Full markdown index of all 1993 components with direct URLs and descriptions.
 
 ## Popular Antigravity Skills
 - [MiraLite Theme Creator](https://agytmpl.ryzone.de/skills/miralite-theme-creator) (`creative-design`): Create, validate, preview, and package custom display themes for MiraLite (Mirabox D69 / D69SE USB-HID desk display) compatible with the MiraLite-Plu…
@@ -52,24 +52,24 @@ Last synced: 2026-12-27T13:47:29.239Z (commit `ab51299` from https://github.com/
 - [Pptx](https://agytmpl.ryzone.de/skills/pptx) (`document-processing`): Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or present…
 - [Content Creator](https://agytmpl.ryzone.de/skills/content-creator) (`business-marketing`): Create SEO-optimized marketing content with consistent brand voice. Includes brand voice analyzer, SEO optimizer, content frameworks, and social medi…
 - [Ux Researcher Designer](https://agytmpl.ryzone.de/skills/ux-researcher-designer) (`creative-design`): UX research and design toolkit for Senior UX Designer/Researcher including data-driven persona generation, journey mapping, usability testing framewo…
-- [Xlsx](https://agytmpl.ryzone.de/skills/xlsx) (`document-processing`): Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an e…
 - [Copywriting](https://agytmpl.ryzone.de/skills/copywriting) (`business-marketing`): When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, abou…
+- [Xlsx](https://agytmpl.ryzone.de/skills/xlsx) (`document-processing`): Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an e…
 - [Theme Factory](https://agytmpl.ryzone.de/skills/theme-factory) (`creative-design`): Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes wit…
 - [Web Performance Optimization](https://agytmpl.ryzone.de/skills/web-performance-optimization) (`web-development`): Optimize website and web application performance including loading speed, Core Web Vitals, bundle size, caching strategies, and runtime performance
 - [Senior Devops](https://agytmpl.ryzone.de/skills/senior-devops) (`development`): Comprehensive DevOps skill for CI/CD, infrastructure automation, containerization, and cloud platforms (AWS, GCP, Azure). Includes pipeline setup, in…
 - [Senior Qa](https://agytmpl.ryzone.de/skills/senior-qa) (`development`): Comprehensive QA and testing skill for quality assurance, test automation, and testing strategies for ReactJS, NextJS, NodeJS applications. Includes…
 - [Supabase Postgres Best Practices](https://agytmpl.ryzone.de/skills/supabase-postgres-best-practices) (`database`): Postgres performance optimization and best practices from Supabase. Use this skill when writing, reviewing, or optimizing Postgres queries, schema de…
-- [Api Integration Specialist](https://agytmpl.ryzone.de/skills/api-integration-specialist) (`development`): Expert in integrating third-party APIs with proper authentication, error handling, rate limiting, and retry logic. Use when integrating REST APIs, Gr…
 - [Vulnerability Scanner](https://agytmpl.ryzone.de/skills/vulnerability-scanner) (`security`): Find exploitable security vulnerabilities in a codebase, including apps built on LLMs, agents, RAG, MCP servers and agent skills, and report each wit…
+- [Api Integration Specialist](https://agytmpl.ryzone.de/skills/api-integration-specialist) (`development`): Expert in integrating third-party APIs with proper authentication, error handling, rate limiting, and retry logic. Use when integrating REST APIs, Gr…
 - [Excel Analysis](https://agytmpl.ryzone.de/skills/excel-analysis) (`enterprise-communication`): Analyze Excel spreadsheets, create pivot tables, generate charts, and perform data analysis. Use when analyzing Excel files, spreadsheets, tabular da…
 - [Tailwind Patterns](https://agytmpl.ryzone.de/skills/tailwind-patterns) (`creative-design`): Tailwind CSS v4 principles. CSS-first configuration, container queries, modern patterns, design token architecture.
 - [Using Superpowers](https://agytmpl.ryzone.de/skills/using-superpowers) (`development`): Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying…
 - [Docker Expert](https://agytmpl.ryzone.de/skills/docker-expert) (`development`): Docker containerization expert with deep knowledge of multi-stage builds, image optimization, container security, Docker Compose orchestration, and p…
-- [Agent Development](https://agytmpl.ryzone.de/skills/agent-development) (`development`): Use when someone asks to create, add or write a Antigravity agent or subagent (.agents/skills/, ~/.gemini/config/agents/ or a plugin's agents/), to s…
 - [Senior Data Engineer](https://agytmpl.ryzone.de/skills/senior-data-engineer) (`development`): World-class data engineering skill for building scalable data pipelines, ETL/ELT systems, and data infrastructure. Expertise in Python, SQL, Spark, A…
 - [Content Research Writer](https://agytmpl.ryzone.de/skills/content-research-writer) (`business-marketing`): Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time fee…
-- [Scroll Experience](https://agytmpl.ryzone.de/skills/scroll-experience) (`creative-design`): Expert in building immersive scroll-driven experiences - parallax storytelling, scroll animations, interactive narratives, and cinematic web experien…
+- [Agent Development](https://agytmpl.ryzone.de/skills/agent-development) (`development`): Use when someone asks to create, add or write a Antigravity agent or subagent (.agents/skills/, ~/.gemini/config/agents/ or a plugin's agents/), to s…
 - [Web Design Guidelines](https://agytmpl.ryzone.de/skills/web-design-guidelines) (`creative-design`): Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "che…
+- [Scroll Experience](https://agytmpl.ryzone.de/skills/scroll-experience) (`creative-design`): Expert in building immersive scroll-driven experiences - parallax storytelling, scroll animations, interactive narratives, and cinematic web experien…
 - [Systematic Debugging](https://agytmpl.ryzone.de/skills/systematic-debugging) (`development`): You MUST use this whenever something is broken, before proposing or making any fix, including quick fixes and when the user is in a hurry: a bug, a f…
 - [Senior Data Scientist](https://agytmpl.ryzone.de/skills/senior-data-scientist) (`development`): World-class data science skill for statistical modeling, experimentation, causal inference, and advanced analytics. Expertise in Python (NumPy, Panda…
 - [Marketing Strategy Pmm](https://agytmpl.ryzone.de/skills/marketing-strategy-pmm) (`business-marketing`): Product marketing, positioning, GTM strategy, and competitive intelligence. Includes ICP definition, April Dunford positioning methodology, launch pl…
@@ -83,7 +83,7 @@ Last synced: 2026-12-27T13:47:29.239Z (commit `ab51299` from https://github.com/
 - [Software Architecture](https://agytmpl.ryzone.de/skills/software-architecture) (`development`): Guide for quality focused software architecture. This skill should be used when users want to write code, design architecture, analyze code, in any c…
 - [Workflow Automation](https://agytmpl.ryzone.de/skills/workflow-automation) (`workflow-automation`): Workflow automation is the infrastructure that makes AI agents reliable. Without durable execution, a network hiccup during a 10-step payment flow me…
 - [Marketing Ideas](https://agytmpl.ryzone.de/skills/marketing-ideas) (`business-marketing`): When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product. Also use when the user asks for 'marketing ideas,…
-- [Email Composer](https://agytmpl.ryzone.de/skills/email-composer) (`enterprise-communication`): Draft professional emails for various contexts including business, technical, and customer communication. Use when the user needs help writing emails…
+- [Humanizer](https://agytmpl.ryzone.de/skills/humanizer) (`productivity`): Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedi…
 
 ## Popular Agents
 - [Frontend Developer](https://agytmpl.ryzone.de/agents/frontend-developer) (`development-team`): Use when building complete frontend applications across React, Vue, and Angular frameworks requiring multi-framework expertise and full-sta…
@@ -125,39 +125,39 @@ Last synced: 2026-12-27T13:47:29.239Z (commit `ab51299` from https://github.com/
 - [Deepgraph Nextjs](https://agytmpl.ryzone.de/mcps/deepgraph-nextjs) (`deepgraph`): Deep code analysis and visualization for Next.js projects. Understand component relationships, dependencies, and architecture patterns.
 
 ## Browse by Category
-- [All 105 Categories](https://agytmpl.ryzone.de/categories): Topic directory across all component types.
-- [Development](https://agytmpl.ryzone.de/categories/development): 233 verified components
-- [Scientific](https://agytmpl.ryzone.de/categories/scientific): 124 verified components
-- [AI Research](https://agytmpl.ryzone.de/categories/ai-research): 109 verified components
-- [Productivity](https://agytmpl.ryzone.de/categories/productivity): 93 verified components
-- [DevTools](https://agytmpl.ryzone.de/categories/devtools): 77 verified components
+- [All 108 Categories](https://agytmpl.ryzone.de/categories): Topic directory across all component types.
+- [Development](https://agytmpl.ryzone.de/categories/development): 235 verified components
+- [Scientific](https://agytmpl.ryzone.de/categories/scientific): 125 verified components
+- [Ai Research](https://agytmpl.ryzone.de/categories/ai-research): 110 verified components
+- [Productivity](https://agytmpl.ryzone.de/categories/productivity): 96 verified components
+- [Devtools](https://agytmpl.ryzone.de/categories/devtools): 86 verified components
 - [Business Marketing](https://agytmpl.ryzone.de/categories/business-marketing): 69 verified components
-- [Security](https://agytmpl.ryzone.de/categories/security): 58 verified components
-- [Programming Languages](https://agytmpl.ryzone.de/categories/programming-languages): 49 verified components
+- [Security](https://agytmpl.ryzone.de/categories/security): 59 verified components
 - [Expert Advisors](https://agytmpl.ryzone.de/categories/expert-advisors): 49 verified components
+- [Programming Languages](https://agytmpl.ryzone.de/categories/programming-languages): 49 verified components
+- [Marketing](https://agytmpl.ryzone.de/categories/marketing): 47 verified components
 - [Google Workspace](https://agytmpl.ryzone.de/categories/google-workspace): 46 verified components
 - [Database](https://agytmpl.ryzone.de/categories/database): 43 verified components
 - [Development Tools](https://agytmpl.ryzone.de/categories/development-tools): 41 verified components
-- [Data AI](https://agytmpl.ryzone.de/categories/data-ai): 39 verified components
-- [DevOps Infrastructure](https://agytmpl.ryzone.de/categories/devops-infrastructure): 39 verified components
-- [Web Data](https://agytmpl.ryzone.de/categories/web-data): 37 verified components
+- [Web Data](https://agytmpl.ryzone.de/categories/web-data): 40 verified components
+- [Data Ai](https://agytmpl.ryzone.de/categories/data-ai): 39 verified components
+- [Devops Infrastructure](https://agytmpl.ryzone.de/categories/devops-infrastructure): 39 verified components
 - [Creative Design](https://agytmpl.ryzone.de/categories/creative-design): 34 verified components
-- [Marketing](https://agytmpl.ryzone.de/categories/marketing): 34 verified components
+- [Web Development](https://agytmpl.ryzone.de/categories/web-development): 34 verified components
 - [Enterprise Communication](https://agytmpl.ryzone.de/categories/enterprise-communication): 33 verified components
-- [Web Development](https://agytmpl.ryzone.de/categories/web-development): 32 verified components
 - [Utilities](https://agytmpl.ryzone.de/categories/utilities): 30 verified components
 
 ## Machine-Readable Catalog API
 - [Catalog Manifest](https://agytmpl.ryzone.de/catalog/manifest.json): Sync timestamp, commit hash, quality stats, and counts by type.
-- [Full Search Index](https://agytmpl.ryzone.de/catalog/search-index.json): Lightweight JSON array of all 1950 components.
-- [Skills JSON Shard](https://agytmpl.ryzone.de/catalog/skills.json): Complete metadata for all 922 skills.
+- [Full Search Index](https://agytmpl.ryzone.de/catalog/search-index.json): Lightweight JSON array of all 1993 components.
+- [Skills JSON Shard](https://agytmpl.ryzone.de/catalog/skills.json): Complete metadata for all 942 skills.
 - [Agents JSON Shard](https://agytmpl.ryzone.de/catalog/agents.json): Complete metadata for all 408 agents.
 - [Commands JSON Shard](https://agytmpl.ryzone.de/catalog/commands.json): Complete metadata for all 268 commands.
 - [Settings JSON Shard](https://agytmpl.ryzone.de/catalog/settings.json): Complete metadata for all 83 settings.
 - [Hooks JSON Shard](https://agytmpl.ryzone.de/catalog/hooks.json): Complete metadata for all 32 hooks.
-- [MCP Servers JSON Shard](https://agytmpl.ryzone.de/catalog/mcps.json): Complete metadata for all 198 mcp servers.
+- [MCP Servers JSON Shard](https://agytmpl.ryzone.de/catalog/mcps.json): Complete metadata for all 217 mcp servers.
 - [Mods JSON Shard](https://agytmpl.ryzone.de/catalog/mods.json): Complete metadata for all 24 mods.
-- [Plugins JSON Shard](https://agytmpl.ryzone.de/catalog/plugins.json): Complete metadata for all 15 plugins.
+- [Plugins JSON Shard](https://agytmpl.ryzone.de/catalog/plugins.json): Complete metadata for all 19 plugins.
 - [OpenAPI 3.1 Spec](https://agytmpl.ryzone.de/openapi.json)
 - [Sitemap XML](https://agytmpl.ryzone.de/sitemap.xml)
 

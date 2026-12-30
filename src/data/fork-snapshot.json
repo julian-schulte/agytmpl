@@ -8,34 +8,34 @@
     "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
     "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
     "targetSite": "ryzone.de",
-    "syncedAt": "2026-12-27T13:47:29.239Z",
-    "sourceCommitSha": "ab51299514b05a9f85972951b98f197d4eecfbb8",
-    "sourceCommitShort": "ab51299",
-    "sourceCommitDate": "2026-12-22T03:13:40Z",
+    "syncedAt": "2026-12-30T07:38:54.703Z",
+    "sourceCommitSha": "1548f9129012dfb45079c594d2f810b1bb841b8f",
+    "sourceCommitShort": "1548f91",
+    "sourceCommitDate": "2026-12-29T13:44:45Z",
     "repoStats": {
       "stars": 2,
       "forks": 0,
       "watchers": 2,
       "openIssues": 0,
-      "pushedAt": "2026-12-22T10:56:38Z"
+      "pushedAt": "2026-12-29T13:44:47Z"
     },
     "cronSchedule": "0 2 * * * (Europe/Berlin)",
-    "totalComponents": 1950,
-    "totalUniqueCategories": 105,
+    "totalComponents": 1993,
+    "totalUniqueCategories": 108,
     "counts": {
-      "skills": 922,
+      "skills": 942,
       "agents": 408,
       "commands": 268,
       "settings": 83,
       "hooks": 32,
-      "mcps": 198,
+      "mcps": 217,
       "mods": 24,
-      "plugins": 15
+      "plugins": 19
     },
     "quality": {
       "treeValidated": true,
-      "verifiedRawUrls": 1950,
-      "externalResolved": 130,
+      "verifiedRawUrls": 1993,
+      "externalResolved": 151,
       "unresolvedRawUrls": 0
     },
     "security": {
@@ -44,27 +44,27 @@
       "version": "2.14.0",
       "mode": "static (--no-llm)",
       "policy": "strict",
-      "scannedAt": "2026-12-27T13:47:23.231968Z",
-      "totalScanned": 2176,
-      "passed": 1950,
-      "cleanZeroFindings": 1574,
-      "passedWithLowFindings": 376,
-      "blocked": 226,
+      "scannedAt": "2026-12-30T07:38:52.116231Z",
+      "totalScanned": 2223,
+      "passed": 1993,
+      "cleanZeroFindings": 1605,
+      "passedWithLowFindings": 388,
+      "blocked": 230,
       "blockedByReason": {
-        "doNotInstall": 51,
-        "mediumRisk": 175,
+        "doNotInstall": 52,
+        "mediumRisk": 178,
         "scanError": 0,
         "unscanned": 0
       },
       "blockedByType": {
-        "skills": 115,
+        "skills": 116,
         "agents": 16,
         "commands": 20,
         "settings": 7,
         "hooks": 34,
         "mcps": 2,
         "mods": 30,
-        "plugins": 2
+        "plugins": 5
       }
     },
     "endpoints": {
@@ -225,9 +225,12 @@
       "ui"
     ],
     "plugins": [
+      "communication",
       "design",
+      "devops",
       "documentation",
       "finance",
+      "observability",
       "productivity",
       "quality-gates",
       "sports"
@@ -237,27 +240,27 @@
     {
       "slug": "development",
       "name": "Development",
-      "count": 233
+      "count": 235
     },
     {
       "slug": "scientific",
       "name": "Scientific",
-      "count": 124
+      "count": 125
     },
     {
       "slug": "ai-research",
       "name": "Ai Research",
-      "count": 109
+      "count": 110
     },
     {
       "slug": "productivity",
       "name": "Productivity",
-      "count": 93
+      "count": 96
     },
     {
       "slug": "devtools",
       "name": "Devtools",
-      "count": 77
+      "count": 86
     },
     {
       "slug": "business-marketing",
@@ -267,7 +270,7 @@
     {
       "slug": "security",
       "name": "Security",
-      "count": 58
+      "count": 59
     },
     {
       "slug": "expert-advisors",
@@ -293,7 +296,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "custom/miralite-theme-creator",
@@ -320,7 +323,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -356,7 +359,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/code-reviewer/SKILL.md",
@@ -383,7 +386,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/senior-frontend/SKILL.md",
@@ -409,7 +412,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -444,7 +447,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -479,7 +482,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/creative-design/ui-design-system/SKILL.md",
@@ -505,7 +508,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -541,7 +544,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/web-development/react-best-practices/SKILL.md",
@@ -567,7 +570,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -602,7 +605,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/business-marketing/seo-optimizer/SKILL.md",
@@ -629,7 +632,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/brainstorming/SKILL.md",
@@ -656,7 +659,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/creative-design/canvas-design/SKILL.md",
@@ -683,7 +686,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/webapp-testing/SKILL.md",
@@ -709,7 +712,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/creative-design/mobile-design/SKILL.md",
@@ -735,7 +738,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -770,7 +773,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/senior-prompt-engineer/SKILL.md",
@@ -796,7 +799,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -831,7 +834,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/git-commit-helper/SKILL.md",
@@ -858,7 +861,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -893,7 +896,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/productivity/file-organizer/SKILL.md",
@@ -919,7 +922,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/document-processing/pdf-processing-pro/SKILL.md",
@@ -945,7 +948,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/skills/development/react-best-practices/SKILL.md",
@@ -972,7 +975,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1009,7 +1012,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-team/frontend-developer.md",
@@ -1035,7 +1038,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-tools/code-reviewer.md",
@@ -1061,7 +1064,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-team/backend-architect.md",
@@ -1087,7 +1090,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-team/fullstack-developer.md",
@@ -1113,7 +1116,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/ai-specialists/prompt-engineer.md",
@@ -1139,7 +1142,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-tools/debugger.md",
@@ -1165,7 +1168,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/database/database-architect.md",
@@ -1191,7 +1194,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/programming-languages/python-pro.md",
@@ -1217,7 +1220,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/security/security-auditor.md",
@@ -1243,7 +1246,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-tools/context-manager.md",
@@ -1269,7 +1272,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 4,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1325,7 +1328,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/programming-languages/typescript-pro.md",
@@ -1351,7 +1354,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/expert-advisors/architect-review.md",
@@ -1377,7 +1380,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1412,7 +1415,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/data-ai/ai-engineer.md",
@@ -1438,7 +1441,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/development-tools/error-detective.md",
@@ -1464,7 +1467,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/expert-advisors/documentation-expert.md",
@@ -1490,7 +1493,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/ai-specialists/task-decomposition-expert.md",
@@ -1516,7 +1519,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/documentation/api-documenter.md",
@@ -1542,7 +1545,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/devops-infrastructure/deployment-engineer.md",
@@ -1568,7 +1571,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1610,7 +1613,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/web-tools/nextjs-architecture-expert.md",
@@ -1636,7 +1639,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/web-tools/seo-analyzer.md",
@@ -1662,7 +1665,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/agents/documentation/technical-writer.md",
@@ -1690,7 +1693,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/testing/generate-tests.md",
@@ -1716,7 +1719,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/ultra-think.md",
@@ -1742,7 +1745,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/documentation/create-architecture-documentation.md",
@@ -1768,7 +1771,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/code-review.md",
@@ -1794,7 +1797,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/refactor-code.md",
@@ -1820,7 +1823,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/documentation/update-docs.md",
@@ -1846,7 +1849,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/team/architecture-review.md",
@@ -1872,7 +1875,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/project-management/todo.md",
@@ -1898,7 +1901,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/explain-code.md",
@@ -1924,7 +1927,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/project-management/create-prd.md",
@@ -1950,7 +1953,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -1985,7 +1988,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2027,7 +2030,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/documentation/generate-api-documentation.md",
@@ -2053,7 +2056,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git/feature.md",
@@ -2079,7 +2082,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git/finish.md",
@@ -2105,7 +2108,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git/release.md",
@@ -2131,7 +2134,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2166,7 +2169,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/security/security-audit.md",
@@ -2192,7 +2195,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git/flow-status.md",
@@ -2218,7 +2221,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/database/supabase-schema-sync.md",
@@ -2244,7 +2247,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/utilities/all-tools.md",
@@ -2270,7 +2273,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/project-management/init-project.md",
@@ -2296,7 +2299,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/deployment/containerize-application.md",
@@ -2322,7 +2325,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/commands/git-workflow/create-pr.md",
@@ -2350,7 +2353,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/context-monitor.json",
@@ -2376,7 +2379,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/environment/performance-optimization.json",
@@ -2402,7 +2405,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/environment/development-utils.json",
@@ -2428,7 +2431,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/colorful-statusline.json",
@@ -2454,7 +2457,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/permissions/development-mode.json",
@@ -2480,7 +2483,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/permissions/allow-npm-commands.json",
@@ -2506,7 +2509,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/global/git-commit-settings.json",
@@ -2532,7 +2535,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/git-branch-statusline.json",
@@ -2558,7 +2561,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/permissions/allow-git-operations.json",
@@ -2584,7 +2587,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/api/vertex-configuration.json",
@@ -2594,32 +2597,6 @@
         "workspacePath": ".agents/settings/vertex-configuration.json",
         "globalPath": "~/.gemini/config/config.json",
         "fileContent": "{\n  \"name\": \"vertex-configuration\",\n  \"description\": \"Connect Antigravity with Google Vertex AI to access Google Gemini Gemini models through Google Cloud Platform. Automatically configures all available Gemini models (Gemini Pro, Gemini Flash, Gemini Ultra) with enterprise-grade infrastructure, billing, and security. Requires: GCP project with Vertex AI API enabled, authenticated gcloud CLI, and model access approval in Model Garden.\",\n  \"source\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/settings/api/vertex-configuration.json\",\n  \"antigravity\": {\n    \"workspaceRoot\": \".agents\",\n    \"globalRoot\": \"~/.gemini/config\"\n  }\n}"
-      },
-      {
-        "id": "settings/telemetry/disable-telemetry",
-        "slug": "disable-telemetry",
-        "name": "Disable Telemetry",
-        "type": "settings",
-        "category": "telemetry",
-        "description": "Disable Antigravity telemetry for privacy.",
-        "downloads": 0,
-        "author": "",
-        "security": {
-          "status": "clean",
-          "score": 0,
-          "severity": "LOW",
-          "recommendation": "SAFE",
-          "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
-          "version": "2.14.0"
-        },
-        "repoPath": "cli-tool/components/settings/telemetry/disable-telemetry.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/settings/telemetry/disable-telemetry.json",
-        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/settings/telemetry/disable-telemetry.json",
-        "antigravityKind": "config.json",
-        "workspacePath": ".agents/settings/disable-telemetry.json",
-        "globalPath": "~/.gemini/config/config.json",
-        "fileContent": "{\n  \"name\": \"disable-telemetry\",\n  \"description\": \"Disable Antigravity telemetry for privacy.\",\n  \"source\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/settings/telemetry/disable-telemetry.json\",\n  \"antigravity\": {\n    \"workspaceRoot\": \".agents\",\n    \"globalRoot\": \"~/.gemini/config\"\n  }\n}"
       },
       {
         "id": "settings/mcp/enable-all-project-servers",
@@ -2636,7 +2613,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/mcp/enable-all-project-servers.json",
@@ -2646,6 +2623,32 @@
         "workspacePath": ".agents/settings/enable-all-project-servers.json",
         "globalPath": "~/.gemini/config/config.json",
         "fileContent": "{\n  \"name\": \"enable-all-project-servers\",\n  \"description\": \"Automatically approve and enable all MCP servers defined in project .mcp.json files. This setting bypasses manual approval prompts for project-defined MCP servers, streamlining development workflow in trusted environments.\",\n  \"source\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/settings/mcp/enable-all-project-servers.json\",\n  \"antigravity\": {\n    \"workspaceRoot\": \".agents\",\n    \"globalRoot\": \"~/.gemini/config\"\n  }\n}"
+      },
+      {
+        "id": "settings/telemetry/disable-telemetry",
+        "slug": "disable-telemetry",
+        "name": "Disable Telemetry",
+        "type": "settings",
+        "category": "telemetry",
+        "description": "Disable Antigravity telemetry for privacy.",
+        "downloads": 0,
+        "author": "",
+        "security": {
+          "status": "clean",
+          "score": 0,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 0,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
+          "version": "2.14.0"
+        },
+        "repoPath": "cli-tool/components/settings/telemetry/disable-telemetry.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/settings/telemetry/disable-telemetry.json",
+        "githubUrl": "https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/settings/telemetry/disable-telemetry.json",
+        "antigravityKind": "config.json",
+        "workspacePath": ".agents/settings/disable-telemetry.json",
+        "globalPath": "~/.gemini/config/config.json",
+        "fileContent": "{\n  \"name\": \"disable-telemetry\",\n  \"description\": \"Disable Antigravity telemetry for privacy.\",\n  \"source\": \"https://github.com/julian-schulte/antigravity-templates/blob/main/cli-tool/components/settings/telemetry/disable-telemetry.json\",\n  \"antigravity\": {\n    \"workspaceRoot\": \".agents\",\n    \"globalRoot\": \"~/.gemini/config\"\n  }\n}"
       },
       {
         "id": "settings/model/sonnet-opus-advisor-haiku-subagents",
@@ -2662,7 +2665,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/model/sonnet-opus-advisor-haiku-subagents.json",
@@ -2688,7 +2691,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/environment/bash-timeouts.json",
@@ -2714,7 +2717,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/permissions/additional-directories.json",
@@ -2740,7 +2743,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/project-info-statusline.json",
@@ -2766,7 +2769,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/mcp/mcp-timeouts.json",
@@ -2792,7 +2795,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/environment/privacy-focused.json",
@@ -2818,7 +2821,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2853,7 +2856,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2888,7 +2891,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/cleanup/retention-90-days.json",
@@ -2914,7 +2917,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2949,7 +2952,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -2984,7 +2987,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/settings/statusline/time-statusline.json",
@@ -3012,7 +3015,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/automation/simple-notifications.json",
@@ -3038,7 +3041,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/git-workflow/smart-commit.json",
@@ -3064,7 +3067,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/pre-tool/update-search-year.json",
@@ -3090,7 +3093,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3132,7 +3135,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3167,7 +3170,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3202,7 +3205,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/security/security-scanner.json",
@@ -3228,7 +3231,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/development-tools/nextjs-code-quality-enforcer.json",
@@ -3254,7 +3257,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3289,7 +3292,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/security/file-protection.json",
@@ -3315,7 +3318,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/development-tools/change-tracker.json",
@@ -3341,7 +3344,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/automation/agents-md-loader.json",
@@ -3367,7 +3370,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/post-tool/format-python-files.json",
@@ -3393,7 +3396,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/pre-tool/backup-before-edit.json",
@@ -3419,7 +3422,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/git-workflow/auto-git-add.json",
@@ -3445,7 +3448,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3480,7 +3483,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 5,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3543,7 +3546,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/development-tools/file-backup.json",
@@ -3569,7 +3572,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/development-tools/command-logger.json",
@@ -3595,7 +3598,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/automation/build-on-change.json",
@@ -3621,7 +3624,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 3,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3670,7 +3673,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/post-tool/git-add-changes.json",
@@ -3696,7 +3699,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -3738,7 +3741,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/hooks/performance/performance-budget-guard.json",
@@ -3766,7 +3769,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/context7.json",
@@ -3792,7 +3795,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/integration/memory-integration.json",
@@ -3818,7 +3821,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/playwright-mcp-server.json",
@@ -3844,7 +3847,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/database/postgresql-integration.json",
@@ -3870,7 +3873,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/web/web-fetch.json",
@@ -3896,7 +3899,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/integration/github-integration.json",
@@ -3922,7 +3925,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/chrome-devtools.json",
@@ -3948,7 +3951,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/database/supabase.json",
@@ -3974,7 +3977,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/filesystem/filesystem-access.json",
@@ -4000,7 +4003,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/browser-use-mcp-server.json",
@@ -4026,7 +4029,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/playwright-mcp.json",
@@ -4052,7 +4055,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/database/mysql-integration.json",
@@ -4078,7 +4081,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/figma-dev-mode.json",
@@ -4104,7 +4107,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4139,7 +4142,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/deepgraph/deepgraph-nextjs.json",
@@ -4165,7 +4168,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/deepgraph/deepgraph-react.json",
@@ -4191,7 +4194,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/ios-simulator-mcp.json",
@@ -4217,7 +4220,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/deepgraph/deepgraph-typescript.json",
@@ -4243,7 +4246,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/devtools/serena.json",
@@ -4269,7 +4272,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/mcp-server-playwright.json",
@@ -4295,7 +4298,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/browser_automation/browsermcp.json",
@@ -4321,7 +4324,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/marketing/facebook-ads-mcp-server.json",
@@ -4347,7 +4350,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/productivity/notion.json",
@@ -4373,7 +4376,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "cli-tool/components/mcps/marketing/google-ads-mcp-server.json",
@@ -4402,7 +4405,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4410,7 +4413,7 @@
               "category": "Agent Snooping",
               "pattern": "Skill Enumeration",
               "severity": "MEDIUM",
-              "finding": "dir   5: MCP servers        3   2 ▾ User                  2  ~/.claude/skills"
+              "finding": "dir  5: MCP servers        3   2 ▾ User                  2  ~/.claude/skills"
             },
             {
               "id": "RP1",
@@ -4445,7 +4448,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4481,7 +4484,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4517,7 +4520,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4560,7 +4563,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4596,7 +4599,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4632,7 +4635,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4668,7 +4671,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4704,7 +4707,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4725,6 +4728,42 @@
         "fileContent": "{\n  \"name\": \"tetris\",\n  \"displayName\": \"Tetris\",\n  \"description\": \"Tetris above the Antigravity prompt: fit the falling pieces and clear lines. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/tetris\"\n  }\n}"
       },
       {
+        "id": "mods/productivity/subagent-tuner",
+        "slug": "subagent-tuner",
+        "name": "Subagent Tuner",
+        "type": "mods",
+        "category": "productivity",
+        "description": "Picks the model and reasoning effort of every subagent: a recommendation by task kind, a band above the prompt, and a saved default that wins.",
+        "downloads": 0,
+        "author": "Aleh Kruhlikau",
+        "license": "MIT",
+        "security": {
+          "status": "low",
+          "score": 7,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 1,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
+          "version": "2.14.0",
+          "issues": [
+            {
+              "id": "RP1",
+              "category": "MCP Rug Pull",
+              "pattern": "MCP server referenced without pinned version: 'npx claude-code-templates'.",
+              "severity": "MEDIUM",
+              "finding": "npx claude-code-templates"
+            }
+          ]
+        },
+        "repoPath": "cli-tool/components/mods/productivity/subagent-tuner/README.md",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/subagent-tuner/README.md",
+        "githubUrl": "https://github.com/Kruhlikau/subagent-tuner",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/subagent-tuner/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/subagent-tuner/plugin.json",
+        "fileContent": "{\n  \"name\": \"subagent-tuner\",\n  \"displayName\": \"Subagent Tuner\",\n  \"description\": \"Picks the model and reasoning effort of every subagent: a recommendation by task kind, a band above the prompt, and a saved default that wins.\",\n  \"repository\": \"https://github.com/Kruhlikau/subagent-tuner\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/subagent-tuner\"\n  }\n}"
+      },
+      {
         "id": "mods/games/cc-arcade",
         "slug": "cc-arcade",
         "name": "Cc Arcade",
@@ -4740,7 +4779,7 @@
           "severity": "LOW",
           "recommendation": "CAUTION",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4768,42 +4807,6 @@
         "fileContent": "{\n  \"name\": \"cc-arcade\",\n  \"displayName\": \"Cc Arcade\",\n  \"description\": \"Games above the Antigravity prompt (snake, Tetris, 2048, Minesweeper, Flappy, Pong, typing test, Space Invaders, Doom) plus a pet that grows as Gemini tests, commits and edits. Clones of the genre, not affiliated with or endorsed by Tetris Holding, Taito, Atari or id Software. Needs an interactive terminal.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/cc-arcade\"\n  }\n}"
       },
       {
-        "id": "mods/productivity/subagent-tuner",
-        "slug": "subagent-tuner",
-        "name": "Subagent Tuner",
-        "type": "mods",
-        "category": "productivity",
-        "description": "Picks the model and reasoning effort of every subagent: a recommendation by task kind, a band above the prompt, and a saved default that wins.",
-        "downloads": 0,
-        "author": "Aleh Kruhlikau",
-        "license": "MIT",
-        "security": {
-          "status": "low",
-          "score": 7,
-          "severity": "LOW",
-          "recommendation": "SAFE",
-          "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
-          "version": "2.14.0",
-          "issues": [
-            {
-              "id": "RP1",
-              "category": "MCP Rug Pull",
-              "pattern": "MCP server referenced without pinned version: 'npx claude-code-templates'.",
-              "severity": "MEDIUM",
-              "finding": "npx claude-code-templates"
-            }
-          ]
-        },
-        "repoPath": "cli-tool/components/mods/productivity/subagent-tuner/README.md",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/productivity/subagent-tuner/README.md",
-        "githubUrl": "https://github.com/Kruhlikau/subagent-tuner",
-        "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/subagent-tuner/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/subagent-tuner/plugin.json",
-        "fileContent": "{\n  \"name\": \"subagent-tuner\",\n  \"displayName\": \"Subagent Tuner\",\n  \"description\": \"Picks the model and reasoning effort of every subagent: a recommendation by task kind, a band above the prompt, and a saved default that wins.\",\n  \"repository\": \"https://github.com/Kruhlikau/subagent-tuner\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/subagent-tuner\"\n  }\n}"
-      },
-      {
         "id": "mods/productivity/session-chats",
         "slug": "session-chats",
         "name": "Session Chats",
@@ -4819,7 +4822,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4855,7 +4858,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4891,7 +4894,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4927,7 +4930,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4963,7 +4966,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -4991,42 +4994,6 @@
         "fileContent": "{\n  \"name\": \"spooky-season\",\n  \"displayName\": \"Spooky Season\",\n  \"description\": \"Halloween band above the prompt (a row of dripping blood and a pumpkin) and haunted end-of-turn words (Haunted for 4s). /halloween on|off. Pairs with the halloween-theme and halloween-spinner settings.\",\n  \"repository\": \"https://github.com/davila7/claude-code-templates\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/spooky-season\"\n  }\n}"
       },
       {
-        "id": "mods/games/flappy",
-        "slug": "flappy",
-        "name": "Flappy",
-        "type": "mods",
-        "category": "games",
-        "description": "Flappy above the Antigravity prompt: flap through the gaps in the pipes. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.",
-        "downloads": 0,
-        "author": "Seza Akgün",
-        "license": "MIT",
-        "security": {
-          "status": "low",
-          "score": 7,
-          "severity": "LOW",
-          "recommendation": "SAFE",
-          "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
-          "version": "2.14.0",
-          "issues": [
-            {
-              "id": "RP1",
-              "category": "MCP Rug Pull",
-              "pattern": "MCP server referenced without pinned version: 'npx claude-code-templates'.",
-              "severity": "MEDIUM",
-              "finding": "npx claude-code-templates"
-            }
-          ]
-        },
-        "repoPath": "cli-tool/components/mods/games/flappy/README.md",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/flappy/README.md",
-        "githubUrl": "https://github.com/sezaakgun/cc-arcade",
-        "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/flappy/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/flappy/plugin.json",
-        "fileContent": "{\n  \"name\": \"flappy\",\n  \"displayName\": \"Flappy\",\n  \"description\": \"Flappy above the Antigravity prompt: flap through the gaps in the pipes. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/flappy\"\n  }\n}"
-      },
-      {
         "id": "mods/games/typing-test",
         "slug": "typing-test",
         "name": "Typing Test",
@@ -5042,7 +5009,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5063,12 +5030,12 @@
         "fileContent": "{\n  \"name\": \"typing-test\",\n  \"displayName\": \"Typing Test\",\n  \"description\": \"Typing test above the Antigravity prompt: retype a line of code as fast as you can. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/typing-test\"\n  }\n}"
       },
       {
-        "id": "mods/games/minesweeper",
-        "slug": "minesweeper",
-        "name": "Minesweeper",
+        "id": "mods/games/flappy",
+        "slug": "flappy",
+        "name": "Flappy",
         "type": "mods",
         "category": "games",
-        "description": "Minesweeper above the Antigravity prompt: open every cell that is not a mine. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.",
+        "description": "Flappy above the Antigravity prompt: flap through the gaps in the pipes. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.",
         "downloads": 0,
         "author": "Seza Akgün",
         "license": "MIT",
@@ -5078,7 +5045,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5090,13 +5057,13 @@
             }
           ]
         },
-        "repoPath": "cli-tool/components/mods/games/minesweeper/README.md",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/minesweeper/README.md",
+        "repoPath": "cli-tool/components/mods/games/flappy/README.md",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/flappy/README.md",
         "githubUrl": "https://github.com/sezaakgun/cc-arcade",
         "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/minesweeper/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/minesweeper/plugin.json",
-        "fileContent": "{\n  \"name\": \"minesweeper\",\n  \"displayName\": \"Minesweeper\",\n  \"description\": \"Minesweeper above the Antigravity prompt: open every cell that is not a mine. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/minesweeper\"\n  }\n}"
+        "workspacePath": ".agents/plugins/flappy/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/flappy/plugin.json",
+        "fileContent": "{\n  \"name\": \"flappy\",\n  \"displayName\": \"Flappy\",\n  \"description\": \"Flappy above the Antigravity prompt: flap through the gaps in the pipes. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/flappy\"\n  }\n}"
       },
       {
         "id": "mods/games/pong",
@@ -5114,7 +5081,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5135,6 +5102,42 @@
         "fileContent": "{\n  \"name\": \"pong\",\n  \"displayName\": \"Pong\",\n  \"description\": \"Pong above the Antigravity prompt: first to 5 against the computer. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/pong\"\n  }\n}"
       },
       {
+        "id": "mods/games/minesweeper",
+        "slug": "minesweeper",
+        "name": "Minesweeper",
+        "type": "mods",
+        "category": "games",
+        "description": "Minesweeper above the Antigravity prompt: open every cell that is not a mine. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.",
+        "downloads": 0,
+        "author": "Seza Akgün",
+        "license": "MIT",
+        "security": {
+          "status": "low",
+          "score": 7,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 1,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
+          "version": "2.14.0",
+          "issues": [
+            {
+              "id": "RP1",
+              "category": "MCP Rug Pull",
+              "pattern": "MCP server referenced without pinned version: 'npx claude-code-templates'.",
+              "severity": "MEDIUM",
+              "finding": "npx claude-code-templates"
+            }
+          ]
+        },
+        "repoPath": "cli-tool/components/mods/games/minesweeper/README.md",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/cli-tool/components/mods/games/minesweeper/README.md",
+        "githubUrl": "https://github.com/sezaakgun/cc-arcade",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/minesweeper/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/minesweeper/plugin.json",
+        "fileContent": "{\n  \"name\": \"minesweeper\",\n  \"displayName\": \"Minesweeper\",\n  \"description\": \"Minesweeper above the Antigravity prompt: open every cell that is not a mine. Plays while Gemini works, pauses when the turn ends, keeps your best score; zero tokens. A single game split out of cc-arcade (MIT, Seza Akgün). Needs an interactive terminal with a mouse.\",\n  \"repository\": \"https://github.com/sezaakgun/cc-arcade\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/minesweeper\"\n  }\n}"
+      },
+      {
         "id": "mods/games/invaders",
         "slug": "invaders",
         "name": "Invaders",
@@ -5150,7 +5153,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5186,7 +5189,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5222,7 +5225,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5265,7 +5268,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5303,7 +5306,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/design/stitch-design.json",
@@ -5330,7 +5333,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/design/stitch-build.json",
@@ -5357,7 +5360,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 2,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5385,6 +5388,56 @@
         "fileContent": "{\n  \"name\": \"subagents-pane\",\n  \"displayName\": \"Subagents Pane\",\n  \"description\": \"See what your agents, skills and plans are doing: a live pane with a list and a graph across all Antigravity sessions\",\n  \"repository\": \"https://github.com/qaokss/claude-agents-view/tree/2093e5af5918762d5a655130c6a1e04a2e018c2d\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/subagents-pane\"\n  }\n}"
       },
       {
+        "id": "plugins/documentation/pdftomarkdown",
+        "slug": "pdftomarkdown",
+        "name": "Pdftomarkdown",
+        "type": "plugins",
+        "category": "documentation",
+        "description": "Lets Gemini read any PDF — scanned documents, tables, multi-column layouts, CJK — by converting it to markdown with npx pdftomarkdown.",
+        "downloads": 0,
+        "author": "pdftomarkdown.dev",
+        "license": "MIT",
+        "security": {
+          "status": "low",
+          "score": 16,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 3,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
+          "version": "2.14.0",
+          "issues": [
+            {
+              "id": "RP1",
+              "category": "MCP Rug Pull",
+              "pattern": "MCP server referenced without pinned version: 'npx pdftomarkdown'.",
+              "severity": "MEDIUM",
+              "finding": "npx pdftomarkdown"
+            },
+            {
+              "id": "RP1",
+              "category": "MCP Rug Pull",
+              "pattern": "MCP server referenced without pinned version: 'npx pdftomarkdown'.",
+              "severity": "MEDIUM",
+              "finding": "npx pdftomarkdown"
+            },
+            {
+              "id": "RA2",
+              "category": "Rogue Agent",
+              "pattern": "Session Persistence",
+              "severity": "MEDIUM",
+              "finding": "cp -r skills/pdf-to-markdown ~/.claude/skills/"
+            }
+          ]
+        },
+        "repoPath": "dashboard/public/component-content/plugins/documentation/pdftomarkdown.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/documentation/pdftomarkdown.json",
+        "githubUrl": "https://github.com/ThiloReintjes/pdftomarkdown-skill/tree/58b66263d6b744dc5b9a391e8fdfd02a95bb4979",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/pdftomarkdown/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/pdftomarkdown/plugin.json",
+        "fileContent": "{\n  \"name\": \"pdftomarkdown\",\n  \"displayName\": \"Pdftomarkdown\",\n  \"description\": \"Lets Gemini read any PDF — scanned documents, tables, multi-column layouts, CJK — by converting it to markdown with npx pdftomarkdown.\",\n  \"repository\": \"https://github.com/ThiloReintjes/pdftomarkdown-skill/tree/58b66263d6b744dc5b9a391e8fdfd02a95bb4979\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/pdftomarkdown\"\n  }\n}"
+      },
+      {
         "id": "plugins/productivity/champion-kit",
         "slug": "champion-kit",
         "name": "Champion Kit",
@@ -5400,7 +5453,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5436,7 +5489,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 7,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5492,56 +5545,6 @@
         "fileContent": "{\n  \"name\": \"egm\",\n  \"displayName\": \"Egm\",\n  \"description\": \"Draft specs, review designs, and check implementation drift.\",\n  \"repository\": \"https://github.com/google/elephant-goldfish-model/tree/b3a35956759bf7f024af2ff061b2e0b44b438e4c/distributions/claude\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/egm\"\n  }\n}"
       },
       {
-        "id": "plugins/documentation/pdftomarkdown",
-        "slug": "pdftomarkdown",
-        "name": "Pdftomarkdown",
-        "type": "plugins",
-        "category": "documentation",
-        "description": "Lets Gemini read any PDF — scanned documents, tables, multi-column layouts, CJK — by converting it to markdown with npx pdftomarkdown.",
-        "downloads": 0,
-        "author": "pdftomarkdown.dev",
-        "license": "MIT",
-        "security": {
-          "status": "low",
-          "score": 16,
-          "severity": "LOW",
-          "recommendation": "SAFE",
-          "issueCount": 3,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
-          "version": "2.14.0",
-          "issues": [
-            {
-              "id": "RP1",
-              "category": "MCP Rug Pull",
-              "pattern": "MCP server referenced without pinned version: 'npx pdftomarkdown'.",
-              "severity": "MEDIUM",
-              "finding": "npx pdftomarkdown"
-            },
-            {
-              "id": "RP1",
-              "category": "MCP Rug Pull",
-              "pattern": "MCP server referenced without pinned version: 'npx pdftomarkdown'.",
-              "severity": "MEDIUM",
-              "finding": "npx pdftomarkdown"
-            },
-            {
-              "id": "RA2",
-              "category": "Rogue Agent",
-              "pattern": "Session Persistence",
-              "severity": "MEDIUM",
-              "finding": "cp -r skills/pdf-to-markdown ~/.claude/skills/"
-            }
-          ]
-        },
-        "repoPath": "dashboard/public/component-content/plugins/documentation/pdftomarkdown.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/documentation/pdftomarkdown.json",
-        "githubUrl": "https://github.com/ThiloReintjes/pdftomarkdown-skill/tree/58b66263d6b744dc5b9a391e8fdfd02a95bb4979",
-        "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/pdftomarkdown/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/pdftomarkdown/plugin.json",
-        "fileContent": "{\n  \"name\": \"pdftomarkdown\",\n  \"displayName\": \"Pdftomarkdown\",\n  \"description\": \"Lets Gemini read any PDF — scanned documents, tables, multi-column layouts, CJK — by converting it to markdown with npx pdftomarkdown.\",\n  \"repository\": \"https://github.com/ThiloReintjes/pdftomarkdown-skill/tree/58b66263d6b744dc5b9a391e8fdfd02a95bb4979\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/pdftomarkdown\"\n  }\n}"
-      },
-      {
         "id": "plugins/design/stitch-utilities",
         "slug": "stitch-utilities",
         "name": "Stitch Utilities",
@@ -5557,7 +5560,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/design/stitch-utilities.json",
@@ -5584,7 +5587,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/quality-gates/ratchet.json",
@@ -5594,6 +5597,42 @@
         "workspacePath": ".agents/plugins/ratchet/plugin.json",
         "globalPath": "~/.gemini/config/plugins/ratchet/plugin.json",
         "fileContent": "{\n  \"name\": \"ratchet\",\n  \"displayName\": \"Ratchet\",\n  \"description\": \"A code-size budget that only goes down: keeps coding agents from bloating your repo. Wires up a Stop hook that runs `ratchet check` and a /ratchet:setup command that installs and configures ratchet in the current repo.\",\n  \"repository\": \"https://github.com/krishansubudhi/ratchet/tree/2d7dd0cca363731135982b933414ceaef7015fa3/plugin\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/ratchet\"\n  }\n}"
+      },
+      {
+        "id": "plugins/productivity/computer-use-mini",
+        "slug": "computer-use-mini",
+        "name": "Computer Use Mini",
+        "type": "plugins",
+        "category": "productivity",
+        "description": "Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.",
+        "downloads": 0,
+        "author": "Joel Mayer",
+        "license": "MIT",
+        "security": {
+          "status": "low",
+          "score": 8,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 1,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
+          "version": "2.14.0",
+          "issues": [
+            {
+              "id": "AS3",
+              "category": "Agent Snooping",
+              "pattern": "Skill Enumeration",
+              "severity": "MEDIUM",
+              "finding": "skills/computer-use-mini/SKILL.md"
+            }
+          ]
+        },
+        "repoPath": "dashboard/public/component-content/plugins/productivity/computer-use-mini.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/computer-use-mini.json",
+        "githubUrl": "https://github.com/joenayer/computer-use-mini/tree/849b4af803dff81a0e6e82f2236d5ec0875d1cb6/plugins/claude-directory",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/computer-use-mini/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/computer-use-mini/plugin.json",
+        "fileContent": "{\n  \"name\": \"computer-use-mini\",\n  \"displayName\": \"Computer Use Mini\",\n  \"description\": \"Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.\",\n  \"repository\": \"https://github.com/joenayer/computer-use-mini/tree/849b4af803dff81a0e6e82f2236d5ec0875d1cb6/plugins/claude-directory\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/computer-use-mini\"\n  }\n}"
       },
       {
         "id": "plugins/productivity/household-quality-advisor",
@@ -5611,7 +5650,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/productivity/household-quality-advisor.json",
@@ -5638,7 +5677,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/productivity/o-plus-plus.json",
@@ -5665,7 +5704,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/quality-gates/red-first-review.json",
@@ -5677,22 +5716,22 @@
         "fileContent": "{\n  \"name\": \"red-first-review\",\n  \"displayName\": \"Red First Review\",\n  \"description\": \"Review a pull request by measuring which of its guards its own test suite actually catches: neutralise each guard one at a time, rerun the suite, report every survivor with a paste-ready test that is proven red for the right reason. Instructions only, no scripts.\",\n  \"repository\": \"https://github.com/tonydzi/agent-plugins/tree/16eb6879955ee414ebdda83b8a8bb55b011b2451/plugins/red-first-review\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/red-first-review\"\n  }\n}"
       },
       {
-        "id": "plugins/productivity/computer-use-mini",
-        "slug": "computer-use-mini",
-        "name": "Computer Use Mini",
+        "id": "plugins/communication/arabybot",
+        "slug": "arabybot",
+        "name": "Arabybot",
         "type": "plugins",
-        "category": "productivity",
-        "description": "Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.",
+        "category": "communication",
+        "description": "Write WhatsApp Business templates that Meta approves, in Arabic or English, and send WhatsApp messages and one-time codes from your own code.",
         "downloads": 0,
-        "author": "Joel Mayer",
+        "author": "ArabyBot",
         "license": "MIT",
         "security": {
           "status": "low",
-          "score": 8,
+          "score": 19,
           "severity": "LOW",
           "recommendation": "SAFE",
-          "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "issueCount": 3,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5700,17 +5739,94 @@
               "category": "Agent Snooping",
               "pattern": "Skill Enumeration",
               "severity": "MEDIUM",
-              "finding": "skills/computer-use-mini/SKILL.md"
+              "finding": "skills/write-whatsapp-template/SKILL.md"
+            },
+            {
+              "id": "AS3",
+              "category": "Agent Snooping",
+              "pattern": "Skill Enumeration",
+              "severity": "MEDIUM",
+              "finding": "skills/send-whatsapp-from-your-code/SKILL.md"
+            },
+            {
+              "id": "RP1",
+              "category": "MCP Rug Pull",
+              "pattern": "MCP server referenced without pinned version: 'npx skills'.",
+              "severity": "MEDIUM",
+              "finding": "npx skills"
             }
           ]
         },
-        "repoPath": "dashboard/public/component-content/plugins/productivity/computer-use-mini.json",
-        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/computer-use-mini.json",
-        "githubUrl": "https://github.com/joenayer/computer-use-mini/tree/849b4af803dff81a0e6e82f2236d5ec0875d1cb6/plugins/claude-directory",
+        "repoPath": "dashboard/public/component-content/plugins/communication/arabybot.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/communication/arabybot.json",
+        "githubUrl": "https://github.com/arabybot/arabybot-mcp/tree/40c79f0a24c0d2c6e33c58f012da591ad57d4bed",
         "antigravityKind": "plugin.json",
-        "workspacePath": ".agents/plugins/computer-use-mini/plugin.json",
-        "globalPath": "~/.gemini/config/plugins/computer-use-mini/plugin.json",
-        "fileContent": "{\n  \"name\": \"computer-use-mini\",\n  \"displayName\": \"Computer Use Mini\",\n  \"description\": \"Skill and workflow guide for controlling local Linux, macOS, and Windows machines plus signed-in Chrome via the Computer Use Mini Streamable HTTP MCP server.\",\n  \"repository\": \"https://github.com/joenayer/computer-use-mini/tree/849b4af803dff81a0e6e82f2236d5ec0875d1cb6/plugins/claude-directory\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/computer-use-mini\"\n  }\n}"
+        "workspacePath": ".agents/plugins/arabybot/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/arabybot/plugin.json",
+        "fileContent": "{\n  \"name\": \"arabybot\",\n  \"displayName\": \"Arabybot\",\n  \"description\": \"Write WhatsApp Business templates that Meta approves, in Arabic or English, and send WhatsApp messages and one-time codes from your own code.\",\n  \"repository\": \"https://github.com/arabybot/arabybot-mcp/tree/40c79f0a24c0d2c6e33c58f012da591ad57d4bed\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/arabybot\"\n  }\n}"
+      },
+      {
+        "id": "plugins/devops/arabyhost-domains",
+        "slug": "arabyhost-domains",
+        "name": "Arabyhost Domains",
+        "type": "plugins",
+        "category": "devops",
+        "description": "Check if a domain name is available and what it costs in Egyptian pounds, Saudi riyals or US dollars, from inside your AI assistant. Read only, no key.",
+        "downloads": 0,
+        "author": "ArabyHost",
+        "license": "MIT",
+        "security": {
+          "status": "low",
+          "score": 6,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 1,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
+          "version": "2.14.0",
+          "issues": [
+            {
+              "id": "E1",
+              "category": "Data Exfiltration",
+              "pattern": "External Transmission",
+              "severity": "MEDIUM",
+              "finding": "curl -s https://panel.arabyhost.com/mcp/domains \\   -H 'Content-Type: application/json' \\   -H 'Accept: applic"
+            }
+          ]
+        },
+        "repoPath": "dashboard/public/component-content/plugins/devops/arabyhost-domains.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/devops/arabyhost-domains.json",
+        "githubUrl": "https://github.com/arabyhost/arabyhost-domains-mcp/tree/1ef2bece8b15c11876df68fffca8a91684007bad",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/arabyhost-domains/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/arabyhost-domains/plugin.json",
+        "fileContent": "{\n  \"name\": \"arabyhost-domains\",\n  \"displayName\": \"Arabyhost Domains\",\n  \"description\": \"Check if a domain name is available and what it costs in Egyptian pounds, Saudi riyals or US dollars, from inside your AI assistant. Read only, no key.\",\n  \"repository\": \"https://github.com/arabyhost/arabyhost-domains-mcp/tree/1ef2bece8b15c11876df68fffca8a91684007bad\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/arabyhost-domains\"\n  }\n}"
+      },
+      {
+        "id": "plugins/productivity/founder-deal-skills",
+        "slug": "founder-deal-skills",
+        "name": "Founder Deal Skills",
+        "type": "plugins",
+        "category": "productivity",
+        "description": "Founder Deal Skills for Antigravity: agent skills that take a founder from first split to final sale, worked from the founder's side, with an MCP server for exact startup equity math. Own: split founder stock with vesting and a departure, tie out the cap table, list the SAFEs and notes before a priced round, check each option or restricted stock grant against the valuation in effect at its grant date, and set up to four funding paths side by side with the founders' ownership after each round and take-home at each exit. Prepare: size the round on a phased plan, check the deck's ask before a VC sees it, and review the deck, messaging, claims, traction metrics, a market size built bottom-up, the competition map and product decisions, each with an adversarial review. Raise: plan the raise from the founder's own investor list, draft intro emails and updates to prospective investors, rehearse the partner meeting and diligence, draft the champion's memo and debrief VC passes. Negotiate: read a term sheet in plain words, map its protective provisions with the approval each names, set one to four priced term sheets side by side on one cap table, never ranked, size the option pool a hiring plan needs beside a term sheet's ask, and work the founder's own counter. Govern: write updates to current investors that tie out to the last, read the board after a round seat by seat, each seat's threshold set against the holdings with the quorum, votes and consents, and set the company's director protections side by side before a new director joins the board, never ruling on a seat, a vote or a protection. Sell: read an acquisition LOI term by term with what each holder takes home. Every computed figure comes from the calculator (Paul Graham's equity equation, option pools, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls and more), with its formula, its source and the command that prints it again.",
+        "downloads": 0,
+        "author": "Benjamin Leff",
+        "license": "MIT",
+        "security": {
+          "status": "clean",
+          "score": 0,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 0,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
+          "version": "2.14.0"
+        },
+        "repoPath": "dashboard/public/component-content/plugins/productivity/founder-deal-skills.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/productivity/founder-deal-skills.json",
+        "githubUrl": "https://github.com/BwL1289/founder-deal-skills/tree/aa1050b62524596bcbf87eec39a984b801ec3f97/skills",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/founder-deal-skills/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/founder-deal-skills/plugin.json",
+        "fileContent": "{\n  \"name\": \"founder-deal-skills\",\n  \"displayName\": \"Founder Deal Skills\",\n  \"description\": \"Founder Deal Skills for Antigravity: agent skills that take a founder from first split to final sale, worked from the founder's side, with an MCP server for exact startup equity math. Own: split founder stock with vesting and a departure, tie out the cap table, list the SAFEs and notes before a priced round, check each option or restricted stock grant against the valuation in effect at its grant date, and set up to four funding paths side by side with the founders' ownership after each round and take-home at each exit. Prepare: size the round on a phased plan, check the deck's ask before a VC sees it, and review the deck, messaging, claims, traction metrics, a market size built bottom-up, the competition map and product decisions, each with an adversarial review. Raise: plan the raise from the founder's own investor list, draft intro emails and updates to prospective investors, rehearse the partner meeting and diligence, draft the champion's memo and debrief VC passes. Negotiate: read a term sheet in plain words, map its protective provisions with the approval each names, set one to four priced term sheets side by side on one cap table, never ranked, size the option pool a hiring plan needs beside a term sheet's ask, and work the founder's own counter. Govern: write updates to current investors that tie out to the last, read the board after a round seat by seat, each seat's threshold set against the holdings with the quorum, votes and consents, and set the company's director protections side by side before a new director joins the board, never ruling on a seat, a vote or a protection. Sell: read an acquisition LOI term by term with what each holder takes home. Every computed figure comes from the calculator (Paul Graham's equity equation, option pools, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls and more), with its formula, its source and the command that prints it again.\",\n  \"repository\": \"https://github.com/BwL1289/founder-deal-skills/tree/aa1050b62524596bcbf87eec39a984b801ec3f97/skills\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/founder-deal-skills\"\n  }\n}"
       },
       {
         "id": "plugins/productivity/nextshift",
@@ -5728,7 +5844,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 1,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0",
           "issues": [
             {
@@ -5764,7 +5880,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/finance/senpi-agent.json",
@@ -5791,7 +5907,7 @@
           "severity": "LOW",
           "recommendation": "SAFE",
           "issueCount": 0,
-          "scannedAt": "2026-12-27T13:47:23.231968Z",
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
           "version": "2.14.0"
         },
         "repoPath": "dashboard/public/component-content/plugins/sports/soccer-data.json",
@@ -5801,6 +5917,33 @@
         "workspacePath": ".agents/plugins/soccer-data/plugin.json",
         "globalPath": "~/.gemini/config/plugins/soccer-data/plugin.json",
         "fileContent": "{\n  \"name\": \"soccer-data\",\n  \"displayName\": \"Soccer Data\",\n  \"description\": \"Soccer analysis skills on StrikerAPI: game previews, player and team research, and the community's standard metrics, with every number pulled live from the StrikerAPI MCP server.\",\n  \"repository\": \"https://github.com/sports-data-hq/sportsdatahq-skills/tree/9884f9dc315ecf5675e4fd7ed4b315ba268e59fd/plugins/soccer-data\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/soccer-data\"\n  }\n}"
+      },
+      {
+        "id": "plugins/observability/traceroot-observability",
+        "slug": "traceroot-observability",
+        "name": "Traceroot Observability",
+        "type": "plugins",
+        "category": "observability",
+        "description": "Trace every Antigravity session to traceroot — turns, tools, sub-agents, tokens.",
+        "downloads": 0,
+        "author": "traceroot",
+        "license": "Apache-2.0",
+        "security": {
+          "status": "clean",
+          "score": 0,
+          "severity": "LOW",
+          "recommendation": "SAFE",
+          "issueCount": 0,
+          "scannedAt": "2026-12-30T07:38:52.116231Z",
+          "version": "2.14.0"
+        },
+        "repoPath": "dashboard/public/component-content/plugins/observability/traceroot-observability.json",
+        "rawUrl": "https://raw.githubusercontent.com/julian-schulte/antigravity-templates/main/dashboard/public/component-content/plugins/observability/traceroot-observability.json",
+        "githubUrl": "https://github.com/traceroot-ai/traceroot-claude-code-plugin/tree/b17e2ead470299d6cc1deb38290b2d20caa92f7a",
+        "antigravityKind": "plugin.json",
+        "workspacePath": ".agents/plugins/traceroot-observability/plugin.json",
+        "globalPath": "~/.gemini/config/plugins/traceroot-observability/plugin.json",
+        "fileContent": "{\n  \"name\": \"traceroot-observability\",\n  \"displayName\": \"Traceroot Observability\",\n  \"description\": \"Trace every Antigravity session to traceroot — turns, tools, sub-agents, tokens.\",\n  \"repository\": \"https://github.com/traceroot-ai/traceroot-claude-code-plugin/tree/b17e2ead470299d6cc1deb38290b2d20caa92f7a\",\n  \"antigravity\": {\n    \"discoveryRoot\": \".agents/plugins/traceroot-observability\"\n  }\n}"
       }
     ]
   }

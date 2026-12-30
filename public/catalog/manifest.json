@@ -7,34 +7,34 @@
   "upstreamRepoUrl": "https://github.com/davila7/claude-code-templates",
   "deployRepoUrl": "https://github.com/julian-schulte/agytmpl.git",
   "targetSite": "ryzone.de",
-  "syncedAt": "2026-12-27T13:47:29.239Z",
-  "sourceCommitSha": "ab51299514b05a9f85972951b98f197d4eecfbb8",
-  "sourceCommitShort": "ab51299",
-  "sourceCommitDate": "2026-12-22T03:13:40Z",
+  "syncedAt": "2026-12-30T07:38:54.703Z",
+  "sourceCommitSha": "1548f9129012dfb45079c594d2f810b1bb841b8f",
+  "sourceCommitShort": "1548f91",
+  "sourceCommitDate": "2026-12-29T13:44:45Z",
   "repoStats": {
     "stars": 2,
     "forks": 0,
     "watchers": 2,
     "openIssues": 0,
-    "pushedAt": "2026-12-22T10:56:38Z"
+    "pushedAt": "2026-12-29T13:44:47Z"
   },
   "cronSchedule": "0 2 * * * (Europe/Berlin)",
-  "totalComponents": 1950,
-  "totalUniqueCategories": 105,
+  "totalComponents": 1993,
+  "totalUniqueCategories": 108,
   "counts": {
-    "skills": 922,
+    "skills": 942,
     "agents": 408,
     "commands": 268,
     "settings": 83,
     "hooks": 32,
-    "mcps": 198,
+    "mcps": 217,
     "mods": 24,
-    "plugins": 15
+    "plugins": 19
   },
   "quality": {
     "treeValidated": true,
-    "verifiedRawUrls": 1950,
-    "externalResolved": 130,
+    "verifiedRawUrls": 1993,
+    "externalResolved": 151,
     "unresolvedRawUrls": 0
   },
   "security": {
@@ -43,27 +43,27 @@
     "version": "2.14.0",
     "mode": "static (--no-llm)",
     "policy": "strict",
-    "scannedAt": "2026-12-27T13:47:23.231968Z",
-    "totalScanned": 2176,
-    "passed": 1950,
-    "cleanZeroFindings": 1574,
-    "passedWithLowFindings": 376,
-    "blocked": 226,
+    "scannedAt": "2026-12-30T07:38:52.116231Z",
+    "totalScanned": 2223,
+    "passed": 1993,
+    "cleanZeroFindings": 1605,
+    "passedWithLowFindings": 388,
+    "blocked": 230,
     "blockedByReason": {
-      "doNotInstall": 51,
-      "mediumRisk": 175,
+      "doNotInstall": 52,
+      "mediumRisk": 178,
       "scanError": 0,
       "unscanned": 0
     },
     "blockedByType": {
-      "skills": 115,
+      "skills": 116,
       "agents": 16,
       "commands": 20,
       "settings": 7,
       "hooks": 34,
       "mcps": 2,
       "mods": 30,
-      "plugins": 2
+      "plugins": 5
     }
   },
   "endpoints": {

@@ -1,5 +1,5 @@
 {
-  "totalUniqueCategories": 105,
+  "totalUniqueCategories": 108,
   "aiSummariesCount": 0,
   "security": {
     "enabled": true,
@@ -7,49 +7,49 @@
     "version": "2.14.0",
     "mode": "static (--no-llm)",
     "policy": "strict",
-    "scannedAt": "2026-12-27T13:47:23.231968Z",
-    "totalScanned": 2176,
-    "passed": 1950,
-    "cleanZeroFindings": 1574,
-    "passedWithLowFindings": 376,
-    "blocked": 226,
+    "scannedAt": "2026-12-30T07:38:52.116231Z",
+    "totalScanned": 2223,
+    "passed": 1993,
+    "cleanZeroFindings": 1605,
+    "passedWithLowFindings": 388,
+    "blocked": 230,
     "blockedByReason": {
-      "doNotInstall": 51,
-      "mediumRisk": 175,
+      "doNotInstall": 52,
+      "mediumRisk": 178,
       "scanError": 0,
       "unscanned": 0
     },
     "blockedByType": {
-      "skills": 115,
+      "skills": 116,
       "agents": 16,
       "commands": 20,
       "settings": 7,
       "hooks": 34,
       "mcps": 2,
       "mods": 30,
-      "plugins": 2
+      "plugins": 5
     }
   },
   "topCategories": [
     {
       "slug": "development",
-      "count": 233
+      "count": 235
     },
     {
       "slug": "scientific",
-      "count": 124
+      "count": 125
     },
     {
       "slug": "ai-research",
-      "count": 109
+      "count": 110
     },
     {
       "slug": "productivity",
-      "count": 93
+      "count": 96
     },
     {
       "slug": "devtools",
-      "count": 77
+      "count": 86
     },
     {
       "slug": "business-marketing",
@@ -57,7 +57,7 @@
     },
     {
       "slug": "security",
-      "count": 58
+      "count": 59
     },
     {
       "slug": "expert-advisors",
@@ -66,6 +66,10 @@
     {
       "slug": "programming-languages",
       "count": 49
+    },
+    {
+      "slug": "marketing",
+      "count": 47
     },
     {
       "slug": "google-workspace",
@@ -80,22 +84,18 @@
       "count": 41
     },
     {
-      "slug": "data-ai",
-      "count": 39
-    },
-    {
-      "slug": "devops-infrastructure",
-      "count": 39
+      "slug": "web-data",
+      "count": 40
     }
   ],
   "formats": [
     {
       "kind": "SKILL.md",
-      "count": 1598
+      "count": 1618
     },
     {
       "kind": "mcp_config.json",
-      "count": 198
+      "count": 217
     },
     {
       "kind": "config.json",
@@ -103,7 +103,7 @@
     },
     {
       "kind": "plugin.json",
-      "count": 39
+      "count": 43
     },
     {
       "kind": "hooks.json",
@@ -113,15 +113,15 @@
   "licenses": [
     {
       "name": "MIT / Upstream",
-      "count": 1621
+      "count": 1643
     },
     {
       "name": "MIT",
-      "count": 241
+      "count": 259
     },
     {
       "name": "Apache-2.0",
-      "count": 50
+      "count": 52
     },
     {
       "name": "Complete terms in LICENSE.txt",
@@ -137,6 +137,10 @@
     },
     {
       "name": "ISC",
+      "count": 1
+    },
+    {
+      "name": "BSD-3-Clause",
       "count": 1
     }
   ],

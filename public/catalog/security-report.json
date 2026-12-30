@@ -4,26 +4,26 @@
   "version": "2.14.0",
   "mode": "static (--no-llm)",
   "policy": "strict",
-  "scannedAt": "2026-12-27T13:47:23.231968Z",
-  "totalScanned": 2176,
-  "passed": 1950,
-  "cleanZeroFindings": 1574,
-  "passedWithLowFindings": 376,
-  "blocked": 226,
+  "scannedAt": "2026-12-30T07:38:52.116231Z",
+  "totalScanned": 2223,
+  "passed": 1993,
+  "cleanZeroFindings": 1605,
+  "passedWithLowFindings": 388,
+  "blocked": 230,
   "blockedByReason": {
-    "doNotInstall": 51,
-    "mediumRisk": 175,
+    "doNotInstall": 52,
+    "mediumRisk": 178,
     "scanError": 0,
     "unscanned": 0
   },
   "blockedByType": {
-    "skills": 115,
+    "skills": 116,
     "agents": 16,
     "commands": 20,
     "settings": 7,
     "hooks": 34,
     "mcps": 2,
     "mods": 30,
-    "plugins": 2
+    "plugins": 5
   }
 }
