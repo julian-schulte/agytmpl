@@ -2,7 +2,7 @@
 
 > Open component registry of 1,993 Antigravity & Gemini-ready skills, agents, workflow commands, hooks, MCP servers, settings, mods, and plugins hosted at https://agytmpl.ryzone.de.
 
-Last synced: 2026-12-30T07:38:54.703Z (commit `1548f91` from https://github.com/julian-schulte/antigravity-templates).
+Last synced: 2026-12-31T07:36:00.984Z (commit `e95bb63` from https://github.com/julian-schulte/antigravity-templates).
 
 ## Quick Install
 - CLI (macOS, Windows, Linux): `npx agytmpl add <type>/<slug>` (add `--global` for `~/.gemini/config/`)

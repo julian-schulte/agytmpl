@@ -1,6 +1,6 @@
 # AGY TEMPLATES — Full Component Directory
 
-> Complete index of all 1,993 Antigravity & Gemini components at https://agytmpl.ryzone.de (synced 2026-12-30T07:38:54.703Z).
+> Complete index of all 1,993 Antigravity & Gemini components at https://agytmpl.ryzone.de (synced 2026-12-31T07:36:00.984Z).
 
 Install any component via `npx agytmpl add <type>/<slug>` or open its direct page URL below.
 

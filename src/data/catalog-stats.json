@@ -7,7 +7,7 @@
     "version": "2.14.0",
     "mode": "static (--no-llm)",
     "policy": "strict",
-    "scannedAt": "2026-12-30T07:38:52.116231Z",
+    "scannedAt": "2026-12-31T07:35:58.982545Z",
     "totalScanned": 2223,
     "passed": 1993,
     "cleanZeroFindings": 1605,
