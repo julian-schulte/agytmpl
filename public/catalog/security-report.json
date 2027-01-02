@@ -4,7 +4,7 @@
   "version": "2.14.0",
   "mode": "static (--no-llm)",
   "policy": "strict",
-  "scannedAt": "2027-01-01T07:48:44.382604Z",
+  "scannedAt": "2027-01-02T07:24:46.628717Z",
   "totalScanned": 2223,
   "passed": 1993,
   "cleanZeroFindings": 1605,
